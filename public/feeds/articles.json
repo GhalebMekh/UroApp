@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28T10:01:40.932Z",
-  "week": 48,
-  "topic": "Complication prevention in major urologic surgery",
+  "generatedAt": "2026-12-05T10:26:37.575Z",
+  "week": 49,
+  "topic": "Artificial intelligence applications in urology diagnostics",
   "subspecialties": [
     "topic",
     "oncology",
@@ -11,160 +11,148 @@
   ],
   "articles": [
     {
-      "pmid": "42106277",
-      "title": "Open Versus Robot-assisted Kidney Transplantation in Adults with End-stage Kidney Disease (ORAKTx): A Randomised Open-label Trial.",
-      "authors": "Ortved M, Dagnæs-Hansen J, Stroomberg HV",
-      "journal": "Eur Urol",
-      "pubDate": "2026-09-01",
-      "abstract": "",
-      "studyType": "Randomised controlled trial",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42106277/",
-      "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "41964756",
-      "title": "Ejaculation-sparing endoscopic surgery for benign prostatic hyperplasia: a systematic review and meta-analysis of randomized controlled trials.",
-      "authors": "Giulioni C, Cafarelli A, Falsetti F",
-      "journal": "World J Urol",
-      "pubDate": "2026-04-11",
-      "abstract": "",
-      "studyType": "Systematic review & meta-analysis",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41964756/",
-      "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "41961328",
-      "title": "An evidence-based review by the EAU Endourology on standard practices and future directions for ureteral stents in transplant patients.",
-      "authors": "Chow KM, Lau Shu-En R, Ong Hui Wen J",
-      "journal": "World J Urol",
-      "pubDate": "2026-04-10",
+      "pmid": "42436788",
+      "title": "Artificial intelligence and predictive tools in non-muscle invasive bladder cancer: a narrative review of current insights and advances.",
+      "authors": "Gabriel PE, Ingles JC, Zhu A",
+      "journal": "Transl Androl Urol",
+      "pubDate": "2026-06-30",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41961328/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42436788/",
       "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
-      "pmid": "41945146",
-      "title": "Stent is a bane for urologists.",
-      "authors": "Gadzhiev N, Güven S, Somani B",
-      "journal": "World J Urol",
-      "pubDate": "2026-04-07",
+      "pmid": "42247882",
+      "title": "Artificial intelligence in prostate cancer imaging: A mini-review of current applications and future directions.",
+      "authors": "Ergül MA, Sabur V",
+      "journal": "Urol Oncol",
+      "pubDate": "2026-08-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41945146/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42247882/",
       "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
-      "pmid": "41360001",
-      "title": "Randomized, Prospective Evaluation of Hemostatic Agents in Robotic-Assisted Laparoscopic Partial Nephrectomy.",
-      "authors": "Lazarovich A, Tremblay S, Nottingham C",
-      "journal": "J Urol",
-      "pubDate": "2026-05-01",
-      "abstract": "",
-      "studyType": "Randomised controlled trial",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41360001/",
-      "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "40714013",
-      "title": "Evidence-based Skin Antisepsis for Urologic Surgery: A Narrative Review.",
-      "authors": "Lynch NB, Badalato GM",
-      "journal": "Urology",
-      "pubDate": "2025-11-01",
+      "pmid": "42117523",
+      "title": "Applications of Artificial Intelligence in Urodynamic Data Interpretation: A Narrative Review.",
+      "authors": "Pourghazi F, Chaudhary PK, Linder BJ",
+      "journal": "Neurourol Urodyn",
+      "pubDate": "2026-11-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40714013/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42117523/",
       "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
-      "pmid": "40650737",
-      "title": "Mortality from ureteroscopy for kidney stone disease: systematic review of literature from the section of EAU endourology.",
-      "authors": "Dassanayake SN, Harrison NL, Traxer O",
-      "journal": "World J Urol",
-      "pubDate": "2025-07-12",
+      "pmid": "42055875",
+      "title": "AI-driven Predictive Models in Endourological Treatment of Urolithiasis: A Systematic Review of Nomogram Applications from EAU Endourology.",
+      "authors": "Peñaranda NR, Panthier F, Di Bari S",
+      "journal": "Eur Urol Focus",
+      "pubDate": "2026-06-01",
       "abstract": "",
       "studyType": "Systematic review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40650737/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42055875/",
       "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
-      "pmid": "40205754",
-      "title": "Radical cystectomy mortality in older patients: a systematic review and meta-analysis.",
-      "authors": "Tempo J, Felemban S, Qin KR",
-      "journal": "BJU Int",
-      "pubDate": "2025-07-01",
-      "abstract": "",
-      "studyType": "Systematic review & meta-analysis",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40205754/",
-      "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "39788828",
-      "title": "The Macedo ileum-based reservoir for the management of bladder involvement in epidermolysis bullosa.",
-      "authors": "Wiernik A, Brauner P, Jastrzębska M",
-      "journal": "J Pediatr Urol",
-      "pubDate": "2025-06-01",
+      "pmid": "41483979",
+      "title": "Artificial intelligence in diagnostic, prognostic, and predictive genomic biomarkers for prostate cancer: Ready for prime time?",
+      "authors": "Bazarkin A, Taratkin M, Vovdenko S",
+      "journal": "Urol Oncol",
+      "pubDate": "2026-03-01",
       "abstract": "",
       "studyType": "Systematic review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/39788828/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41483979/",
       "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
-      "pmid": "39592361",
-      "title": "The role of intravesical chemotherapy following nephroureterectomy in upper tract urothelial carcinoma: A systematic review and meta-analysis.",
-      "authors": "Moretto S, Piccolini A, Gallioli A",
-      "journal": "Urol Oncol",
-      "pubDate": "2025-03-01",
+      "pmid": "41373109",
+      "title": "Modern integrative prostate cancer diagnostics.",
+      "authors": "Grobholz R, Burn F, Prause L",
+      "journal": "Curr Opin Urol",
+      "pubDate": "2026-03-01",
       "abstract": "",
-      "studyType": "Systematic review & meta-analysis",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/39592361/",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41373109/",
       "subspecialty": "topic",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
-      "pmid": "43097891",
-      "title": "Incremental value of [18F]FDG PET/CT for [177Lu]Lu-PSMA therapy selection in metastatic castration-resistant prostate cancer: A systematic review and meta-analysis.",
-      "authors": "Chiaravalloti A, Di Biagio D, Calabria F",
-      "journal": "Urol Oncol",
-      "pubDate": "2026-11-26",
+      "pmid": "41165843",
+      "title": "Intraoperative use of artificial intelligence (AI) during endoscopic lithotripsy: a systematic review from EAU endourology.",
+      "authors": "Morozov A, Matkovskiy I, Somani B",
+      "journal": "World J Urol",
+      "pubDate": "2025-10-30",
       "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43097891/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
+      "studyType": "Systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41165843/",
+      "subspecialty": "topic",
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
-      "pmid": "43096700",
-      "title": "The pathway towards bladder-preservation strategies in muscle-invasive bladder cancer.",
-      "authors": "Klümper N, Roghmann F, Eckstein M",
-      "journal": "BJU Int",
-      "pubDate": "2026-11-26",
+      "pmid": "41117525",
+      "title": "Demystifying machine learning in endourology - understanding models, applications, and clinical impact: a review from EAU endourology.",
+      "authors": "Ghnatios C, Attieh RM, Panthier F",
+      "journal": "Curr Opin Urol",
+      "pubDate": "2026-01-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43096700/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41117525/",
+      "subspecialty": "topic",
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
-      "pmid": "43086107",
-      "title": "Friend or foe? TRAIL as a synthetic essential vulnerability in VHL-deficient clear cell renal cell carcinoma.",
-      "authors": "Lu X",
-      "journal": "Urol Oncol",
-      "pubDate": "2026-11-25",
+      "pmid": "40760335",
+      "title": "The state of the art in artificial intelligence and digital pathology in prostate cancer.",
+      "authors": "Ni HM, Kouzy R, Sabbagh A",
+      "journal": "Nat Rev Urol",
+      "pubDate": "2026-01-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43086107/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40760335/",
+      "subspecialty": "topic",
+      "topic": "Artificial intelligence applications in urology diagnostics"
+    },
+    {
+      "pmid": "40753031",
+      "title": "Shaping the Future of Personalized Therapy in Bladder Cancer Using Artificial Intelligence.",
+      "authors": "Maggi M, Chierigo F, Fallara G",
+      "journal": "Eur Urol Focus",
+      "pubDate": "2026-01-01",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40753031/",
+      "subspecialty": "topic",
+      "topic": "Artificial intelligence applications in urology diagnostics"
+    },
+    {
+      "pmid": "43117505",
+      "title": "Comparative treatment success of interventions for lower-pole renal stones ≤ 20 mm: a network meta-analysis of randomized controlled trials.",
+      "authors": "Abushamma F, Abdalrazeq H, Hajjeh O",
+      "journal": "World J Urol",
+      "pubDate": "2026-12-01",
+      "abstract": "",
+      "studyType": "Systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43117505/",
+      "subspecialty": "endourology",
+      "topic": "Artificial intelligence applications in urology diagnostics"
+    },
+    {
+      "pmid": "43111606",
+      "title": "Holiday-associated fluctuations in clinically suspected urolithiasis on emergency department CT imaging: A 7-Year single-center retrospective analysis.",
+      "authors": "Ceresa B, Kempter F, Vosshenrich J",
+      "journal": "Urolithiasis",
+      "pubDate": "2026-11-30",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43111606/",
+      "subspecialty": "endourology",
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "43081915",
@@ -175,80 +163,8 @@
       "abstract": "",
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43081915/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "43078901",
-      "title": "The multifaceted role of the androgen receptor in non-malignant and malignant prostate pathophysiology: from gene regulation to disease progression.",
-      "authors": "Zhang H, Colah AN, Limkar AR",
-      "journal": "Prostate Cancer Prostatic Dis",
-      "pubDate": "2026-11-24",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43078901/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "43069736",
-      "title": "Real-World Evidence on Intravesical Bacillus Calmette-Guérin Therapy for High-Risk Non-Muscle-Invasive Bladder Cancer in Japan: A Structured Literature Review.",
-      "authors": "Kikuchi E, Sasaki K, Choi L",
-      "journal": "Int J Urol",
-      "pubDate": "2026-11-01",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43069736/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "43064602",
-      "title": "Artificial Intelligence in Screening and Early Detection of Prostate Cancer.",
-      "authors": "Cacciamani GE, Pannu AS, Thimansson E",
-      "journal": "Eur Urol Focus",
-      "pubDate": "2026-11-20",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43064602/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "43052368",
-      "title": "The case for preventive prostatectomy in patients with a high risk of malignancy.",
-      "authors": "Czarnogórski MC, Tomczak W, Koper K",
-      "journal": "Nat Rev Urol",
-      "pubDate": "2026-11-18",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43052368/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "43045763",
-      "title": "Anatomy of periprostatic nerves and nerve-sparing strategy for radical prostatectomy.",
-      "authors": "Ma Q, Liu Y, Han Y",
-      "journal": "Prostate Cancer Prostatic Dis",
-      "pubDate": "2026-11-17",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43045763/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "43043486",
-      "title": "Opioid-free anaesthesia versus opioid-based anaesthesia for laparoscopic radical prostatectomy: a prespecified analysis of a single-centre randomized controlled trial.",
-      "authors": "Maciejewski P, Cicio M, Kwinta A",
-      "journal": "World J Urol",
-      "pubDate": "2026-11-17",
-      "abstract": "",
-      "studyType": "Randomised controlled trial",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43043486/",
-      "subspecialty": "oncology",
-      "topic": "Complication prevention in major urologic surgery"
+      "subspecialty": "endourology",
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "43070495",
@@ -260,19 +176,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43070495/",
       "subspecialty": "endourology",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "43064778",
-      "title": "Global research trends in fluoroscopy, radiation exposure, and alternative image guidance in endourological stone surgery: a bibliometric and science-mapping analysis.",
-      "authors": "Celik M, Polat ME",
-      "journal": "World J Urol",
-      "pubDate": "2026-11-20",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43064778/",
-      "subspecialty": "endourology",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "43012454",
@@ -284,7 +188,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43012454/",
       "subspecialty": "endourology",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "43012447",
@@ -296,7 +200,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43012447/",
       "subspecialty": "endourology",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42986462",
@@ -308,7 +212,7 @@
       "studyType": "Systematic review & meta-analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42986462/",
       "subspecialty": "endourology",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42986335",
@@ -320,7 +224,7 @@
       "studyType": "Systematic review & meta-analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42986335/",
       "subspecialty": "endourology",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42981863",
@@ -332,7 +236,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42981863/",
       "subspecialty": "endourology",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42965614",
@@ -344,19 +248,7 @@
       "studyType": "Systematic review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42965614/",
       "subspecialty": "endourology",
-      "topic": "Complication prevention in major urologic surgery"
-    },
-    {
-      "pmid": "42934069",
-      "title": "Economic Evaluation of Surgical Management for Urolithiasis: A Systematic Review of Comparative Cost Analyses from EAU endourology.",
-      "authors": "Scilipoti P, Zorzi F, Panthier F",
-      "journal": "Eur Urol Focus",
-      "pubDate": "2026-10-26",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42934069/",
-      "subspecialty": "endourology",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42964010",
@@ -368,7 +260,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42964010/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42821513",
@@ -380,7 +272,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42821513/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42729133",
@@ -392,7 +284,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42729133/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42709214",
@@ -404,7 +296,7 @@
       "studyType": "Randomised controlled trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42709214/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42619656",
@@ -416,7 +308,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42619656/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42584481",
@@ -428,7 +320,7 @@
       "studyType": "Systematic review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42584481/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42580003",
@@ -440,7 +332,7 @@
       "studyType": "Randomised controlled trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42580003/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42552506",
@@ -452,7 +344,7 @@
       "studyType": "Systematic review & meta-analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42552506/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42480724",
@@ -464,7 +356,7 @@
       "studyType": "Systematic review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42480724/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     },
     {
       "pmid": "42477956",
@@ -476,7 +368,7 @@
       "studyType": "Guideline",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42477956/",
       "subspecialty": "reconstructive",
-      "topic": "Complication prevention in major urologic surgery"
+      "topic": "Artificial intelligence applications in urology diagnostics"
     }
   ]
 }
