@@ -17,6 +17,14 @@ blueprint and the prioritized roadmap in `/docs/PRD_v2.md`.
 - `npm run typecheck` — `tsc --noEmit`
 - `npx cap sync ios` — copy web build into the iOS project
 - `npx cap run ios` — run on simulator / device
+- `npx cap sync android` — copy web build into the Android project (android/, added 2026-12-07).
+  No JDK/Android SDK on this PC: compile with Codemagic's `android-debug-apk` workflow.
+  Icons and splash come from the iOS ones via `tools/android-icons.ps1`.
+- Native code lives twice: `UroNativePlugin.swift` (iOS) and `UroNativePlugin.java` (Android).
+  Android has no htmlToPdf; exports use `printHtml` (system print dialog → Save as PDF).
+  Paywall is forced off on Android until Google Play billing exists (`featureTiers.ts`).
+- Android Back (`lib/backButton.ts`, @capacitor/app): any new full-screen overlay, sheet or
+  dialog must call `useBackHandler(close, open)` so Back closes it instead of leaving the screen.
 
 ## Architecture
 - `src/App.tsx` — master state-machine router (`currentScreen`); persistent top bar + bottom nav
@@ -29,6 +37,11 @@ blueprint and the prioritized roadmap in `/docs/PRD_v2.md`.
 - `src/data/` — clinical datasets (modules, drugs, questions) bundled for offline use
 - `server/` — separate deploy: AI evidence proxy (key stays server-side)
 - Tiers: resident (free) / pro / elite — gated via RevenueCat entitlements, never local flags
+- 3D instrument models (owner 2026-12-08, Pro feature `models3d`): `components/instruments3d/`.
+  Drawn in code with three.js (pinned 0.187.0), schematic and not to scale; part names and notes
+  only from the cited card in `data/instruments.ts`. The Instruments text stays free; only the
+  "View in 3D" sheet is gated. Keep every three.js import behind the lazy `InstrumentViewer`
+  default export, or three.js (~150 KB gzip) lands in the main bundle.
 
 ## Conventions
 - TypeScript strict; no `any` in core logic. Functional components + hooks.
@@ -47,7 +60,7 @@ blueprint and the prioritized roadmap in `/docs/PRD_v2.md`.
   coloured shadows; the header bubbles are the one owner-approved exception); violet is the ONE accent (selection, primary action) — filled buttons
   use `violet-deep` so white text reaches 4.5:1; text sizes from 11/12/13/14/15/16/18/20/24/28/32;
   spacing and radii on a 4px grid; weights 400/500 (600 rare), no uppercase tracked labels, no
-  trailing periods on titles/labels, no greeting headlines; icons 1.5 stroke. Two "moments" carry
+  trailing periods on titles/labels, no greeting headlines except Home (below); icons 1.5 stroke. Two "moments" carry
   colour: the calculator result (mono score + 3-step risk bar, `ResultRow`) and Home's On-call card.
   Signature: the mono source line (`CitationNote`) under every clinical value. The tab-bar spring
   rebound is kept on purpose (owner).
@@ -72,7 +85,7 @@ blueprint and the prioritized roadmap in `/docs/PRD_v2.md`.
   `PageHero` (eyebrow, title, lede, plus controls such as `HeroSearch`/`HeroTabs`/`HeroChips`)
   and `PageBody`/`PageSheet` (content on a navy sheet with rounded top corners overlapping the
   header). Tones: `violet` default, `emergency` (on-call), `pediatric`. Home uses `HeroShell`
-  directly with the date as title (no greeting), profile button and search; its cards overlap
+  directly with a time-of-day greeting + first name as title (owner 2026-11-26) and the date under it, profile button and search; its cards overlap
   the band. The top
   bar is clear over the header until the page scrolls. New screens must use PageHero, not their
   own eyebrow/h2. Navy stays the app background (owner kept it).

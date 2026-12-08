@@ -37,6 +37,7 @@ import { PlansScreen } from '@/screens/PlansScreen';
 import { AppStoreLockScreen } from '@/screens/AppStoreLockScreen';
 import { isLocked, lockCopy, previewMode } from '@/lib/preview';
 import { useEdgeSwipeBack } from '@/lib/useEdgeSwipeBack';
+import { LAYER_SCREEN, useBackHandler } from '@/lib/backButton';
 
 /**
  * Master state-machine router (CLAUDE.md): a single `currentScreen` drives
@@ -131,6 +132,14 @@ export default function App() {
 
   // Swipe in from the left edge to go back, as in native iOS apps.
   useEdgeSwipeBack(goBack, history.length > 0 && !searchOpen);
+
+  // Android Back: the previous screen, else from another tab to Home. On Home
+  // nothing is registered, so Back sends the app to the background.
+  useBackHandler(
+    () => (history.length > 0 ? goBack() : navigate('home')),
+    history.length > 0 || currentScreen !== 'home',
+    LAYER_SCREEN,
+  );
 
   return (
     <AppLockProvider>

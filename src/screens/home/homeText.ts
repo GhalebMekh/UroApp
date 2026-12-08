@@ -6,6 +6,13 @@ export function greetingFor(hour: number): string {
   return 'Good evening';
 }
 
+/** The name for the greeting: title + first name ("Dr Ghaleb Al-Mekhlafi" → "Dr Ghaleb"), or the first name alone. */
+export function greetingName(name: string): string {
+  const m = name.trim().match(/^(dr|prof)\.?\s+(\S+)/i);
+  if (m) return `${m[1]![0]!.toUpperCase()}${m[1]!.slice(1).toLowerCase()} ${m[2]}`;
+  return name.trim().split(/\s+/)[0] ?? '';
+}
+
 /** Up to two initials from a display name, ignoring a leading title ("Dr Ghaleb Al-Mekhlafi" → "GA"). */
 export function initialsOf(name: string): string {
   const words = name

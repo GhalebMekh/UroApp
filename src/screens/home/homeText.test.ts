@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { greetingFor, initialsOf } from './homeText';
+import { greetingFor, greetingName, initialsOf } from './homeText';
 
 describe('home header text', () => {
   it('greets by time of day', () => {
@@ -7,6 +7,13 @@ describe('home header text', () => {
     expect(greetingFor(13)).toBe('Good afternoon');
     expect(greetingFor(21)).toBe('Good evening');
     expect(greetingFor(2)).toBe('Good evening');
+  });
+
+  it('greets with the title and first name', () => {
+    expect(greetingName('Dr Ghaleb Al-Mekhlafi')).toBe('Dr Ghaleb');
+    expect(greetingName('dr. sara ali')).toBe('Dr sara');
+    expect(greetingName('Ahmed Saleh')).toBe('Ahmed');
+    expect(greetingName('  ')).toBe('');
   });
 
   it('takes first and last initials and skips a title', () => {

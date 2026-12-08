@@ -24,6 +24,7 @@ import {
 import { dueForLogging, loadAttending, saveAttending, setStatus, type AttendingConference } from '@/lib/cmeConferences';
 import { formatSpan } from '@/lib/conferenceDates';
 import { compressImage, deleteCertificate, loadCertificates, saveCertificate } from '@/lib/cmeCertificates';
+import { useBackHandler } from '@/lib/backButton';
 
 const inputCls =
   'w-full rounded-[10px] border border-line bg-navy px-3 py-3 text-[13px] text-ink outline-none focus:border-violet';
@@ -54,6 +55,7 @@ export function CmeScreen() {
   const [certs, setCerts] = useState<Record<string, string>>({});
   const [viewing, setViewing] = useState<CmeActivity | null>(null);
   const [certError, setCertError] = useState(false);
+  useBackHandler(() => setViewing(null), viewing !== null);
   const formFile = useRef<HTMLInputElement>(null);
   const rowFile = useRef<HTMLInputElement>(null);
   const rowTarget = useRef<string | null>(null);

@@ -1,0 +1,513 @@
+import { useEffect, useId, useRef, useState } from 'react';
+import {
+  ACESFilmicToneMapping,
+  Box3,
+  Color,
+  DirectionalLight,
+  HemisphereLight,
+  Mesh,
+  MeshStandardMaterial,
+  PerspectiveCamera,
+  PMREMGenerator,
+  Raycaster,
+  Scene,
+  Vector2,
+  Vector3,
+  WebGLRenderer,
+  type Object3D,
+} from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { MODELS, type ModelId } from './models';
+
+interface Props {
+  modelId: ModelId;
+  selected: string | null;
+  onSelect: (part: string | null) => void;
+  showLabels: boolean;
+  /** The "Take apart" view: parts slide to their explode offsets. */
+  apart: boolean;
+}
+
+/** Reads a colour token from the rendered CSS, so no hex lives in this file. */
+function token(host: HTMLElement, className: string, prop: 'color' | 'backgroundColor'): Color {
+  const probe = document.createElement('span');
+  probe.className = className;
+  probe.style.display = 'none';
+  host.appendChild(probe);
+  const value = getComputedStyle(probe)[prop];
+  probe.remove();
+  return new Color(value);
+}
+
+function meshesOf(root: Object3D): Mesh[] {
+  const out: Mesh[] = [];
+  root.traverse((o) => {
+    if (o instanceof Mesh) out.push(o);
+  });
+  return out;
+}
+
+/**
+ * The point on a part's surface nearest its middle (where its arrow lands)
+ * and the part's radius (how close to zoom). Meshes hidden inside the
+ * assembled instrument are ignored.
+ */
+function anchorOf(group: Object3D): { point: Vector3; radius: number } {
+  const visible = meshesOf(group).filter((m) => !m.userData.noAnchor);
+  const bounds = new Box3();
+  for (const m of visible) bounds.expandByObject(m);
+  const centre = bounds.getCenter(new Vector3());
+  const radius = bounds.getSize(new Vector3()).length() / 2;
+  const best = centre.clone();
+  let bestD = Infinity;
+  const a = new Vector3();
+  const b = new Vector3();
+  const p = new Vector3();
+  // Sample along triangle edges, not just vertices: a long cylinder only has
+  // vertices at its two ends, and its middle is where the arrow belongs.
+  for (const m of visible) {
+    const pos = m.geometry.getAttribute('position');
+    if (!pos) continue;
+    const index = m.geometry.getIndex();
+    const tris = (index ? index.count : pos.count) / 3;
+    const step = Math.max(1, Math.floor(tris / 1500));
+    const vert = (k: number) => (index ? index.getX(k) : k);
+    for (let t = 0; t < tris; t += step) {
+      for (let e = 0; e < 3; e++) {
+        a.fromBufferAttribute(pos, vert(t * 3 + e)).applyMatrix4(m.matrixWorld);
+        b.fromBufferAttribute(pos, vert(t * 3 + ((e + 1) % 3))).applyMatrix4(m.matrixWorld);
+        for (let s = 0; s <= 8; s++) {
+          p.lerpVectors(a, b, s / 8);
+          const d = p.distanceToSquared(centre);
+          if (d < bestD) {
+            bestD = d;
+            best.copy(p);
+          }
+        }
+      }
+    }
+  }
+  return { point: best, radius };
+}
+
+/** Width of each label column beside the model. */
+const columnWidth = (w: number) => Math.round(Math.min(120, Math.max(84, w * 0.27)));
+
+/**
+ * One instrument on a WebGL canvas: drag to turn, pinch to zoom, tap a part
+ * or its label to name it. Labels sit in two columns with an arrow to each
+ * part, re-laid out every frame so they follow the model as it turns.
+ * Only one viewer is ever mounted (iOS caps WebGL contexts).
+ */
+function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Props) {
+  const host = useRef<HTMLDivElement>(null);
+  const highlight = useRef<(id: string | null) => void>(() => {});
+  const focus = useRef<(id: string | null) => void>(() => {});
+  const apartOn = useRef(apart);
+  apartOn.current = apart;
+  const select = useRef(onSelect);
+  select.current = onSelect;
+  const labelsOn = useRef(showLabels);
+  labelsOn.current = showLabels;
+  const labelEls = useRef<Record<string, HTMLButtonElement | null>>({});
+  const lineEls = useRef<Record<string, SVGLineElement | null>>({});
+  const [failed, setFailed] = useState(false);
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const parts = MODELS[modelId].parts;
+
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+
+    let renderer: WebGLRenderer;
+    try {
+      renderer = new WebGLRenderer({ antialias: true });
+    } catch {
+      setFailed(true);
+      return;
+    }
+
+    const accent = token(el, 'text-violet', 'color');
+    const ground = token(el, 'bg-navy-2', 'backgroundColor');
+    const still = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(ground);
+    renderer.toneMapping = ACESFilmicToneMapping;
+    const canvas = renderer.domElement;
+    canvas.style.position = 'absolute';
+    canvas.style.inset = '0';
+    el.prepend(canvas);
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', `3D model of the ${MODELS[modelId].title.toLowerCase()}`);
+
+    const scene = new Scene();
+    const pmrem = new PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    const envMap = pmrem.fromScene(room, 0.04).texture;
+    scene.environment = envMap;
+    scene.environmentIntensity = 0.7;
+    renderer.toneMappingExposure = 0.85;
+    room.dispose();
+    pmrem.dispose();
+    scene.add(new HemisphereLight(0xffffff, 0x223044, 0.6));
+    const key = new DirectionalLight(0xffffff, 1.2);
+    key.position.set(4, 8, 6);
+    scene.add(key);
+    // A cool rim light from behind picks out the edges of steel.
+    const rim = new DirectionalLight(0xdfe6ff, 0.7);
+    rim.position.set(-6, -3, -7);
+    scene.add(rim);
+
+    const def = MODELS[modelId];
+    const model = def.build();
+    // On a portrait screen stand the instrument up (patient end at the top),
+    // so it fills the frame and the turntable spins it about its own axis.
+    if (el.clientHeight > el.clientWidth) model.rotation.z = Math.PI / 2;
+
+    // Where each part sits when taken apart (model-local offsets).
+    const explodeTo = new Map<string, Vector3>();
+    for (const pd of def.parts) if (pd.explode) explodeTo.set(pd.id, new Vector3(...pd.explode));
+    const groups = new Map(model.children.map((c) => [c.name, c] as const));
+
+    // Frame both the assembled and the taken-apart layouts.
+    model.updateMatrixWorld(true);
+    const box = new Box3().setFromObject(model);
+    if (explodeTo.size) {
+      for (const [id, off] of explodeTo) groups.get(id)?.position.copy(off);
+      model.updateMatrixWorld(true);
+      box.union(new Box3().setFromObject(model));
+      for (const id of explodeTo.keys()) groups.get(id)?.position.set(0, 0, 0);
+    }
+    const size = box.getSize(new Vector3());
+    model.position.sub(box.getCenter(new Vector3()));
+    scene.add(model);
+    model.updateMatrixWorld(true);
+
+    // Anchors are kept in each part's own frame, so arrows ride along when
+    // the part slides away in the taken-apart view.
+    const anchors = new Map<string, { local: Vector3; radius: number }>();
+    for (const child of model.children) {
+      const a = anchorOf(child);
+      anchors.set(child.name, { local: child.worldToLocal(a.point.clone()), radius: a.radius });
+    }
+
+    const camera = new PerspectiveCamera(32, 1, 0.1, 2000);
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    controls.autoRotate = !still;
+    controls.autoRotateSpeed = 0.6;
+    controls.addEventListener('start', () => {
+      controls.autoRotate = false;
+    });
+
+    let framed = false;
+    let homeDist = 1;
+    function fit() {
+      if (!el) return;
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      if (!framed) {
+        // Fit the model between the two label columns, with a margin.
+        const free = Math.max(w - 2 * (columnWidth(w) + 16), w * 0.35);
+        const vfov = (camera.fov * Math.PI) / 180;
+        const hfov = 2 * Math.atan(Math.tan(vfov / 2) * (free / h));
+        const fitW = size.x / 2 / Math.tan(hfov / 2);
+        const fitH = size.y / 2 / Math.tan(vfov / 2);
+        const dist = Math.max(fitW, fitH) * 1.15 + size.z / 2;
+        camera.position.copy(new Vector3(0.3, 0.12, 1).normalize().multiplyScalar(dist));
+        controls.minDistance = dist * 0.04;
+        controls.maxDistance = dist * 2;
+        camera.near = dist * 0.005;
+        camera.far = dist * 10;
+        homeDist = dist;
+        framed = true;
+      }
+      camera.updateProjectionMatrix();
+    }
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+
+    const meshes = meshesOf(model);
+    const black = new Color(0x000000);
+    highlight.current = (id) => {
+      for (const m of meshes) {
+        const mat = m.material as MeshStandardMaterial;
+        const on = id !== null && m.userData.part === id;
+        mat.emissive.copy(on ? accent : black);
+        mat.emissiveIntensity = on ? 0.55 : 0;
+      }
+    };
+
+    // A tap (not a drag) names the part under the finger.
+    const ray = new Raycaster();
+    const down = new Vector2();
+    const onDown = (e: PointerEvent) => down.set(e.clientX, e.clientY);
+    const onUp = (e: PointerEvent) => {
+      if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+      const r = canvas.getBoundingClientRect();
+      ray.setFromCamera(new Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+      const hit = ray.intersectObjects(meshes, false)[0];
+      select.current((hit?.object.userData.part as string | undefined) ?? null);
+    };
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointerup', onUp);
+
+    const worldAnchor = (id: string, out: Vector3) => {
+      const a = anchors.get(id);
+      const g = groups.get(id);
+      if (!a || !g) return null;
+      return g.localToWorld(out.copy(a.local));
+    };
+
+    // Selecting a part flies the camera in to it; clearing flies back out.
+    // The glide runs for a moment, then hands control back to the finger.
+    let goal: { target: Vector3; dist: number } | null = null;
+    let glide = 0;
+    focus.current = (id) => {
+      const a = id ? anchors.get(id) : undefined;
+      if (id && a) {
+        const target = worldAnchor(id, new Vector3());
+        if (!target) return;
+        goal = { target, dist: Math.min(homeDist, Math.max(controls.minDistance, a.radius * 4)) };
+        controls.autoRotate = false;
+      } else {
+        goal = { target: new Vector3(), dist: homeDist };
+      }
+      glide = 60;
+    };
+    const offset = new Vector3();
+    function steer() {
+      if (!goal || glide <= 0) return;
+      glide--;
+      controls.target.lerp(goal.target, 0.1);
+      offset.copy(camera.position).sub(controls.target);
+      const len = offset.length();
+      offset.setLength(len + (goal.dist - len) * 0.1);
+      camera.position.copy(controls.target).add(offset);
+    }
+
+    // Take apart: each part eases towards its offset (or back home).
+    function slide() {
+      const k = apartOn.current ? 1 : 0;
+      for (const [id, off] of explodeTo) {
+        const g = groups.get(id);
+        if (!g) continue;
+        offset.copy(off).multiplyScalar(k);
+        if (g.position.distanceToSquared(offset) > 1e-6) g.position.lerp(offset, 0.1);
+      }
+    }
+
+    // Callouts: sort anchors top to bottom, alternate them between the left
+    // and right columns, stack each column without overlap, then ease every
+    // label towards its slot so nothing jumps while the model turns.
+    const eased = new Map<string, number>();
+    const p = new Vector3();
+    function layout() {
+      if (!el) return;
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      const col = columnWidth(w);
+      const all = [...anchors.keys()].map((id) => {
+        worldAnchor(id, p);
+        p.project(camera);
+        return { id, x: ((p.x + 1) / 2) * w, y: ((1 - p.y) / 2) * h, behind: p.z > 1 };
+      });
+      // A part zoomed out of the frame loses its label until it comes back.
+      const inFrame = (q: (typeof all)[number]) => !q.behind && q.x > -4 && q.x < w + 4 && q.y > -4 && q.y < h + 4;
+      for (const q of all) {
+        const show = inFrame(q) ? '' : 'hidden';
+        const label = labelEls.current[q.id];
+        const line = lineEls.current[q.id];
+        if (label) label.style.visibility = show;
+        if (line) line.style.visibility = show;
+      }
+      const pts = all.filter(inFrame).sort((a, b) => a.y - b.y);
+      const columns: Record<'L' | 'R', typeof pts> = { L: [], R: [] };
+      pts.forEach((pt, i) => columns[i % 2 ? 'R' : 'L'].push(pt));
+
+      for (const side of ['L', 'R'] as const) {
+        let floor = 8;
+        const placed = columns[side].map((pt) => {
+          const lh = labelEls.current[pt.id]?.offsetHeight ?? 24;
+          const y = Math.max(pt.y - lh / 2, floor);
+          floor = y + lh + 6;
+          return { pt, lh, y };
+        });
+        let ceiling = h - 8;
+        for (let i = placed.length - 1; i >= 0; i--) {
+          const q = placed[i]!;
+          if (q.y + q.lh > ceiling) q.y = ceiling - q.lh;
+          ceiling = q.y - 6;
+        }
+        for (const { pt, lh, y: target } of placed) {
+          const prev = eased.get(pt.id);
+          const y = prev === undefined ? target : prev + (target - prev) * 0.2;
+          eased.set(pt.id, y);
+          const label = labelEls.current[pt.id];
+          const line = lineEls.current[pt.id];
+          if (!label || !line) continue;
+          const left = side === 'L' ? 8 : w - 8 - col;
+          label.style.width = `${col}px`;
+          label.style.textAlign = side === 'L' ? 'right' : 'left';
+          label.style.transform = `translate(${left}px, ${y}px)`;
+          line.setAttribute('x1', String(side === 'L' ? left + col + 2 : left - 2));
+          line.setAttribute('y1', String(y + lh / 2));
+          line.setAttribute('x2', String(pt.x));
+          line.setAttribute('y2', String(pt.y));
+        }
+      }
+    }
+
+    let frame = 0;
+    const tick = () => {
+      slide();
+      steer();
+      controls.update();
+      renderer.render(scene, camera);
+      if (labelsOn.current) layout();
+      frame = requestAnimationFrame(tick);
+    };
+    tick();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+      controls.dispose();
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointerup', onUp);
+      for (const m of meshes) {
+        m.geometry.dispose();
+        const mat = m.material as MeshStandardMaterial;
+        mat.map?.dispose();
+        mat.dispose();
+      }
+      envMap.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      canvas.remove();
+      highlight.current = () => {};
+      focus.current = () => {};
+    };
+  }, [modelId]);
+
+  useEffect(() => {
+    highlight.current(selected);
+    focus.current(selected);
+  }, [selected, modelId]);
+
+  if (failed) {
+    return (
+      <div className="grid h-full place-items-center px-6 text-center text-[13px] text-muted">
+        3D needs WebGL, which this device has turned off. The details below still apply.
+      </div>
+    );
+  }
+
+  return (
+    <div ref={host} className="relative h-full w-full touch-none overflow-hidden">
+      {showLabels && (
+        <>
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+            <defs>
+              <marker id={`${uid}a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto" className="text-muted">
+                <path d="M0,0 L8,4 L0,8 z" fill="currentColor" />
+              </marker>
+              <marker id={`${uid}s`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto" className="text-violet">
+                <path d="M0,0 L8,4 L0,8 z" fill="currentColor" />
+              </marker>
+            </defs>
+            {parts.map((pt) => (
+              <line
+                key={pt.id}
+                ref={(n) => {
+                  lineEls.current[pt.id] = n;
+                }}
+                stroke="currentColor"
+                strokeWidth={selected === pt.id ? 1.5 : 1}
+                markerEnd={`url(#${uid}${selected === pt.id ? 's' : 'a'})`}
+                className={selected === pt.id ? 'text-violet' : 'text-muted'}
+              />
+            ))}
+          </svg>
+          {parts.map((pt) => (
+            <button
+              key={pt.id}
+              type="button"
+              ref={(n) => {
+                labelEls.current[pt.id] = n;
+              }}
+              onClick={() => onSelect(selected === pt.id ? null : pt.id)}
+              aria-pressed={selected === pt.id}
+              className={`absolute left-0 top-0 rounded-[8px] border px-2 py-1 text-[12px] leading-[1.25] transition-colors ${
+                selected === pt.id ? 'border-violet bg-violet-deep text-white' : 'border-line bg-navy/85 text-ink'
+              }`}
+            >
+              {pt.label}
+            </button>
+          ))}
+        </>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The model with its labels, the label switch and the selected part's note.
+ * The default export, so the whole panel (and three.js) loads lazily.
+ */
+export default function InstrumentModelPanel({ modelId }: { modelId: ModelId }) {
+  const model = MODELS[modelId];
+  const [part, setPart] = useState<string | null>(null);
+  const [labels, setLabels] = useState(true);
+  const [apart, setApart] = useState(false);
+  const canTakeApart = model.parts.some((p) => p.explode);
+  const picked = model.parts.find((p) => p.id === part);
+  const pill = 'min-h-[36px] rounded-full border px-3 text-[13px] transition-colors';
+
+  return (
+    <>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[13px] font-medium text-muted">{model.title}</p>
+        <div className="flex gap-2">
+          {canTakeApart && (
+            <button
+              type="button"
+              aria-pressed={apart}
+              onClick={() => setApart((on) => !on)}
+              className={`${pill} ${apart ? 'border-violet bg-violet-deep text-white' : 'border-line text-muted hover:bg-steel'}`}
+            >
+              {apart ? 'Put together' : 'Take apart'}
+            </button>
+          )}
+          <button type="button" aria-pressed={labels} onClick={() => setLabels((on) => !on)} className={`${pill} border-line text-muted hover:bg-steel`}>
+            {labels ? 'Hide labels' : 'Show labels'}
+          </button>
+        </div>
+      </div>
+      <div className="h-[min(66dvh,600px)] overflow-hidden rounded-[16px] border border-line bg-navy-2">
+        <InstrumentViewer modelId={modelId} selected={part} onSelect={setPart} showLabels={labels} apart={apart} />
+      </div>
+      <p className="mt-2 text-[12px] text-muted-2">
+        Schematic, not to scale. Drag to turn, pinch to zoom, tap a part or label to zoom in; tap it again to zoom out.
+      </p>
+
+      <div className="mt-3 min-h-[44px] text-[14px]" aria-live="polite">
+        {picked ? (
+          <>
+            <span className="font-medium text-ink">{picked.label}</span>
+            {picked.note && <span className="text-muted">. {picked.note}</span>}
+          </>
+        ) : (
+          <span className="text-muted-2">Tap a part or a label to read about it.</span>
+        )}
+      </div>
+    </>
+  );
+}

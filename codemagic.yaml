@@ -100,6 +100,36 @@ workflows:
         submit_to_testflight: true
         submit_to_app_store: false
 
+  # Android debug APK — compiles the Android project (android/, added 2026-12-07)
+  # and saves an installable APK as an artifact. No signing, no Play upload; start
+  # it by hand in Codemagic. A release (signed .aab to Google Play) needs a Play
+  # Console account and an upload keystore first.
+  android-debug-apk:
+    name: Android debug APK
+    max_build_duration: 30
+    instance_type: linux_x2
+    environment:
+      groups:
+        - uroapp_app # same build-time VITE_* settings as iOS (paywall stays off on Android)
+      node: 24.16.0
+      java: 21
+    scripts:
+      - name: Install, check and build web assets
+        script: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          VITE_PAYWALL= npx vitest run
+          npm run build
+          npx cap sync android
+      - name: Build debug APK
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk
+
   # Runs the app in the iPhone Duo simulator and saves screenshots as artifacts —
   # a check for the foldable without owning one. No signing, no upload; start it
   # by hand in Codemagic. Needs only the GitHub repo connected.

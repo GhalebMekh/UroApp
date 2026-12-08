@@ -282,6 +282,9 @@ export function planPreopAlerts(store: PreopStore, now: Date): PlannedAlert[] {
 /** Bundled chime (public/reminder.wav). The plugin plays no sound unless one is named. */
 const SOUND = 'reminder.wav';
 
+/** Android notification channel; its sound is fixed once created, so a new sound needs a new id. */
+const ANDROID_CHANNEL = 'reminders';
+
 const WEEKLY_ID = 1000;
 
 // Never `await` or return this from a promise: Capacitor plugin proxies answer
@@ -330,6 +333,21 @@ export async function reschedule(prefs: NotifyPrefs, alerts: PlannedAlert[]): Pr
   }
   if ((await ln.checkPermissions()).display !== 'granted') return;
 
+  // Android 8+ takes the sound from the channel, not the notification; the file is
+  // android/app/src/main/res/raw/reminder.wav (a copy of public/reminder.wav).
+  const android = Capacitor.getPlatform() === 'android';
+  if (android) {
+    await ln.createChannel({
+      id: ANDROID_CHANNEL,
+      name: 'Reminders',
+      description: 'Ward, follow-up, conference and weekly reading reminders',
+      importance: 4,
+      sound: SOUND,
+      vibration: true,
+    });
+  }
+  const channel = android ? { channelId: ANDROID_CHANNEL } : {};
+
   const notifications = [
     ...(prefs.weekly
       ? [
@@ -339,6 +357,7 @@ export async function reschedule(prefs: NotifyPrefs, alerts: PlannedAlert[]): Pr
             body: "This week's research questions are ready.",
             schedule: { on: { ...WEEKLY }, allowWhileIdle: true },
             sound: SOUND,
+            ...channel,
             extra: { screen: 'articles' satisfies Screen },
           },
         ]
@@ -349,6 +368,7 @@ export async function reschedule(prefs: NotifyPrefs, alerts: PlannedAlert[]): Pr
       body: a.body,
       schedule: { at: a.at, allowWhileIdle: true },
       sound: SOUND,
+      ...channel,
       extra: { screen: a.screen, link: a.link, reminderId: a.reminderId },
       ...(a.reminderId ? { actionTypeId: WARD_ACTION_TYPE } : {}),
     })),

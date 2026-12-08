@@ -22,6 +22,20 @@ const config: CapacitorConfig = {
     // Navy behind the web view, so loading and overscroll never flash white.
     backgroundColor: '#0A1628',
   },
+  // Android project in android/ (added 2026-12-07). After web or plugin changes:
+  //   npm run build
+  //   npx cap sync android
+  android: {
+    // Same navy behind the web view as iOS, so loading never flashes white.
+    backgroundColor: '#0A1628',
+  },
+  plugins: {
+    // White status-bar and gesture-bar icons on the navy app, whatever the
+    // phone's light/dark setting. Android otherwise follows the system theme
+    // and draws dark icons in light mode, unreadable on navy. Same look as
+    // iOS's UIStatusBarStyleLightContent in Info.plist.
+    SystemBars: { style: 'DARK' },
+  },
 };
 
 export default config;

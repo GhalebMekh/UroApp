@@ -2,12 +2,13 @@ import { useAccount } from '@/lib/accountContext';
 import { ROLE_LABEL } from '@/lib/profile';
 import { PersonIcon, SearchIcon } from '@/components/icons';
 import { HeroShell } from '@/components/PageHero';
-import { initialsOf } from './homeText';
+import { greetingFor, greetingName, initialsOf } from './homeText';
 
 /**
- * Home's coloured header. Unslop pass (owner, 2026-11-22): the title names the
- * day instead of greeting ("Good afternoon"); the name and role sit under it.
- * The dashboard cards overlap its lower edge.
+ * Home's coloured header. The title greets by time of day with the user's
+ * first name (owner, 2026-11-26, bringing the greeting back after the unslop
+ * pass); the date, then name and role, sit under it. The dashboard cards
+ * overlap its lower edge.
  */
 export function HomeHeader({ onOpenSearch, onOpenProfile }: { onOpenSearch: () => void; onOpenProfile: () => void }) {
   const { status, profile } = useAccount();
@@ -15,6 +16,7 @@ export function HomeHeader({ onOpenSearch, onOpenProfile }: { onOpenSearch: () =
   const signedIn = status === 'signedIn';
   const name = signedIn ? profile.displayName.trim() : '';
   const initials = initialsOf(name);
+  const firstName = greetingName(name);
   const byline = [name, signedIn && profile.role ? ROLE_LABEL[profile.role] : '', signedIn ? profile.institution : '']
     .filter(Boolean)
     .join(' · ');
@@ -24,9 +26,13 @@ export function HomeHeader({ onOpenSearch, onOpenProfile }: { onOpenSearch: () =
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h1 className="font-display text-[28px] font-medium leading-[1.15] text-white md:text-[32px]">
-            {now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
+            {greetingFor(now.getHours())}
+            {firstName && `, ${firstName}`}
           </h1>
-          {byline && <p className="mt-1 truncate text-[14px] text-white/80">{byline}</p>}
+          <p className="mt-1 text-[14px] text-white/80">
+            {now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
+          </p>
+          {byline && <p className="mt-0.5 truncate text-[13px] text-white/70">{byline}</p>}
         </div>
 
         <button

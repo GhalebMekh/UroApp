@@ -14,6 +14,7 @@
  * front of you before use.
  */
 import { CITATIONS, type Citation } from '@/data/citations';
+import type { ModelId } from '@/components/instruments3d/models';
 
 export type InstrumentGroup =
   | 'cystoscope'
@@ -35,6 +36,8 @@ export interface Instrument {
   id: string;
   name: string;
   group: InstrumentGroup;
+  /** Its schematic 3D model (Pro), if it has one. */
+  model?: ModelId;
   summary: string;
   specs: Spec[];
   /** What it is used for. */
@@ -107,6 +110,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'cysto-sheath',
     name: 'Cystoscope sheath',
     group: 'cystoscope',
+    model: 'cystoscope',
     summary:
       'The outer tube that carries the telescope and irrigation into the bladder. Its shaft markings double as a ruler for the prostatic urethra.',
     specs: [
@@ -130,6 +134,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'cysto-telescopes',
     name: 'Telescopes (lens angles)',
     group: 'cystoscope',
+    model: 'cystoscope',
     summary:
       'Classified by viewing angle. Adult telescopes fit any adult sheath but must be used with a bridge.',
     specs: [
@@ -153,6 +158,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'cysto-bridge',
     name: 'Bridge & Albarran lever',
     group: 'cystoscope',
+    model: 'cystoscope',
     summary:
       'The bridge couples telescope to sheath and carries the accessory channels. The Albarran lever steers a ureteric catheter towards the orifice.',
     specs: [
@@ -176,6 +182,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'semirigid-sizing',
     name: 'Sizing & length',
     group: 'semirigid',
+    model: 'semirigid',
     summary:
       'Quoted as tip/shaft French. The tapered design means the tip enters before the shaft dilates the ureter behind it.',
     specs: [
@@ -198,6 +205,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'semirigid-channels',
     name: 'Working channels',
     group: 'semirigid',
+    model: 'semirigid',
     summary: 'The channel layout decides what energy source and accessories you can pass.',
     specs: [
       { label: 'Straight channel', value: 'Takes rigid pneumatic lithotripsy probes' },
@@ -220,6 +228,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'flexible-design',
     name: 'Fibreoptic vs digital',
     group: 'flexible',
+    model: 'flexible',
     summary:
       'A fibreoptic scope relays the image along a glass fibre bundle; a digital scope puts the camera sensor at the tip and sends an electrical signal — "chip on the tip".',
     specs: [
@@ -240,6 +249,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'flexible-deflection',
     name: 'Deflection & working channel',
     group: 'flexible',
+    model: 'flexible',
     summary:
       'Deflection direction relative to the lever differs between makes — check it before you are inside the kidney.',
     specs: [
@@ -265,6 +275,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'laser-hoyag',
     name: 'Ho:YAG (holmium)',
     group: 'laser',
+    model: 'laserFibre',
     summary:
       'The long-standing workhorse for lithotripsy and soft tissue. Mid-infrared, strongly absorbed by water, and works mainly by a photothermal mechanism.',
     specs: [
@@ -288,6 +299,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'laser-tfl',
     name: 'Thulium fibre laser (TFL)',
     group: 'laser',
+    model: 'laserFibre',
     summary:
       'A diode-pumped fibre laser at a wavelength absorbed by water even more strongly than holmium, with markedly less retropulsion.',
     specs: [
@@ -309,6 +321,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'laser-others',
     name: 'Other wavelengths',
     group: 'laser',
+    model: 'laserFibre',
     summary:
       'Lasers you will still meet on a list, and where they sit relative to the mid-infrared workhorses.',
     specs: [
@@ -331,6 +344,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'accessory-guidewire',
     name: 'Guidewires',
     group: 'accessory',
+    model: 'guidewire',
     summary:
       'The rail everything else runs on. A wire is built from a spring guide wound around an inner core and mandrel — the core gives strength, the spring guide gives instruments a smooth track.',
     specs: [
@@ -358,6 +372,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'accessory-djstent',
     name: 'Double-J (JJ) stent',
     group: 'accessory',
+    model: 'jjStent',
     summary:
       'Sized by shaft outer diameter and by length — and length means the straight segment, not tip to tip.',
     specs: [
@@ -387,6 +402,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'accessory-sheath',
     name: 'Ureteral access sheath',
     group: 'accessory',
+    model: 'accessSheath',
     summary:
       'An inner dilator inside an outer sheath, railed over a super-stiff wire. Its real value is pressure: irrigant returns around the scope instead of building up in the kidney.',
     specs: [
@@ -417,6 +433,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'accessory-ureteric-catheter',
     name: 'Ureteric catheters',
     group: 'accessory',
+    model: 'uretericCatheter',
     summary: 'For drainage, retrograde studies and getting a wire where it needs to go.',
     specs: [
       { label: 'Double-lumen', value: '10 Fr, 50 cm — two openings about 1 cm apart, one at the tip and one on the side' },
@@ -438,6 +455,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'accessory-dilator',
     name: 'Ureteric dilators',
     group: 'accessory',
+    model: 'balloonDilator',
     summary: 'Active dilators open the ureter now; a JJ stent left in place is the passive dilator.',
     specs: [
       { label: 'Nottingham (single-step)', value: '6/12 Fr or 6/14 Fr — 6 Fr tip widening along the shaft, polyethylene, 60 cm' },
@@ -457,6 +475,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'accessory-basket',
     name: 'Baskets & retropulsion devices',
     group: 'accessory',
+    model: 'basket',
     summary: 'Nitinol cages for retrieving fragments; tipless designs work closer to the parenchyma.',
     specs: [
       { label: 'Shaft sizes', value: '1.3–3.2 Fr across the common models' },
@@ -484,6 +503,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'drainage-foley',
     name: 'Foley catheters',
     group: 'drainage',
+    model: 'foley',
     summary:
       'The colour at the balloon port tells you the French size — worth knowing when someone hands you a catheter in the dark.',
     specs: [
@@ -516,6 +536,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'drainage-nephrostomy',
     name: 'Nephrostomy tubes',
     group: 'drainage',
+    model: 'malecot',
     summary:
       'Drains the kidney after the case, keeps a route back in for residual stone, and tamponades bleeding.',
     specs: [
@@ -540,6 +561,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'turp-loops',
     name: 'Loops & electrodes',
     group: 'turp',
+    model: 'resectoscope',
     summary: 'Each electrode has one job; picking the wrong one wastes time and bleeds.',
     specs: [
       { label: 'Standard cutting loop', value: 'The TURP workhorse; adenoma work uses thicker loops so you are not swapping mid-case' },
@@ -566,6 +588,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'pcnl-access',
     name: 'Access needles & tract dilators',
     group: 'pcnl',
+    model: 'pcnlAccess',
     summary: 'Getting into the collecting system, then opening a tract wide enough to work through.',
     specs: [
       { label: 'Two-part trocar-tip needle', value: '18 G, 20 cm — the most popular initial puncture needle' },
@@ -589,6 +612,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'pcnl-retrieval',
     name: 'Retrieval accessories',
     group: 'pcnl',
+    model: 'forceps',
     summary: 'Forceps chosen by how much room you have to open them.',
     specs: [
       { label: 'Triflange', value: 'Needs the most space to open; not easily dismantled' },

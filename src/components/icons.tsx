@@ -307,6 +307,16 @@ export function StentIcon({ className }: IconProps) {
   );
 }
 
+/** An open cube: view an instrument in 3D. */
+export function CubeIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className} aria-hidden="true">
+      <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+      <path d="M4 7.5 12 12l8-4.5M12 12v9" />
+    </svg>
+  );
+}
+
 /** Clipboard with ticks — a pre-op checklist. */
 export function ChecklistIcon({ className }: IconProps) {
   return (

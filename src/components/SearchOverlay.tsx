@@ -3,6 +3,7 @@ import { SEARCH_INDEX, type SearchItem } from '@/data/searchIndex';
 import type { Screen, ScreenLink } from '@/navigation';
 import { SearchIcon } from './icons';
 import { searchItems } from '@/lib/search';
+import { useBackHandler } from '@/lib/backButton';
 
 interface SearchOverlayProps {
   open: boolean;
@@ -27,6 +28,7 @@ export function SearchOverlay({
 }: SearchOverlayProps) {
   const [q, setQ] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  useBackHandler(onClose, open);
 
   useEffect(() => {
     if (open) {

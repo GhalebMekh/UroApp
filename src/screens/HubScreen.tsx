@@ -48,7 +48,7 @@ function Hub({
 const CLINICAL_ITEMS: HubItem[] = [
   { id: 'calculators', label: 'Calculators', note: 'Nomograms · risk' },
   { id: 'imaging', label: 'Imaging', note: 'PI-RADS · Bosniak' },
-  { id: 'instruments', label: 'Instruments', note: 'Scopes · lasers' },
+  { id: 'instruments', label: 'Instruments', note: 'Scopes · lasers · 3D' },
   { id: 'mdt', label: 'MDT case sheets', note: 'Tumour board' },
   { id: 'drugs', label: 'Drug interactions', note: 'Pharmacology' },
   { id: 'surveillance', label: 'Surveillance schedule', note: 'Follow-up' },

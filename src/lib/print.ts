@@ -157,8 +157,16 @@ export function saveFile(fileStem: string, ext: string, mime: string, content: s
   return downloadInBrowser(fileStem, ext, mime, content);
 }
 
-/** Native: render the document to a PDF and open the share sheet with it. */
+/**
+ * Native: iOS renders the document to a PDF and opens the share sheet with it;
+ * Android opens the system print dialog, whose "Save as PDF" does the same job.
+ */
 async function sharePdfOnNative(fileStem: string, fullHtml: string): Promise<void> {
+  if (Capacitor.getPlatform() === 'android') {
+    const { UroNative } = await import('./native');
+    await UroNative.printHtml({ html: fullHtml, jobName: fileStem });
+    return;
+  }
   const [{ UroNative }, { Share }] = await Promise.all([import('./native'), import('@capacitor/share')]);
   const { uri } = await UroNative.htmlToPdf({ html: fullHtml, fileName: `${slugify(fileStem)}.pdf` });
   await Share.share({ title: fileStem, url: uri, dialogTitle: 'Save or share' });
@@ -166,8 +174,9 @@ async function sharePdfOnNative(fileStem: string, fullHtml: string): Promise<voi
 
 /**
  * Save/export a full HTML document. Inside the iOS app it becomes a PDF in the
- * share sheet (never an .html file; a failure is reported with its reason); on
- * the web the .html file downloads.
+ * share sheet, on Android it opens the print dialog (Save as PDF); never an
+ * .html file, and a failure is reported with its reason. On the web the .html
+ * file downloads.
  */
 export function saveHtmlDocument(fileStem: string, fullHtml: string): boolean {
   if (Capacitor.isNativePlatform()) {

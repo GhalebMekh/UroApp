@@ -13,6 +13,7 @@
  * the flag on never GRANTS access — the tier itself still comes only from
  * the entitlement (CLAUDE.md: RevenueCat, never a local flag).
  */
+import { Capacitor } from '@capacitor/core';
 import type { Tier } from './entitlements';
 
 export type GatedFeature =
@@ -26,6 +27,7 @@ export type GatedFeature =
   | 'scenarios'
   | 'articles'
   | 'trials'
+  | 'models3d'
   | 'mdt'
   | 'cme'
   | 'audit';
@@ -41,6 +43,7 @@ export const FEATURE_TIER: Record<GatedFeature, Exclude<Tier, 'resident'>> = {
   scenarios: 'pro',
   articles: 'pro',
   trials: 'pro',
+  models3d: 'pro',
   mdt: 'elite',
   cme: 'elite',
   audit: 'elite',
@@ -57,6 +60,7 @@ export const FEATURE_LABEL: Record<GatedFeature, string> = {
   scenarios: 'Intra-op scenarios',
   articles: 'Weekly reads',
   trials: 'The landmark trials digest',
+  models3d: '3D instrument models',
   mdt: 'MDT case sheets',
   cme: 'The CME / CPD tracker',
   audit: 'Your surgical audit',
@@ -75,7 +79,10 @@ export function featuresOf(tier: Exclude<Tier, 'resident'>): GatedFeature[] {
 
 /**
  * Also needs the RevenueCat key: a build with the flag but no key would lock
- * paid features with nothing to buy.
+ * paid features with nothing to buy. Off on Android until Google Play billing
+ * is set up (purchases.ts only talks to the App Store), for the same reason.
  */
 export const PAYWALL_ENABLED =
-  import.meta.env.VITE_PAYWALL === 'on' && Boolean(import.meta.env.VITE_REVENUECAT_IOS_KEY?.trim());
+  import.meta.env.VITE_PAYWALL === 'on' &&
+  Boolean(import.meta.env.VITE_REVENUECAT_IOS_KEY?.trim()) &&
+  Capacitor.getPlatform() !== 'android';

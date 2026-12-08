@@ -10,6 +10,7 @@ import { EMERGENCIES } from './oncall';
 import { RAD_SYSTEMS } from './radiology';
 import { GUIDELINES } from './guidelines';
 import { TRIALS } from './trials';
+import { INSTRUMENTS } from './instruments';
 
 export interface SearchItem {
   label: string;
@@ -86,6 +87,7 @@ export const SEARCH_INDEX: SearchItem[] = [
     pedsId: t.id,
     keywords: kw(t.title, PEDS_KEYWORDS[t.id] ?? ''),
   })),
+  { label: 'Instruments', sub: 'Clinical · scopes, stents, 3D models', screen: 'instruments', keywords: kw('instruments 3d model cystoscope ureteroscope flexible semirigid resectoscope laser holmium thulium guidewire stent jj access sheath basket foley catheter nephrostomy malecot pcnl needle dilator forceps', ...INSTRUMENTS.map((i) => i.name)) },
   { label: 'Landmark trials', sub: 'Academic · trials digest', screen: 'trials', keywords: kw('landmark trials digest rct evidence journal club', ...TRIALS.map((t) => t.name)) },
   { label: 'TWIST score', sub: 'On-call · torsion', screen: 'residency', link: { residency: { section: 'oncall', emergency: 'torsion' } }, keywords: kw('twist testicular torsion score barbosa') },
   { label: 'Operative logbook', sub: 'OR · Logbook', screen: 'residency', link: { residency: { section: 'or', orTab: 'logbook' } }, keywords: kw('logbook surgical cases log role') },

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon background: the iOS icon's diagonal violet gradient
+     (top-left #8B7CF6 to bottom-right #3B4FD8). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="#8B7CF6"
+        android:centerColor="#6A5BE0"
+        android:endColor="#3B4FD8"
+        android:type="linear" />
+</shape>

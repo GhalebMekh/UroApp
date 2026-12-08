@@ -9,6 +9,7 @@
  */
 import { getJSON, removeItem, setJSON } from './storage';
 import { syncBaseKey } from './syncMerge';
+import { deleteAllPhotos } from './patientPhotos';
 
 const KEY = 'uroapp.applock.v1';
 
@@ -149,5 +150,6 @@ export async function saveLock(settings: LockSettings): Promise<void> {
  */
 export async function eraseLockedData(): Promise<void> {
   await Promise.all(PRIVATE_DATA_KEYS.flatMap((k) => [removeItem(syncBaseKey(k)), removeItem(k)]));
+  await deleteAllPhotos(); // ward and stent photos are files, not storage keys
   await saveLock(LOCK_OFF);
 }

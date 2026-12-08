@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { DateInput } from '@/components/DateInput';
+import { PhotoStrip } from '@/components/PhotoStrip';
+import { SwipeRow } from '@/components/SwipeRow';
+import { deleteOwnerPhotos } from '@/lib/patientPhotos';
 import { cn } from '@/lib/cn';
 import { getJSON, setJSON } from '@/lib/storage';
 import { onWardActionApplied } from '@/lib/notifications';
@@ -244,7 +247,11 @@ export function RoundingScreen() {
   }
   function remove(id: string) {
     persist(patients.filter((p) => p.id !== id));
+    void deleteOwnerPhotos(`ward:${id}`);
     if (selectedId === id) setSelectedId(null);
+  }
+  function confirmRemove(id: string) {
+    if (window.confirm('Delete this patient, their notes and photos? This can’t be undone.')) remove(id);
   }
 
   return (
@@ -257,7 +264,7 @@ export function RoundingScreen() {
           patient={selected}
           onBack={() => setSelectedId(null)}
           onChange={update}
-          onDelete={() => remove(selected.id)}
+          onDelete={() => confirmRemove(selected.id)}
         />
       ) : (
         <PatientList
@@ -268,7 +275,11 @@ export function RoundingScreen() {
             setStartInEdit(false);
             setSelectedId(id);
           }}
-          onDelete={remove}
+          onEdit={(id) => {
+            setStartInEdit(true);
+            setSelectedId(id);
+          }}
+          onDelete={confirmRemove}
         />
       )}
     </div>
@@ -314,12 +325,14 @@ function PatientList({
   loaded,
   onAdd,
   onOpen,
+  onEdit,
   onDelete,
 }: {
   patients: Patient[];
   loaded: boolean;
   onAdd: () => void;
   onOpen: (id: string) => void;
+  onEdit: (id: string) => void;
   onDelete: (id: string) => void;
 }) {
   const [handoverError, setHandoverError] = useState(false);
@@ -378,23 +391,22 @@ function PatientList({
               .filter(Boolean)
               .join(' · ');
             return (
-              <article key={p.id} className="flex items-center gap-3 rounded-[14px] border border-line bg-navy-2 p-4">
-                <button type="button" onClick={() => onOpen(p.id)} className="min-w-0 flex-1 text-left">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate text-[15px] font-medium">{p.name || 'Unnamed'}</span>
-                    <AdmissionBadge admission={p.admission} />
-                    <ReminderBadge reminders={p.reminders} />
-                  </div>
-                  <div className="mt-0.5 truncate text-[12px] text-muted-2">{meta || 'Tap to add details'}</div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onDelete(p.id)}
-                  aria-label="Remove patient"
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-[8px] border border-line text-muted-2 transition-colors hover:border-crimson hover:text-crimson"
-                >
-                  ✕
-                </button>
+              // Swipe left for Delete, press and hold for Edit / Delete (owner, 2026-11-26; same as Pre-op).
+              <article key={p.id} className="overflow-hidden rounded-[14px] border border-line bg-navy-2">
+                <SwipeRow onEdit={() => onEdit(p.id)} onDelete={() => onDelete(p.id)} className="rounded-none">
+                  <button
+                    type="button"
+                    onClick={() => onOpen(p.id)}
+                    className="block w-full select-none bg-navy-2 p-4 text-left [-webkit-touch-callout:none]"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="truncate text-[15px] font-medium">{p.name || 'Unnamed'}</span>
+                      <AdmissionBadge admission={p.admission} />
+                      <ReminderBadge reminders={p.reminders} />
+                    </div>
+                    <div className="mt-0.5 truncate text-[12px] text-muted-2">{meta || 'Tap to add details'}</div>
+                  </button>
+                </SwipeRow>
               </article>
             );
           })
@@ -984,6 +996,12 @@ function PatientDetail({
         />
       </div>
 
+      <div className="mt-5">
+        <Section title="Photos">
+          <PhotoStrip owner={`ward:${patient.id}`} />
+        </Section>
+      </div>
+
       <Section title="Progress: SOAP">
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <Field label="Subjective" value={note.s} onChange={(v) => setNote((n) => ({ ...n, s: v }))} textarea placeholder="Symptoms, overnight events" />
@@ -1351,6 +1369,10 @@ function PatientSummary({ patient: p, onBack, onEdit }: { patient: Patient; onBa
             })}
           </SummaryBlock>
         )}
+
+        <SummaryBlock title="Photos">
+          <PhotoStrip owner={`ward:${p.id}`} />
+        </SummaryBlock>
 
         {p.notes.length > 0 && (
           <SummaryBlock title="Progress (SOAP)">

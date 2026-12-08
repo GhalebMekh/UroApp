@@ -69,7 +69,7 @@
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
 	<key>NSCameraUsageDescription</key>
-	<string>UroApp uses the camera only when you photograph a CME certificate. The photo stays on this device.</string>
+	<string>UroApp uses the camera only when you photograph a CME certificate or add a clinical photo to a ward patient or stent. Photos stay inside UroApp on this device.</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>UroApp adds the urology conferences you choose to your calendar. It does not read your calendar.</string>
 	<key>NSCalendarsUsageDescription</key>

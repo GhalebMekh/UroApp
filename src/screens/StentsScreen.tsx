@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DateInput } from '@/components/DateInput';
+import { PhotoStrip } from '@/components/PhotoStrip';
+import { deleteOwnerPhotos } from '@/lib/patientPhotos';
 import { cn } from '@/lib/cn';
 import { todayISO } from '@/lib/date';
 import { getJSON, setJSON } from '@/lib/storage';
@@ -86,6 +88,7 @@ export function StentsScreen() {
   function remove(id: string) {
     if (window.confirm('Delete this stent from the register? This can’t be undone.')) {
       persist(stents.filter((s) => s.id !== id));
+      void deleteOwnerPhotos(`stent:${id}`);
     }
   }
 
@@ -207,6 +210,7 @@ function StentRow({
   onEdit?: () => void;
   onDelete: () => void;
 }) {
+  const [showPhotos, setShowPhotos] = useState(false);
   const status = stentStatus(s, today);
   const days = dwellDays(s, today);
   const action = 'min-h-[44px] rounded-[10px] px-3 text-[13px] font-medium transition-colors';
@@ -246,10 +250,23 @@ function StentRow({
             Edit
           </button>
         )}
+        <button
+          type="button"
+          onClick={() => setShowPhotos((v) => !v)}
+          aria-expanded={showPhotos}
+          className={cn(action, 'border border-line bg-navy text-ink hover:border-violet')}
+        >
+          {showPhotos ? 'Hide photos' : 'Photos'}
+        </button>
         <button type="button" onClick={onDelete} className={cn(action, 'text-muted hover:text-ink')}>
           Delete
         </button>
       </div>
+      {showPhotos && (
+        <div className="mt-3 border-t border-line pt-3">
+          <PhotoStrip owner={`stent:${s.id}`} />
+        </div>
+      )}
     </li>
   );
 }

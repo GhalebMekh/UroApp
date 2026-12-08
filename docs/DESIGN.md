@@ -53,7 +53,7 @@ first, then build it.
 ## Voice
 
 Dry and specific, like a good registrar's handover. Sentence case. Titles and labels have no full
-stop. No exclamation marks, no greetings, no hype words. Interface text avoids em dashes (use a
+stop. No exclamation marks, no hype words; the only greeting is Home's time-of-day title (owner, 2026-11-26). Interface text avoids em dashes (use a
 full stop, a comma, a colon or brackets); clinical content keeps its wording because it is tied to
 a cited source. Empty states say what will appear and the one action that makes it appear.
 Buttons name their object ("Add a case", "Save"). Confirmations state the consequence ("Delete

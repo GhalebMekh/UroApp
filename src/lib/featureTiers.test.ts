@@ -14,6 +14,7 @@ describe('tier map', () => {
       scenarios: 'pro',
       articles: 'pro',
       trials: 'pro',
+      models3d: 'pro',
       mdt: 'elite',
       cme: 'elite',
       audit: 'elite',
