@@ -1,0 +1,58 @@
+# Builds an installable Android debug APK (not signed for Google Play) and
+# attaches it to the run: Actions tab -> "Android debug APK" -> the run ->
+# Artifacts -> uroapp-debug-apk (a zip holding app-debug.apk).
+# Start it by hand with "Run workflow"; it also runs once when this file changes.
+# Same steps as the android-debug-apk workflow in codemagic.yaml.
+# Optional repository secrets VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY
+# turn on sign-in and sync; without them the build works offline-only.
+name: Android debug APK
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['.github/workflows/android-apk.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install, check and build web assets
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          VITE_PAYWALL= npx vitest run
+          npm run build
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uroapp-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14
