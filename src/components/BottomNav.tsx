@@ -155,7 +155,7 @@ export function BottomNav({ items, current, onNavigate }: BottomNavProps) {
         <span
           aria-hidden
           className={cn(
-            'pointer-events-none absolute inset-y-1.5 left-0 rounded-full bg-white/[0.18]',
+            'pointer-events-none absolute inset-y-1.5 left-0 rounded-full bg-white/[0.18] [[data-theme=light]_&]:bg-violet/[0.14]',
             'shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_8px_-2px_rgba(0,0,0,0.35)]',
             'motion-reduce:!transition-none',
           )}
@@ -181,7 +181,7 @@ export function BottomNav({ items, current, onNavigate }: BottomNavProps) {
                 aria-current={id === current ? 'page' : undefined}
                 className={cn(
                   'flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[11px] font-medium transition-colors',
-                  active ? 'text-white' : 'text-ink/75 hover:text-ink',
+                  active ? 'text-white [[data-theme=light]_&]:text-violet' : 'text-ink/75 hover:text-ink',
                 )}
               >
                 <Icon className="text-[20px]" />

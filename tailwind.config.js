@@ -18,13 +18,25 @@ export default {
     extend: {
       colors: {
         // Ink-navy ramp: page, card, raised surface, hairline; three text roles.
-        navy: { DEFAULT: '#0C1220', 2: '#121A29' },
-        steel: '#1A2333',
-        line: '#232C3C',
-        ink: '#ECEFF4',
-        muted: { DEFAULT: '#A3AAB8', 2: '#7D8597' },
+        // Light or dark (owner 2026-12-10: "I want light mode"): the values are CSS
+        // variables in index.css, switched by data-theme on <html> (lib/theme.ts).
+        // Dark: #0C1220 / #121A29 / #1A2333 / #232C3C, ink #ECEFF4, muted #A3AAB8 / #7D8597.
+        navy: { DEFAULT: 'rgb(var(--navy) / <alpha-value>)', 2: 'rgb(var(--navy-2) / <alpha-value>)' },
+        steel: 'rgb(var(--steel) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        // Fixed dark ink for text on white controls inside the coloured headers; never themed.
+        night: '#0C1220',
+        muted: { DEFAULT: 'rgb(var(--muted) / <alpha-value>)', 2: 'rgb(var(--muted-2) / <alpha-value>)' },
         // The one accent. violet = text/selection on dark; violet-deep = filled buttons.
-        violet: { DEFAULT: '#8B7CF6', deep: '#6D5BE0', press: '#5B4BCB', soft: '#b4a9fa' },
+        // User-chosen since 2026-12-09 (owner feedback: more colour options): violet (default),
+        // ocean blue or aqua, set by data-accent on <html> (index.css, lib/accent.ts).
+        violet: {
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          deep: 'rgb(var(--accent-deep) / <alpha-value>)',
+          press: 'rgb(var(--accent-press) / <alpha-value>)',
+          soft: 'rgb(var(--accent-soft) / <alpha-value>)',
+        },
         // Risk colour-coding: crimson = risk/emergency, amber = moderate, teal = low/normal.
         // Muted clinical tones (owner, 2026-10-31): brick, ochre and sage replace the
         // saturated red/amber/teal. Token names are kept so every screen follows.
@@ -36,6 +48,8 @@ export default {
         // risk colours above. Oncology keeps the signature violet. See lib/specialty.
         spec: {
           // Toned down in the unslop pass so they sit inside the palette as small dots.
+          onco: '#8B7CF6', // oncology — the original violet, fixed whatever the accent
+          'onco-soft': '#b4a9fa',
           endo: '#6E93D8', // endourology & stones — blue
           func: '#6FB0D2', // functional, LUTS & BPH — sky
           andro: '#9DB86B', // andrology & infertility — lime
@@ -62,14 +76,14 @@ export default {
       },
       boxShadow: {
         // Neutral depth only — no coloured glows (unslop).
-        device: '0 0 0 1px #232C3C, 0 32px 64px -24px rgba(0,0,0,.8)',
+        device: '0 0 0 1px rgb(var(--line)), 0 32px 64px -24px rgba(0,0,0,.8)',
         raised: 'inset 0 1px 0 rgba(255,255,255,0.08)',
       },
       // Section headers (owner, 2026-11-22: "the moving bubbles and colours like before,
       // with unslop edits"). Each is ONE hue with a slight tone shift inside it, never a
       // blend of two hues: violet default, brick for on-call, pink for paediatrics.
       backgroundImage: {
-        'violet-hero': 'linear-gradient(160deg, #6757D9 0%, #5141BC 100%)',
+        'violet-hero': 'linear-gradient(160deg, rgb(var(--hero-from)) 0%, rgb(var(--hero-to)) 100%)',
         'emergency-hero': 'linear-gradient(160deg, #A9554C 0%, #8C443D 100%)',
         'peds-hero': 'linear-gradient(160deg, #B7678A 0%, #985472 100%)',
       },

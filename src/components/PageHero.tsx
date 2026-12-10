@@ -156,7 +156,7 @@ export function HeroTabs<T extends string>({
             className={cn(
               'flex min-h-[44px] items-center justify-center gap-1.5 rounded-[8px] py-2 text-[13px] font-medium transition-colors',
               dense ? 'px-1' : 'px-2',
-              active ? 'bg-white text-navy' : 'text-white/85 hover:bg-white/10',
+              active ? 'bg-white text-night' : 'text-white/85 hover:bg-white/10',
             )}
           >
             {it.label}
@@ -191,7 +191,7 @@ export function HeroChips<T extends string>({
             className={cn(
               'min-h-[44px] rounded-[10px] border px-3.5 py-2 text-[13px] font-medium transition-colors',
               active
-                ? 'border-white bg-white text-navy'
+                ? 'border-white bg-white text-night'
                 : 'border-white/20 bg-white/[0.10] text-white/90 hover:bg-white/[0.16]',
             )}
           >

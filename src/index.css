@@ -3,8 +3,57 @@
 @tailwind utilities;
 
 @layer base {
+  /* Accent colour, chosen in More (lib/accent.ts). RGB channels so Tailwind's
+     /opacity modifiers keep working. Each "deep" keeps white text at 4.5:1. */
+  :root,
+  :root[data-accent='violet'] {
+    --accent: 139 124 246;
+    --accent-deep: 109 91 224;
+    --accent-press: 91 75 203;
+    --accent-soft: 180 169 250;
+    --hero-from: 103 87 217;
+    --hero-to: 81 65 188;
+  }
+  :root[data-accent='blue'] {
+    --accent: 111 157 242;
+    --accent-deep: 58 111 216;
+    --accent-press: 47 93 184;
+    --accent-soft: 169 196 247;
+    --hero-from: 63 114 208;
+    --hero-to: 47 93 184;
+  }
+  :root[data-accent='aqua'] {
+    --accent: 77 182 196;
+    --accent-deep: 26 127 140;
+    --accent-press: 20 107 118;
+    --accent-soft: 151 214 223;
+    --hero-from: 30 135 148;
+    --hero-to: 23 112 124;
+  }
+
+  /* Ground and text, dark (default) or light (lib/theme.ts). RGB channels. */
   :root {
     color-scheme: dark;
+    --navy: 12 18 32;
+    --navy-2: 18 26 41;
+    --steel: 26 35 51;
+    --line: 35 44 60;
+    --ink: 236 239 244;
+    --muted: 163 170 184;
+    --muted-2: 125 133 151;
+  }
+  /* Light: cool paper greys; muted text keeps 4.5:1 on white. The accent used as
+     text and selection takes its deep shade so it stays readable on white. */
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --navy: 232 236 242;
+    --navy-2: 248 249 251;
+    --steel: 238 241 246;
+    --line: 212 218 227;
+    --ink: 20 26 38;
+    --muted: 82 91 108;
+    --muted-2: 104 113 131;
+    --accent: var(--accent-deep);
   }
 
   html {
@@ -95,6 +144,14 @@
     backdrop-filter: blur(16px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.28);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  /* Light theme: frosted white instead of smoked navy. */
+  :root[data-theme='light'] .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
+    border: 1px solid rgba(20, 26, 38, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 12px 32px -12px rgba(20, 26, 38, 0.25);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .glass {
