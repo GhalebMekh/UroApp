@@ -39,6 +39,12 @@ first, then build it.
 - **Accent.** `violet` for text and selection on dark; `violet-deep` for filled buttons (white text
   reaches 4.5:1); `violet-press` for their pressed/hover state. Used rarely: the primary action,
   the selected item, a link.
+- **Accent choice** (owner 2026-12-09). The user picks violet (default), ocean blue or aqua in
+  More, Appearance. The `violet*` tokens and the header tint are CSS variables that follow the
+  choice; the navy ground, risk colours and specialty dots never change. Every option keeps white
+  on `violet-deep` at 4.5:1 or better.
+- **Home** (owner 2026-12-09, "easier and friendlier"). Large labelled shortcut tiles first, two
+  per row on a phone, then On-call. The other cards are off by default and return through Edit Home.
 - **Risk.** `teal` low, `amber` moderate, `crimson` high and emergencies. Only for meaning.
 - **Specialty dots.** `spec-*`, toned to sit inside the palette; small dots in navigation only.
 - **Type sizes.** 11 (tab-bar labels only), 12, 13, 14, 15, 16, 18, 20, 24, 28, 32. Weights 400

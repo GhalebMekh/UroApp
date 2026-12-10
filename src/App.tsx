@@ -81,6 +81,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  /** OR training: rehearsal and scenarios are one section; switching tabs swaps in place. */
+  function switchTraining(screen: 'rehearsal' | 'scenarios') {
+    setCurrentScreen(screen);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   /** Open one calculator on its own screen, from anywhere (search, Home, MDT, the list). */
   function openCalculator(id: string) {
     setCalcId(id);
@@ -224,12 +230,12 @@ export default function App() {
           {currentScreen === 'conferences' && <ConferencesScreen />}
           {currentScreen === 'rehearsal' && (
             <ProGate feature="rehearsal">
-              <OperativeRehearsalScreen initialProcedureId={rehearsalFocus} onInitialHandled={clearRehearsalFocus} />
+              <OperativeRehearsalScreen initialProcedureId={rehearsalFocus} onInitialHandled={clearRehearsalFocus} onSwitch={switchTraining} />
             </ProGate>
           )}
           {currentScreen === 'scenarios' && (
             <ProGate feature="scenarios">
-              <IntraopScenariosScreen />
+              <IntraopScenariosScreen onSwitch={switchTraining} />
             </ProGate>
           )}
           {currentScreen === 'drugs' && <DrugsScreen />}

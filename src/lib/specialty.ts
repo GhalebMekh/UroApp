@@ -19,8 +19,8 @@ export interface SpecialtyStyle {
 export const SPECIALTY: Record<Specialty, SpecialtyStyle> = {
   oncology: {
     label: 'Oncology',
-    text: 'text-violet-soft',
-    chip: 'border-violet/40 bg-violet/[0.14] text-violet-soft',
+    text: 'text-spec-onco-soft',
+    chip: 'border-spec-onco/40 bg-spec-onco/[0.14] text-spec-onco-soft',
   },
   endourology: {
     label: 'Endourology & stones',

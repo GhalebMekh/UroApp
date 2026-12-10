@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { PROCEDURES, type Procedure } from '@/data/procedures';
 import { cn } from '@/lib/cn';
 import { PageBody, PageHero } from '@/components/PageHero';
+import { TrainingTabs, type TrainingScreen } from '@/components/TrainingTabs';
 import { getJSON, setJSON } from '@/lib/storage';
 import {
   REHEARSAL_STORAGE_KEY,
@@ -58,9 +59,11 @@ const MODES: { id: RehearsalMode; label: string }[] = [
 export function OperativeRehearsalScreen({
   initialProcedureId,
   onInitialHandled,
+  onSwitch,
 }: {
   initialProcedureId?: string | null;
   onInitialHandled?: () => void;
+  onSwitch?: (s: TrainingScreen) => void;
 }) {
   const [procedureId, setProcedureId] = useState(
     PROCEDURES.find((p) => p.id === initialProcedureId)?.id ?? PROCEDURES[0]?.id ?? '',
@@ -114,10 +117,12 @@ export function OperativeRehearsalScreen({
   return (
     <>
       <PageHero
-        eyebrow="OR rehearsal"
+        eyebrow="OR training"
         title="Operative rehearsal"
         lede="Rebuild the operation, quick-fire the next step, or test yourself on what is at risk. Steps, anatomy and danger zones come from each procedure’s cited source."
-      />
+      >
+        <TrainingTabs value="rehearsal" onSwitch={onSwitch} />
+      </PageHero>
       <PageBody narrow>
 
         <label className="block">

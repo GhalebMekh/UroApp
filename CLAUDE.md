@@ -66,6 +66,8 @@ blueprint and the prioritized roadmap in `/docs/PRD_v2.md`.
   rebound is kept on purpose (owner).
 - Ground (greyer ink-navy since the unslop pass): page `#0C1220`; cards `#121A29`; steel
   `#1A2333`; lines `#232C3C`; text ink `#ECEFF4` / muted `#A3AAB8` / muted-2 `#7D8597`
+- Light/dark is user-chosen (owner 2026-12-10): Dark (default) / Light / Device in More → Appearance (`lib/theme.ts`, `data-theme` on <html>). Ground and text tokens are CSS variables in index.css; use the tokens, never hard-code hexes, and check new UI in both themes.
+- Accent is user-chosen (owner 2026-12-09): violet `#8B7CF6` default, ocean blue or aqua, via CSS variables in index.css + `lib/accent.ts` (More → Appearance). Keep using the `violet*` classes; they follow the choice. Never hard-code the accent hex; oncology uses the fixed `spec-onco` token.
 - Signature accent: violet `#8B7CF6` (oncology). Risk colours are muted clinical tones (owner
   2026-10-31, replacing saturated red/teal as "looking AI-generated"): `crimson` token = brick
   `#C2655A` (risk/emergency only), `teal` token = sage `#7FA88A` (low), `amber` token = ochre

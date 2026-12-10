@@ -61,8 +61,7 @@ const ACADEMIC_ITEMS: HubItem[] = [
   { id: 'trials', label: 'Landmark trials', note: 'ProtecT · CARMENA · POUT' },
   { id: 'conferences', label: 'Conferences', note: 'Dates · calendar' },
   { id: 'cme', label: 'CME / CPD tracker', note: 'Hours · cycle' },
-  { id: 'rehearsal', label: 'Operative rehearsal', note: 'Step drill' },
-  { id: 'scenarios', label: 'Intra-op scenarios', note: 'Decision case' },
+  { id: 'rehearsal', label: 'OR training', note: 'Rehearsal · scenarios' },
 ];
 
 export function ClinicalHubScreen({ onNavigate }: { onNavigate: (s: Screen) => void }) {

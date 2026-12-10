@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { SCENARIOS, type Scenario } from '@/data/scenarios';
 import { cn } from '@/lib/cn';
 import { PageBody, PageHero } from '@/components/PageHero';
+import { TrainingTabs, type TrainingScreen } from '@/components/TrainingTabs';
 
 type Status = 'playing' | 'failed' | 'complete';
 
@@ -12,7 +13,7 @@ const LEVELS: { id: Level; label: string; hint: string }[] = [
   { id: 'advanced', label: 'Advanced', hint: 'Complications that lead into each other' },
 ];
 
-export function IntraopScenariosScreen() {
+export function IntraopScenariosScreen({ onSwitch }: { onSwitch?: (s: TrainingScreen) => void } = {}) {
   const [level, setLevel] = useState<Level>('core');
   const inLevel = SCENARIOS.filter((s) => levelOf(s) === level);
   const [scenarioId, setScenarioId] = useState(SCENARIOS[0]?.id ?? '');
@@ -74,10 +75,12 @@ export function IntraopScenariosScreen() {
   return (
     <>
       <PageHero
-        eyebrow="OR decisions"
+        eyebrow="OR training"
         title="Intra-op scenarios"
         lede="Work a case decision by decision. Each turn shows the situation; choose the next move and see the consequence. The preferred action is drawn from the cited guideline, and a poor choice can end the case."
-      />
+      >
+        <TrainingTabs value="scenarios" onSwitch={onSwitch} />
+      </PageHero>
       <PageBody narrow>
 
         {/* Difficulty groups */}

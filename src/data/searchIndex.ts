@@ -96,8 +96,8 @@ export const SEARCH_INDEX: SearchItem[] = [
   { label: 'Rounding list', sub: 'Inpatient', screen: 'residency', link: { residency: { section: 'inpatient' } }, keywords: kw('rounding ward round patient list progress plan') },
   { label: 'Surveillance schedule', sub: 'Follow-up calendar', screen: 'surveillance', keywords: kw('surveillance schedule follow-up calendar nmibc cystoscopy rcc renal mass stone metabolic 24-hour urine') },
   { label: 'Conferences', sub: 'Calendar', screen: 'conferences', keywords: kw('conferences congress meeting aua eau siu wcet arab association urology dates calendar ics jeddah') },
-  { label: 'Operative rehearsal', sub: 'OR drill', screen: 'rehearsal', keywords: kw('operative rehearsal simulator surgery steps sequence order drill viva or training procedure') },
-  { label: 'Intra-op scenarios', sub: 'Decision case', screen: 'scenarios', keywords: kw('intraoperative scenario decision case simulator turbt branching complications management or training') },
+  { label: 'Operative rehearsal', sub: 'OR training', screen: 'rehearsal', keywords: kw('operative rehearsal simulator surgery steps sequence order drill viva or training procedure') },
+  { label: 'Intra-op scenarios', sub: 'OR training', screen: 'scenarios', keywords: kw('intraoperative scenario decision case simulator turbt branching complications management or training') },
   { label: 'Drug interactions', sub: 'Pharmacology', screen: 'drugs', keywords: kw('drug interactions pde5i nitrates alpha-blocker antimuscarinic mirabegron testosterone warfarin fluoroquinolone tmp-smx interaction') },
   { label: 'Consent generator', sub: 'OR · bilingual', screen: 'residency', link: { residency: { section: 'or', orTab: 'consent' } }, keywords: kw('consent generator bilingual arabic english surgical complications turp vasectomy nephrectomy circumcision hypospadias pyeloplasty orchidopexy pediatric موافقة ختان') },
 ];

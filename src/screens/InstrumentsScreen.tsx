@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { CitationNote } from '@/components/CitationNote';
+import { cn } from '@/lib/cn';
 import { CubeIcon } from '@/components/icons';
 import { HeroChips, PageBody, PageHero } from '@/components/PageHero';
 import { ProGate } from '@/components/ProGate';
@@ -123,6 +124,8 @@ function InstrumentDetails({ item }: { item: Instrument }) {
  */
 function ModelSheet({ item, onClose }: { item: Instrument; onClose: () => void }) {
   useBackHandler(onClose);
+  const views = [{ model: item.model!, label: item.modelLabel ?? 'Model' }, ...(item.moreModels ?? [])];
+  const [modelId, setModelId] = useState(views[0]!.model);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -144,6 +147,25 @@ function ModelSheet({ item, onClose }: { item: Instrument; onClose: () => void }
       </div>
 
       <div className="mx-auto max-w-wrap px-4 pt-4">
+        {views.length > 1 && (
+          <div role="tablist" aria-label="Models" className="mb-3 flex gap-2">
+            {views.map((v) => (
+              <button
+                key={v.model}
+                type="button"
+                role="tab"
+                aria-selected={v.model === modelId}
+                onClick={() => setModelId(v.model)}
+                className={cn(
+                  'min-h-[44px] rounded-[10px] border px-4 text-[14px] font-medium transition-colors',
+                  v.model === modelId ? 'border-violet bg-violet-deep text-white' : 'border-line bg-navy-2 text-muted hover:bg-steel',
+                )}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
+        )}
         <ProGate feature="models3d" inline>
           <Suspense
             fallback={
@@ -152,7 +174,7 @@ function ModelSheet({ item, onClose }: { item: Instrument; onClose: () => void }
               </div>
             }
           >
-            <InstrumentModelPanel modelId={item.model!} />
+            <InstrumentModelPanel key={modelId} modelId={modelId} />
           </Suspense>
         </ProGate>
 

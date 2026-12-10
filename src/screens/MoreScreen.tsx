@@ -4,6 +4,7 @@ import { lockApp, passcodeEnabled } from '@/lib/passcode';
 import { AppLockSettings } from '@/components/AppLockSettings';
 import { AccountSettings } from '@/components/AccountSettings';
 import { NotificationSettings } from '@/components/NotificationSettings';
+import { AccentSettings } from '@/components/AccentSettings';
 import { SubscriptionSettings } from '@/components/SubscriptionSettings';
 import { previewMode } from '@/lib/preview';
 import { PAYWALL_ENABLED } from '@/lib/featureTiers';
@@ -30,7 +31,7 @@ export function MoreScreen() {
       <PageHero
         eyebrow="UroApp"
         title="More"
-        lede="Your account and backup, app lock, purchases and the medical disclaimer."
+        lede="Your account and backup, appearance, app lock, purchases and the medical disclaimer."
       />
       <PageBody narrow>
         {/* First, so the profile button on Home lands on it. */}
@@ -52,6 +53,8 @@ export function MoreScreen() {
             Clinical responsibility remains with the treating physician.
           </p>
         </section>
+
+        <AccentSettings />
 
         <AppLockSettings />
 
