@@ -48,7 +48,8 @@ export function Dashboard({
     conference: <ConferenceCard onOpen={() => onNavigate('conferences')} />,
     cme: <CmeCard onOpen={() => onNavigate('cme')} />,
   };
-  const shown = layout.order.filter((c) => !layout.hidden.includes(c));
+  // The shortcut tiles always show: the old editor could hide them and leave Home blank (owner, 2026-12-10).
+  const shown = layout.order.filter((c) => c === 'quick' || !layout.hidden.includes(c));
 
   return (
     <>
@@ -61,7 +62,7 @@ export function Dashboard({
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-flow-row-dense lg:grid-cols-3">
               {shown.map((c) => (
-                <div key={c} className={c === 'quick' ? 'grid sm:col-span-2' : 'grid'}>
+                <div key={c} className={c === 'quick' ? 'grid sm:col-span-2 lg:col-span-3' : 'grid'}>
                   {cards[c]}
                 </div>
               ))}

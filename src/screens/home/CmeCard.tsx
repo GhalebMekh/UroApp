@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { getJSON } from '@/lib/storage';
 import { todayISO } from '@/lib/date';
-import { hasAccess, useEntitlements } from '@/lib/entitlements';
+import { TIER_LABEL, hasAccess, useEntitlements } from '@/lib/entitlements';
 import { FEATURE_TIER } from '@/lib/featureTiers';
 import {
   CME_ACTIVITIES_KEY,
@@ -19,7 +19,8 @@ import { DashCard } from './DashCard';
 /**
  * CPD nudges on Home: the renewal reminder (cycle ends within a few months and
  * the target isn't met) and attended conferences waiting to be logged.
- * Hidden when there is nothing to say, or without the CME tracker's tier.
+ * Says so plainly when there is nothing due or the plan doesn't include the
+ * tracker: a card the user switched on never vanishes.
  */
 export function CmeCard({ onOpen }: { onOpen: () => void }) {
   const { tier } = useEntitlements();
@@ -39,7 +40,15 @@ export function CmeCard({ onOpen }: { onOpen: () => void }) {
     );
   }, [allowed, today]);
 
-  if (!allowed || (!reminder && due.length === 0)) return null;
+  if (!allowed || (!reminder && due.length === 0)) {
+    return (
+      <DashCard title="CME / CPD" action={{ label: 'Open', onClick: onOpen }}>
+        <p className="text-[13px] text-muted">
+          {allowed ? 'Nothing due. No conferences waiting to be logged.' : `The CPD tracker is part of ${TIER_LABEL[FEATURE_TIER.cme]}.`}
+        </p>
+      </DashCard>
+    );
+  }
 
   return (
     <DashCard title="CME / CPD" action={{ label: 'Open', onClick: onOpen }}>

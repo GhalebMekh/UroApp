@@ -1,10 +1,15 @@
 import type { ScreenLink } from '@/navigation';
 import { hasAccess, useEntitlements, TIER_LABEL } from '@/lib/entitlements';
 import { FEATURE_TIER, PAYWALL_ENABLED } from '@/lib/featureTiers';
-import { DashCard } from './DashCard';
+import { cn } from '@/lib/cn';
 import { tileById, type Tile } from './quickTiles';
 
-/** Launcher for the user's pinned workspaces: 4 per row on a phone, 6 when wide. */
+/**
+ * The user's pinned workspaces as large labelled tiles: the first thing on
+ * Home (owner feedback 2026-12-09: "make the home screen easier and
+ * friendlier"). Two per row on a phone, three on a wide phone or small
+ * tablet, four on iPad. Each tile is its own card, so nothing is boxed twice.
+ */
 export function QuickAccess({
   ids,
   onOpenLink,
@@ -17,38 +22,39 @@ export function QuickAccess({
   const { tier } = useEntitlements();
   const tiles = ids.map(tileById).filter((t): t is Tile => !!t);
 
-  return (
-    <DashCard title="Quick access" className={className}>
-      {tiles.length === 0 ? (
+  if (tiles.length === 0) {
+    return (
+      <section className={cn('rounded-card border border-line bg-navy-2 p-5', className)}>
         <p className="text-[13px] text-muted">No shortcuts pinned. Tap Edit Home to add some.</p>
-      ) : (
-        <div className="grid grid-cols-4 gap-1 md:grid-cols-6">
-          {tiles.map(({ id, label, Icon, link, feature }) => {
-            const required = feature ? FEATURE_TIER[feature] : null;
-            const locked = PAYWALL_ENABLED && required !== null && !hasAccess(tier, required);
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onOpenLink(link)}
-                className="group relative flex min-h-[44px] flex-col items-center gap-2 rounded-[12px] px-1 py-2.5 text-center transition-colors hover:bg-steel"
-              >
-                <span className="grid h-8 w-8 place-items-center text-[24px] text-ink">
-                  <Icon />
-                </span>
-                <span className="text-[12px] font-medium leading-tight text-muted transition-colors group-hover:text-ink">
-                  {label}
-                </span>
-                {locked && required && (
-                  <span className="absolute right-1 top-1 text-[11px] text-muted-2">
-                    {TIER_LABEL[required]}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </DashCard>
+      </section>
+    );
+  }
+
+  return (
+    <nav aria-label="Shortcuts" className={cn('grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4', className)}>
+      {tiles.map(({ id, label, note, Icon, link, feature }) => {
+        const required = feature ? FEATURE_TIER[feature] : null;
+        const locked = PAYWALL_ENABLED && required !== null && !hasAccess(tier, required);
+        return (
+          <button
+            key={id}
+            type="button"
+            onClick={() => onOpenLink(link)}
+            className="group relative flex min-h-[108px] flex-col items-start justify-between gap-3 rounded-card border border-line bg-navy-2 p-4 text-left transition-colors hover:bg-steel"
+          >
+            <span className="grid h-10 w-10 place-items-center rounded-[12px] bg-steel text-[22px] text-violet transition-colors group-hover:bg-navy-2">
+              <Icon />
+            </span>
+            <span className="block">
+              <span className="block text-[16px] font-medium leading-tight text-ink">{label}</span>
+              <span className="mt-1 block text-[12px] leading-tight text-muted-2">{note}</span>
+            </span>
+            {locked && required && (
+              <span className="absolute right-3 top-3 text-[11px] text-muted-2">{TIER_LABEL[required]}</span>
+            )}
+          </button>
+        );
+      })}
+    </nav>
   );
 }

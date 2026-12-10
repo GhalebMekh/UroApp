@@ -6,7 +6,7 @@
 import { useSyncExternalStore } from 'react';
 import { getJSON, setJSON } from './storage';
 
-export const HOME_CARDS = ['oncall', 'tools', 'quick', 'practice', 'conference', 'cme'] as const;
+export const HOME_CARDS = ['quick', 'oncall', 'tools', 'practice', 'conference', 'cme'] as const;
 export type HomeCard = (typeof HOME_CARDS)[number];
 
 // 12 so the default 8 leave room: with every place full, new picks silently did nothing (owner, build 9).
@@ -19,8 +19,15 @@ export interface HomeLayout {
   quick: string[] | null;
 }
 
-const STORAGE_KEY = 'uroapp.home.v1';
-export const DEFAULT_LAYOUT: HomeLayout = { order: [...HOME_CARDS], hidden: [], quick: null };
+// v2 (owner feedback 2026-12-09, "make Home easier"): big tiles first, on-call under them,
+// the other cards hidden until the user adds them back. Pinned tiles carry over from v1.
+const STORAGE_KEY = 'uroapp.home.v2';
+const LEGACY_KEY = 'uroapp.home.v1';
+export const DEFAULT_LAYOUT: HomeLayout = {
+  order: [...HOME_CARDS],
+  hidden: ['tools', 'practice', 'conference', 'cme'],
+  quick: null,
+};
 
 /** Coerce stored data into a valid layout; unknown ids dropped, missing cards appended. */
 export function normalizeLayout(raw: unknown, knownTiles?: ReadonlySet<string>): HomeLayout {
@@ -35,7 +42,7 @@ export function normalizeLayout(raw: unknown, knownTiles?: ReadonlySet<string>):
       .filter((id) => !knownTiles || knownTiles.has(id))
       .slice(0, MAX_QUICK);
   }
-  return { order, hidden: cards(r.hidden), quick };
+  return { order, hidden: Array.isArray(r.hidden) ? cards(r.hidden) : [...DEFAULT_LAYOUT.hidden], quick };
 }
 
 /** Swap an item with its neighbour; out-of-range moves return the list unchanged. */
@@ -64,10 +71,16 @@ function subscribe(listener: () => void) {
   listeners.add(listener);
   if (!loadStarted) {
     loadStarted = true;
-    void getJSON<unknown>(STORAGE_KEY, null).then((raw) => {
+    void (async () => {
+      let raw = await getJSON<unknown>(STORAGE_KEY, null);
+      if (raw === null) {
+        // First run of the new Home: keep only the tiles the user had pinned.
+        const old = await getJSON<{ quick?: unknown } | null>(LEGACY_KEY, null);
+        raw = { quick: old?.quick ?? null };
+      }
       state = normalizeLayout(raw);
       listeners.forEach((l) => l());
-    });
+    })();
   }
   return () => listeners.delete(listener);
 }
