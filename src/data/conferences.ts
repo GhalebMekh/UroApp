@@ -29,6 +29,8 @@ export interface Conference {
   country: string;
   /** Official congress or society website. */
   url: string;
+  /** A workshop, course or masterclass rather than a congress (owner 2026-12-10). Absent means a congress. */
+  kind?: 'congress' | 'workshop';
   /** Whether the venue is in the Gulf/MENA region (owner focus). */
   regional?: boolean;
   notes: string;
@@ -62,7 +64,8 @@ function isConference(x: unknown): x is Conference {
     // The list comes over the network: links must be plain https pages.
     typeof c.url === 'string' &&
     c.url.startsWith('https://') &&
-    (c.regional === undefined || typeof c.regional === 'boolean')
+    (c.regional === undefined || typeof c.regional === 'boolean') &&
+    (c.kind === undefined || c.kind === 'congress' || c.kind === 'workshop')
   );
 }
 
@@ -83,3 +86,6 @@ export const BUNDLED_CONFERENCE_FEED: ConferenceFeed = isConferenceFeed(bundledF
 
 /** The built-in list (the screens use lib/conferencesFeed, which may have a newer one). */
 export const CONFERENCES: Conference[] = BUNDLED_CONFERENCE_FEED.conferences;
+
+/** True for workshops, courses and masterclasses. */
+export const isWorkshop = (c: Conference): boolean => c.kind === 'workshop';

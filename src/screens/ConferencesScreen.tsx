@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { loadAttending, saveAttending, toggleAttending, type AttendingConference } from '@/lib/cmeConferences';
-import type { Conference } from '@/data/conferences';
+import { isWorkshop, type Conference } from '@/data/conferences';
 import { useConferenceFeed } from '@/lib/conferencesFeed';
-import { PageBody, PageHero } from '@/components/PageHero';
+import { HeroTabs, PageBody, PageHero } from '@/components/PageHero';
 import { saveICS, type CalendarEvent } from '@/lib/ics';
 import { todayISO } from '@/lib/date';
 import { daysUntil, formatSpan, upcomingConferences } from '@/lib/conferenceDates';
@@ -36,7 +36,14 @@ export function ConferencesScreen() {
 
   const feed = useConferenceFeed();
   const today = useMemo(() => todayISO(), []);
-  const upcoming = useMemo(() => upcomingConferences(feed.conferences, today), [feed, today]);
+  const all = useMemo(() => upcomingConferences(feed.conferences, today), [feed, today]);
+  // Congresses and workshops/courses (owner 2026-12-10: "add workshops for urology").
+  const [show, setShow] = useState<'all' | 'congress' | 'workshop'>('all');
+  const upcoming = useMemo(
+    () => all.filter((c) => show === 'all' || (show === 'workshop') === isWorkshop(c)),
+    [all, show],
+  );
+  const count = (k: 'congress' | 'workshop') => all.filter((c) => (k === 'workshop') === isWorkshop(c)).length;
 
   function addOne(c: Conference) {
     setExportError(false);
@@ -53,8 +60,18 @@ export function ConferencesScreen() {
       <PageHero
         eyebrow="Calendar"
         title="Conferences"
-        lede="Upcoming urology congresses: dates, venue and the official website. Add any one to your calendar, or add them all at once. Always confirm on the official site before booking; dates can change."
+        lede="Upcoming urology congresses, workshops and courses: dates, venue and the official website. Add any one to your calendar, or add them all at once. Always confirm on the official site before booking; dates can change."
       >
+        <HeroTabs
+          className="mb-3"
+          value={show}
+          onChange={setShow}
+          items={[
+            { id: 'all', label: 'All', count: all.length },
+            { id: 'congress', label: 'Congresses', count: count('congress') },
+            { id: 'workshop', label: 'Workshops', count: count('workshop') },
+          ]}
+        />
         <p className="text-[12px] text-white/70">
           List updated{' '}
           {new Date(feed.updatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
@@ -64,7 +81,7 @@ export function ConferencesScreen() {
 
         {upcoming.length === 0 && (
           <p className="rounded-[16px] border border-line bg-navy-2 p-5 text-[13px] text-muted">
-            No upcoming congresses are listed yet. New dates are added once each society confirms them.
+            {show === 'workshop' ? 'No upcoming workshops are listed yet.' : 'No upcoming congresses are listed yet.'} New dates are added once the organiser confirms them.
           </p>
         )}
 
@@ -94,6 +111,11 @@ export function ConferencesScreen() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-[16px] font-medium">{c.name}</h3>
+                      {isWorkshop(c) && (
+                        <span className="rounded-full border border-line bg-steel px-2 py-0.5 text-[12px] font-medium text-muted">
+                          Workshop
+                        </span>
+                      )}
                       {c.regional && (
                         <span className="rounded-full border border-teal/50 bg-teal/[0.12] px-2 py-0.5 text-[12px] font-medium text-teal">
                           Regional
@@ -170,7 +192,7 @@ export function ConferencesScreen() {
         </div>
 
         <p className="text-[12px] text-muted-2">
-          Dates and venues were verified against each congress’s official source when this list was
+          Dates and venues were verified against each organiser’s official page when this list was
           compiled. In the iPhone app they go straight into your calendar; on the web you get an .ics file.
         </p>
       </PageBody>

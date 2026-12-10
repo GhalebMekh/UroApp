@@ -1,6 +1,6 @@
 # Updating the conference list
 
-The Conferences screen and the Home "Next congress" card read
+The Conferences screen (congresses and workshops) and the Home "Next congress" card read
 `src/data/conferences.json`.
 
 - The file is **built into the app**, so the list works offline and during App Review.
@@ -36,6 +36,8 @@ The Conferences screen and the Home "Next congress" card read
    - Dates are `yyyy-mm-dd`; `endDate` is the last day, inclusive.
    - `url` must start with `https://`.
    - `regional: true` marks Gulf/MENA meetings; leave it out otherwise.
+   - `kind: "workshop"` marks a workshop, hands-on course or masterclass (shown under the
+     Workshops tab, and never as Home's "Next congress"); leave it out for a congress.
    - `id` must be unique.
 3. **Change `updatedAt`** to the current date-time (e.g. `2027-01-15T00:00:00Z`). Apps only
    switch to the new list when its `updatedAt` is newer than the one they already have.

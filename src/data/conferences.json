@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-31T12:00:00Z",
+  "updatedAt": "2026-12-10T12:00:00Z",
   "about": "Upcoming urology congresses. Every date, venue and URL is checked against the official congress or society site before it is added - never written from memory. Edit this file to update every installed app (see docs/CONFERENCES.md), and bump updatedAt when you do.",
   "conferences": [
     {
@@ -20,12 +20,12 @@
       "name": "WCET 2026",
       "fullName": "43rd World Congress of Endourology & Uro-Technology",
       "organisation": "Endourological Society",
-      "startDate": "2026-11-09",
-      "endDate": "2026-11-13",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-18",
       "city": "Buenos Aires",
       "country": "Argentina",
       "url": "https://www.endourology.org/",
-      "notes": "The endourology and uro-technology meeting — stones, laser, robotics and minimally invasive surgery. Society site listed; a dedicated congress URL is usually published closer to the date."
+      "notes": "The endourology and uro-technology meeting: stones, laser, robotics and minimally invasive surgery. Moved from November to 14 to 18 December 2026, per the Endourological Society site."
     },
     {
       "id": "siu-2026",
@@ -62,6 +62,70 @@
       "country": "USA",
       "url": "https://www.auanet.org/AUA2027",
       "notes": "The largest global urology meeting. The AUA guidelines used throughout this app are released and amended here."
+    },
+    {
+      "id": "erus-2027",
+      "name": "ERUS 2027",
+      "fullName": "24th Meeting of the EAU Robotic Urology Section",
+      "organisation": "EAU Robotic Urology Section (ERUS)",
+      "startDate": "2027-09-08",
+      "endDate": "2027-09-10",
+      "city": "Budapest",
+      "country": "Hungary",
+      "url": "https://erus.uroweb.org/the-meeting/erus27/",
+      "notes": "The EAU robotic surgery meeting, built around live robotic cases. Venue to be announced."
+    },
+    {
+      "id": "eau-2027-hot",
+      "kind": "workshop",
+      "name": "ESU courses and hands-on training at EAU27",
+      "fullName": "European School of Urology courses and Hands-on Training, 42nd Annual EAU Congress",
+      "organisation": "European School of Urology (ESU)",
+      "startDate": "2027-03-19",
+      "endDate": "2027-03-22",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "url": "https://eaucongress.uroweb.org/scientific-programme/esu-courses-and-hands-on-training",
+      "notes": "Short courses and hands-on training stations during the congress. Not included in the congress rate: each course has its own fee. Course days are on the ESU page."
+    },
+    {
+      "id": "esu-mc-nmibc-2027",
+      "kind": "workshop",
+      "name": "ESU Masterclass: NMIBC",
+      "fullName": "Masterclass on Non-muscle-invasive bladder cancer",
+      "organisation": "European School of Urology (ESU)",
+      "startDate": "2027-02-25",
+      "endDate": "2027-02-26",
+      "city": "Vienna",
+      "country": "Austria",
+      "url": "https://uroweb.org/education-events/masterclass-on-non-muscle-invasive-bladder-cancer-2",
+      "notes": "Two-day masterclass with semi-live surgery, up to 50 participants. Applications closed on 16 November 2026."
+    },
+    {
+      "id": "esu-mc-mibc-2027",
+      "kind": "workshop",
+      "name": "ESU Masterclass: MIBC",
+      "fullName": "Masterclass on Muscle-invasive bladder cancer",
+      "organisation": "European School of Urology (ESU)",
+      "startDate": "2027-04-15",
+      "endDate": "2027-04-16",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "url": "https://uroweb.org/education-events/masterclass-on-muscle-invasive-bladder-cancer-2",
+      "notes": "Two-day masterclass with semi-live surgery and case discussion, up to 50 participants. Registration open until 28 December 2026."
+    },
+    {
+      "id": "aua-2027-hot",
+      "kind": "workshop",
+      "name": "AUA 2027 hands-on skills training",
+      "fullName": "Hands-on Skills Training, AUA2027 pre-meeting programmes",
+      "organisation": "American Urological Association (AUA)",
+      "startDate": "2027-05-20",
+      "endDate": "2027-05-20",
+      "city": "San Diego",
+      "country": "USA",
+      "url": "https://www.auanet.org/AUA2027/program/pre-meeting-programs",
+      "notes": "Half-day hands-on training the day before the AUA Annual Meeting. Needs pre-registration and its own fee."
     }
   ]
 }

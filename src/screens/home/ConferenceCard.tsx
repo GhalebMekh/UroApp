@@ -1,15 +1,22 @@
 import { useMemo } from 'react';
 import { daysUntil, formatSpan, upcomingConferences } from '@/lib/conferenceDates';
 import { useConferenceFeed } from '@/lib/conferencesFeed';
+import { isWorkshop } from '@/data/conferences';
 import { todayISO } from '@/lib/date';
 import { DashCard } from './DashCard';
 
-/** The next congress on the calendar. Hidden when none are listed. */
+/** The next congress on the calendar, or a line saying none is listed (a card the user switched on never vanishes). */
 export function ConferenceCard({ onOpen }: { onOpen: () => void }) {
   const feed = useConferenceFeed();
   const today = useMemo(() => todayISO(), []);
-  const next = useMemo(() => upcomingConferences(feed.conferences, today)[0], [feed, today]);
-  if (!next) return null;
+  const next = useMemo(() => upcomingConferences(feed.conferences, today).filter((c) => !isWorkshop(c))[0], [feed, today]);
+  if (!next) {
+    return (
+      <DashCard title="Next congress" action={{ label: 'All', onClick: onOpen }}>
+        <p className="text-[13px] text-muted">No upcoming congress is listed yet.</p>
+      </DashCard>
+    );
+  }
   const days = daysUntil(next.startDate, today);
 
   return (

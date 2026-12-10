@@ -46,6 +46,7 @@ function problemsWith(feed) {
     if (c?.endDate < c?.startDate) problems.push(`${label}: ends before it starts.`);
     if (typeof c?.url !== 'string' || !c.url.startsWith('https://')) problems.push(`${label}: \`url\` must start with https://.`);
     if (c?.regional !== undefined && typeof c.regional !== 'boolean') problems.push(`${label}: \`regional\` must be true or false.`);
+    if (c?.kind !== undefined && c.kind !== 'congress' && c.kind !== 'workshop') problems.push(`${label}: \`kind\` must be congress or workshop.`);
     if (seen.has(label)) problems.push(`${label}: duplicate id.`);
     seen.add(label);
   }
