@@ -190,3 +190,45 @@ export function NumberField({
     </div>
   );
 }
+
+/** Body weight with a kg / lb switch beside it; callers convert with weightToKg. */
+export function WeightField({
+  label = 'Body weight',
+  value,
+  onChange,
+  unit,
+  onUnit,
+  placeholder,
+}: {
+  label?: string;
+  value: string;
+  onChange: (value: string) => void;
+  unit: 'kg' | 'lb';
+  onUnit: (u: 'kg' | 'lb') => void;
+  placeholder?: string;
+}) {
+  return (
+    <div className="flex items-end gap-2">
+      <div className="min-w-0 flex-1">
+        <NumberField label={label} value={value} onChange={onChange} unit={unit} step="0.5" min="0" placeholder={placeholder} />
+      </div>
+      <div role="radiogroup" aria-label={`${label} unit`} className="mb-3.5 flex gap-1 rounded-[10px] border border-line bg-navy p-1">
+        {(['kg', 'lb'] as const).map((u) => (
+          <button
+            key={u}
+            type="button"
+            role="radio"
+            aria-checked={unit === u}
+            onClick={() => onUnit(u)}
+            className={cn(
+              'min-h-[38px] min-w-[44px] rounded-[8px] px-2 text-[12px] font-medium transition-colors',
+              unit === u ? 'bg-violet/[0.18] text-violet-soft' : 'text-muted hover:text-ink',
+            )}
+          >
+            {u}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

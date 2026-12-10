@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { cn } from '@/lib/cn';
 import { CITATIONS, type Citation } from '@/data/citations';
 import { CitationNote } from '@/components/CitationNote';
-import { NumberField, ResultRow, SegmentedField } from './primitives';
+import { NumberField, ResultRow, SegmentedField, WeightField } from './primitives';
+import { weightToKg, type WeightUnit } from '@/lib/labUnits';
 import {
   ckdEpi2021,
   ckdStage,
@@ -24,6 +25,7 @@ export function RenalFunction() {
   const [cr, setCr] = useState('');
   const [unit, setUnit] = useState<CrUnit>('mgdl');
   const [weight, setWeight] = useState('');
+  const [wUnit, setWUnit] = useState<WeightUnit>('kg');
 
   const scrMgDl = creatinineToMgDl(parseFloat(cr), unit);
   const ageNum = parseFloat(age);
@@ -89,7 +91,7 @@ export function RenalFunction() {
       {tab === 'egfr' ? (
         <EgfrResult scrMgDl={scrMgDl} age={ageNum} sex={sex} />
       ) : (
-        <CrclResult scrMgDl={scrMgDl} age={ageNum} sex={sex} weight={weight} setWeight={setWeight} />
+        <CrclResult scrMgDl={scrMgDl} age={ageNum} sex={sex} weight={weight} setWeight={setWeight} wUnit={wUnit} setWUnit={setWUnit} />
       )}
     </section>
   );
@@ -134,17 +136,21 @@ function CrclResult({
   sex,
   weight,
   setWeight,
+  wUnit,
+  setWUnit,
 }: {
   scrMgDl: number;
   age: number;
   sex: Sex;
   weight: string;
   setWeight: (v: string) => void;
+  wUnit: WeightUnit;
+  setWUnit: (u: WeightUnit) => void;
 }) {
-  const crcl = cockcroftGault(scrMgDl, age, parseFloat(weight), sex);
+  const crcl = cockcroftGault(scrMgDl, age, weightToKg(weight, wUnit), sex);
   return (
     <>
-      <NumberField label="Body weight" value={weight} onChange={setWeight} unit="kg" step="0.5" min="0" placeholder="e.g. 78" />
+      <WeightField value={weight} onChange={setWeight} unit={wUnit} onUnit={setWUnit} placeholder={wUnit === 'kg' ? 'e.g. 78' : 'e.g. 172'} />
       <ResultRow
         score={crcl !== null ? crcl.toFixed(0) : '—'}
         band={crcl !== null ? crclBand(crcl) : undefined}

@@ -8,7 +8,8 @@ import {
   ngDlToNmolL,
 } from '@/lib/freeTestosterone';
 
-type TotalUnit = 'nmol' | 'ngdl';
+type TotalUnit = 'nmol' | 'ngdl' | 'ngml';
+type AlbUnit = 'gl' | 'gdl';
 
 const fmt = (n: number, dp = 2) => n.toFixed(dp);
 
@@ -22,10 +23,13 @@ export function FreeTestosterone() {
   const [total, setTotal] = useState('');
   const [shbg, setShbg] = useState('');
   const [albumin, setAlbumin] = useState('');
+  const [albUnit, setAlbUnit] = useState<AlbUnit>('gl');
 
   const rawTotal = Number.parseFloat(total);
-  const totalNmol = unit === 'ngdl' ? ngDlToNmolL(rawTotal) : rawTotal;
-  const albuminGL = albumin.trim() ? Number.parseFloat(albumin) : DEFAULT_ALBUMIN_G_L;
+  // 1 ng/mL = 100 ng/dL (1 dL = 0.1 L).
+  const totalNmol = unit === 'ngdl' ? ngDlToNmolL(rawTotal) : unit === 'ngml' ? ngDlToNmolL(rawTotal * 100) : rawTotal;
+  // 1 g/dL = 10 g/L.
+  const albuminGL = albumin.trim() ? Number.parseFloat(albumin) * (albUnit === 'gdl' ? 10 : 1) : DEFAULT_ALBUMIN_G_L;
 
   const result = calculateFreeT({
     totalT: totalNmol,
@@ -46,6 +50,7 @@ export function FreeTestosterone() {
         options={[
           { value: 'nmol', label: 'nmol/L' },
           { value: 'ngdl', label: 'ng/dL' },
+          { value: 'ngml', label: 'ng/mL' },
         ]}
       />
 
@@ -53,8 +58,8 @@ export function FreeTestosterone() {
         label="Total testosterone"
         value={total}
         onChange={setTotal}
-        unit={unit === 'nmol' ? 'nmol/L' : 'ng/dL'}
-        placeholder={unit === 'nmol' ? 'e.g. 20' : 'e.g. 577'}
+        unit={unit === 'nmol' ? 'nmol/L' : unit === 'ngdl' ? 'ng/dL' : 'ng/mL'}
+        placeholder={unit === 'nmol' ? 'e.g. 20' : unit === 'ngdl' ? 'e.g. 577' : 'e.g. 5.8'}
         step="0.1"
         min="0"
       />
@@ -67,12 +72,21 @@ export function FreeTestosterone() {
         step="0.1"
         min="0"
       />
+      <SegmentedField<AlbUnit>
+        label="Albumin — units"
+        value={albUnit}
+        onChange={setAlbUnit}
+        options={[
+          { value: 'gl', label: 'g/L' },
+          { value: 'gdl', label: 'g/dL' },
+        ]}
+      />
       <NumberField
         label="Albumin (optional)"
         value={albumin}
         onChange={setAlbumin}
-        unit="g/L"
-        placeholder={`default ${DEFAULT_ALBUMIN_G_L}`}
+        unit={albUnit === 'gl' ? 'g/L' : 'g/dL'}
+        placeholder={albUnit === 'gl' ? `default ${DEFAULT_ALBUMIN_G_L}` : `default ${DEFAULT_ALBUMIN_G_L / 10}`}
         step="0.1"
         min="0"
       />

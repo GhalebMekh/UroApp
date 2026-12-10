@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { CalcCard, NumberField, ResultRow } from './primitives';
+import { CalcCard, ResultRow, WeightField } from './primitives';
+import { weightToKg, type WeightUnit } from '@/lib/labUnits';
 import { CITATIONS } from '@/data/citations';
 import { bolusVolume, maintenanceFluids } from '@/lib/pediatricFluids';
 
 /** Paediatric maintenance IV fluids (Holliday-Segar) + resuscitation bolus helper. */
 export function PediatricFluids() {
   const [weight, setWeight] = useState('');
-  const w = parseFloat(weight);
+  const [wUnit, setWUnit] = useState<WeightUnit>('kg');
+  const w = weightToKg(weight, wUnit);
   const maint = maintenanceFluids(w);
   const bolus10 = bolusVolume(w, 10);
   const bolus20 = bolusVolume(w, 20);
@@ -17,7 +19,7 @@ export function PediatricFluids() {
       subtitle="Holliday-Segar (4-2-1) maintenance + resuscitation bolus by weight"
       citation={CITATIONS.hollidaySegar}
     >
-      <NumberField label="Weight" value={weight} onChange={setWeight} unit="kg" step="0.5" min="0" placeholder="e.g. 14" />
+      <WeightField label="Weight" value={weight} onChange={setWeight} unit={wUnit} onUnit={setWUnit} placeholder={wUnit === 'kg' ? 'e.g. 14' : 'e.g. 31'} />
 
       <div className="mt-1 text-[12px] font-medium text-muted-2">
         Maintenance
