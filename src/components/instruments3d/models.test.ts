@@ -7,11 +7,12 @@ describe('3D instrument models', () => {
   it('every instrument model points at a real model', () => {
     for (const i of INSTRUMENTS) {
       if (i.model) expect(MODELS[i.model], i.id).toBeDefined();
+      for (const m of i.moreModels ?? []) expect(MODELS[m.model], i.id).toBeDefined();
     }
   });
 
   it('every model is used by at least one card', () => {
-    const used = new Set(INSTRUMENTS.map((i) => i.model));
+    const used = new Set(INSTRUMENTS.flatMap((i) => [i.model, ...(i.moreModels ?? []).map((m) => m.model)]));
     for (const id of Object.keys(MODELS) as ModelId[]) expect(used.has(id), id).toBe(true);
   });
 

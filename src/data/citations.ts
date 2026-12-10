@@ -367,6 +367,21 @@ export const CITATIONS = {
     url: 'https://isbnsearch.org/isbn/9789351521815',
     label: 'Urology Instrumentation: A Comprehensive Guide, 1st ed — ISBN 978-93-5152-181-5',
   },
+  intuitiveXiCatalogue: {
+    authors: 'Intuitive Surgical',
+    journal: 'da Vinci X and da Vinci Xi Instrument and Accessory Catalogue, Europe (Oct 2024)',
+    year: 2024,
+    label: 'Catalogue PDF',
+    url: 'https://www.intuitive.com/fr-fr/-/media/ISI/Intuitive/Pdf/da-vinci-x-xi-instrument-accessory-catalogue-europe.pdf',
+  },
+  robotXiPorts: {
+    authors: 'Balík et al.',
+    journal: 'Wideochir Inne Tech Maloinwazyjne',
+    year: 2025,
+    pmid: '40547826',
+    doi: '10.20452/wiitm.2025.17932',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/40547826/',
+  },
   energyModalities: {
     authors: 'Bailey, Forbes, Milner & Teichman',
     journal: 'Campbell-Walsh-Wein Urology, 13th ed',

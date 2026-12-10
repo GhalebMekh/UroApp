@@ -111,7 +111,7 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
   const labelsOn = useRef(showLabels);
   labelsOn.current = showLabels;
   const labelEls = useRef<Record<string, HTMLButtonElement | null>>({});
-  const lineEls = useRef<Record<string, SVGLineElement | null>>({});
+  const lineEls = useRef<Record<string, SVGPolylineElement | null>>({});
   const [failed, setFailed] = useState(false);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const parts = MODELS[modelId].parts;
@@ -304,10 +304,15 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
       }
     }
 
-    // Callouts: sort anchors top to bottom, alternate them between the left
-    // and right columns, stack each column without overlap, then ease every
-    // label towards its slot so nothing jumps while the model turns.
+    // Callouts: each label goes to the side its part is on (split at the
+    // middle of the parts, keeping the sides within one of each other), each
+    // column runs top to bottom in the same order as its parts so no two
+    // arrows cross, and every label eases towards its slot so nothing jumps
+    // while the model turns. A part keeps its side until it moves clearly
+    // past the middle.
     const eased = new Map<string, number>();
+    const sideOf = new Map<string, 'L' | 'R'>();
+    const orderOf = new Map<'L' | 'R', string[]>();
     const p = new Vector3();
     function layout() {
       if (!el) return;
@@ -328,24 +333,93 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
         if (label) label.style.visibility = show;
         if (line) line.style.visibility = show;
       }
-      const pts = all.filter(inFrame).sort((a, b) => a.y - b.y);
+      const pts = all.filter(inFrame);
+      const byX = [...pts].sort((a, b) => a.x - b.x);
+      const mid = byX.length ? (byX[0]!.x + byX[byX.length - 1]!.x) / 2 : w / 2;
+      for (const pt of pts) {
+        const prev = sideOf.get(pt.id);
+        const want = pt.x < mid ? 'L' : 'R';
+        if (!prev || (prev !== want && Math.abs(pt.x - mid) > 24)) sideOf.set(pt.id, want);
+      }
+      // Balance: move the parts nearest the middle until the sides differ by one at most.
+      const count = (sd: 'L' | 'R') => pts.filter((q) => sideOf.get(q.id) === sd).length;
+      let guard = pts.length;
+      while (Math.abs(count('L') - count('R')) > 1 && guard-- > 0) {
+        const from = count('L') > count('R') ? 'L' : 'R';
+        const movable = pts.filter((q) => sideOf.get(q.id) === from).sort((a, b) => Math.abs(a.x - mid) - Math.abs(b.x - mid));
+        sideOf.set(movable[0]!.id, from === 'L' ? 'R' : 'L');
+      }
       const columns: Record<'L' | 'R', typeof pts> = { L: [], R: [] };
-      pts.forEach((pt, i) => columns[i % 2 ? 'R' : 'L'].push(pt));
+      for (const pt of [...pts].sort((a, b) => a.y - b.y)) columns[sideOf.get(pt.id) ?? 'L'].push(pt);
 
-      for (const side of ['L', 'R'] as const) {
+      type Pt = (typeof pts)[number];
+      // Stacks a column in the given order: each label as near its part's
+      // height as it can be without overlapping the one above or below.
+      // The column fans out evenly about the middle of its parts, so labels
+      // for parts in a line (a long scope lying flat) do not bunch up.
+      const stack = (list: Pt[]) => {
         let floor = 8;
-        const placed = columns[side].map((pt) => {
+        const n = list.length;
+        const mean = n ? list.reduce((a, q) => a + q.y, 0) / n : h / 2;
+        const gap = n > 1 ? Math.min(58, (h - 24) / n) : 0;
+        const placed = list.map((pt, i) => {
           const lh = labelEls.current[pt.id]?.offsetHeight ?? 24;
-          const y = Math.max(pt.y - lh / 2, floor);
-          floor = y + lh + 6;
+          const want = mean + (i - (n - 1) / 2) * gap;
+          const y = Math.max(want - lh / 2, floor);
+          floor = y + lh + 8;
           return { pt, lh, y };
         });
         let ceiling = h - 8;
         for (let i = placed.length - 1; i >= 0; i--) {
           const q = placed[i]!;
           if (q.y + q.lh > ceiling) q.y = ceiling - q.lh;
-          ceiling = q.y - 6;
+          ceiling = q.y - 8;
         }
+        return placed;
+      };
+      // How tangled a column is: crossing arrows count heavily, length lightly.
+      const cost = (side: 'L' | 'R', list: Pt[]) => {
+        const edge = side === 'L' ? 8 + col : w - 8 - col;
+        const segs = stack(list).map((q) => [edge, q.y + q.lh / 2, q.pt.x, q.pt.y] as const);
+        let c = 0;
+        for (let i = 0; i < segs.length; i++) {
+          const [ax, ay, bx, by] = segs[i]!;
+          c += Math.hypot(bx - ax, by - ay) * 0.001;
+          for (let j = i + 1; j < segs.length; j++) {
+            const [cx, cy, dx, dy] = segs[j]!;
+            const o = (px: number, py: number, qx: number, qy: number, rx: number, ry: number) =>
+              Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
+            if (o(ax, ay, bx, by, cx, cy) * o(ax, ay, bx, by, dx, dy) < 0 && o(cx, cy, dx, dy, ax, ay) * o(cx, cy, dx, dy, bx, by) < 0) c += 1;
+          }
+        }
+        return c;
+      };
+
+      for (const side of ['L', 'R'] as const) {
+        // Start from last frame's order so labels do not shuffle, then swap
+        // neighbours while that untangles the arrows.
+        const ids = new Set(columns[side].map((q) => q.id));
+        const byId = new Map(columns[side].map((q) => [q.id, q]));
+        const prevOrder = (orderOf.get(side) ?? []).filter((id) => ids.has(id));
+        const fresh = columns[side].filter((q) => !prevOrder.includes(q.id)).map((q) => q.id);
+        let list = [...prevOrder, ...fresh].map((id) => byId.get(id)!);
+        if (fresh.length) list.sort((a, b) => a.y - b.y);
+        let best = cost(side, list);
+        for (let pass = 0, improved = true; improved && pass < 8; pass++) {
+          improved = false;
+          for (let i = 0; i + 1 < list.length; i++) {
+            const trial = [...list];
+            [trial[i], trial[i + 1]] = [trial[i + 1]!, trial[i]!];
+            const c = cost(side, trial);
+            if (c < best - 1e-6) {
+              best = c;
+              list = trial;
+              improved = true;
+            }
+          }
+        }
+        orderOf.set(side, list.map((q) => q.id));
+        const placed = stack(list);
         for (const { pt, lh, y: target } of placed) {
           const prev = eased.get(pt.id);
           const y = prev === undefined ? target : prev + (target - prev) * 0.2;
@@ -357,10 +431,11 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
           label.style.width = `${col}px`;
           label.style.textAlign = side === 'L' ? 'right' : 'left';
           label.style.transform = `translate(${left}px, ${y}px)`;
-          line.setAttribute('x1', String(side === 'L' ? left + col + 2 : left - 2));
-          line.setAttribute('y1', String(y + lh / 2));
-          line.setAttribute('x2', String(pt.x));
-          line.setAttribute('y2', String(pt.y));
+          // a short level stub off the label, then straight to the part
+          const x1 = side === 'L' ? left + col + 2 : left - 2;
+          const y1 = y + lh / 2;
+          const knee = side === 'L' ? Math.min(x1 + 14, pt.x) : Math.max(x1 - 14, pt.x);
+          line.setAttribute('points', `${x1},${y1} ${knee},${y1} ${pt.x},${pt.y}`);
         }
       }
     }
@@ -424,8 +499,10 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
               </marker>
             </defs>
             {parts.map((pt) => (
-              <line
+              <polyline
                 key={pt.id}
+                fill="none"
+                strokeLinejoin="round"
                 ref={(n) => {
                   lineEls.current[pt.id] = n;
                 }}

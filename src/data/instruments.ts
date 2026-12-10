@@ -25,7 +25,8 @@ export type InstrumentGroup =
   | 'drainage'
   | 'turp'
   | 'pcnl'
-  | 'electrosurgery';
+  | 'electrosurgery'
+  | 'robot';
 
 export interface Spec {
   label: string;
@@ -38,6 +39,10 @@ export interface Instrument {
   group: InstrumentGroup;
   /** Its schematic 3D model (Pro), if it has one. */
   model?: ModelId;
+  /** Short name for `model` when the card has more than one (shown in a switcher). */
+  modelLabel?: string;
+  /** Further models for the same card, e.g. other designs of the instrument. */
+  moreModels?: { model: ModelId; label: string }[];
   summary: string;
   specs: Spec[];
   /** What it is used for. */
@@ -99,6 +104,11 @@ export const INSTRUMENT_GROUPS: GroupMeta[] = [
     label: 'Electrosurgery',
     blurb: 'Monopolar circuits, waveforms and what cut, coag and fulguration actually do.',
   },
+  {
+    id: 'robot',
+    label: 'Robot',
+    blurb: 'The da Vinci Xi patient cart, what each arm carries in one reported set-up, and the EndoWrist instruments.',
+  },
 ];
 
 const instr = CITATIONS.urologyInstrumentation;
@@ -110,7 +120,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'cysto-sheath',
     name: 'Cystoscope sheath',
     group: 'cystoscope',
-    model: 'cystoscope',
+    model: 'cystoscopeOneChannel',
     summary:
       'The outer tube that carries the telescope and irrigation into the bladder. Its shaft markings double as a ruler for the prostatic urethra.',
     specs: [
@@ -134,7 +144,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'cysto-telescopes',
     name: 'Telescopes (lens angles)',
     group: 'cystoscope',
-    model: 'cystoscope',
+    model: 'cystoscopeOneChannel',
     summary:
       'Classified by viewing angle. Adult telescopes fit any adult sheath but must be used with a bridge.',
     specs: [
@@ -182,7 +192,7 @@ export const INSTRUMENTS: Instrument[] = [
     id: 'semirigid-sizing',
     name: 'Sizing & length',
     group: 'semirigid',
-    model: 'semirigid',
+    model: 'semirigidAngled',
     summary:
       'Quoted as tip/shaft French. The tapered design means the tip enters before the shaft dilates the ureter behind it.',
     specs: [
@@ -345,6 +355,8 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Guidewires',
     group: 'accessory',
     model: 'guidewire',
+    modelLabel: 'Construction',
+    moreModels: [{ model: 'guidewireTips', label: 'Tip types' }],
     summary:
       'The rail everything else runs on. A wire is built from a spring guide wound around an inner core and mandrel — the core gives strength, the spring guide gives instruments a smooth track.',
     specs: [
@@ -504,6 +516,11 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Foley catheters',
     group: 'drainage',
     model: 'foley',
+    modelLabel: 'Two-way',
+    moreModels: [
+      { model: 'foleyCoude', label: 'Coudé' },
+      { model: 'foleyThreeWay', label: 'Three-way' },
+    ],
     summary:
       'The colour at the balloon port tells you the French size — worth knowing when someone hands you a catheter in the dark.',
     specs: [
@@ -652,6 +669,56 @@ export const INSTRUMENTS: Instrument[] = [
       'Advanced bipolar (LigaSure, PK, EnSeal), ultrasonic and argon beam are separate modalities with different tissue effects; do not assume settings transfer.',
     ],
     citation: instr,
+  },
+
+  // ---------- ROBOT ----------
+  {
+    id: 'robot-xi',
+    name: 'da Vinci Xi arms',
+    group: 'robot',
+    model: 'robotXi',
+    summary:
+      'Four numbered arms on the patient cart. Which instrument goes in which arm is the surgeon’s choice; the layout below is the one reported for a robot-assisted partial cystectomy on the Xi.',
+    specs: [
+      { label: 'Arm 1', value: 'Maryland bipolar forceps' },
+      { label: 'Arm 2', value: 'Camera' },
+      { label: 'Arm 3', value: 'Monopolar curved scissors' },
+      { label: 'Arm 4', value: 'Large needle driver' },
+      { label: 'Assistant port', value: 'Left midclavicular line, below the umbilicus' },
+    ],
+    uses: ['Learning which arm holds what before you scrub in or sit at the bedside as assistant.'],
+    pitfalls: [
+      'Arm assignment changes with the operation, the side and the surgeon. Check the set-up for your list rather than assuming this one.',
+    ],
+    citation: CITATIONS.robotXiPorts,
+  },
+  {
+    id: 'robot-endowrist',
+    name: 'EndoWrist instruments',
+    group: 'robot',
+    model: 'robotEnergy',
+    modelLabel: 'Energy',
+    moreModels: [
+      { model: 'robotGraspers', label: 'Graspers' },
+      { model: 'robotDrivers', label: 'Drivers, clips, stapler' },
+    ],
+    summary:
+      'The 8 mm wristed instruments of the da Vinci X and Xi, as Intuitive lists them. Each reusable instrument has a fixed number of uses.',
+    specs: [
+      { label: 'Monopolar', value: 'Monopolar curved scissors, permanent cautery hook: 10 uses each' },
+      { label: 'Bipolar', value: 'Maryland bipolar forceps, fenestrated bipolar forceps: 14 uses each' },
+      { label: 'Graspers', value: 'ProGrasp, Cadiere and Cobra: 18 uses each' },
+      { label: 'Needle driver', value: 'Large needle driver: 15 uses' },
+      { label: 'Large clip applier', value: 'Weck Hem-o-lok large polymer clips only; 100 closures' },
+      { label: 'Single use', value: 'Vessel sealer extend; SureForm 45 and 60 staplers' },
+      { label: 'SureForm reloads', value: 'Grey 2.0 mm (45 only), white 2.5, blue 3.5, green 4.3, black 4.6 mm; 6-row' },
+    ],
+    uses: ['Knowing the instrument the console surgeon asks for, and which arm it is going into.'],
+    pitfalls: [
+      'Use the clip applier only with the clip it is validated for: the large applier takes Hem-o-lok large clips, not medium-large or titanium.',
+      'Availability differs by country; check your hospital’s own tray list.',
+    ],
+    citation: CITATIONS.intuitiveXiCatalogue,
   },
 ];
 

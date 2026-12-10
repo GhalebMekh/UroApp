@@ -7,7 +7,7 @@ describe('instrument reference', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('covers the four groups the screen offers, each non-empty', () => {
+  it('covers the groups the screen offers, each non-empty', () => {
     expect(INSTRUMENT_GROUPS.map((g) => g.id)).toEqual([
       'cystoscope',
       'semirigid',
@@ -18,6 +18,7 @@ describe('instrument reference', () => {
       'turp',
       'pcnl',
       'electrosurgery',
+      'robot',
     ]);
     for (const g of INSTRUMENT_GROUPS) {
       expect(instrumentsIn(g.id).length, `no instruments in "${g.id}"`).toBeGreaterThan(0);
@@ -45,9 +46,12 @@ describe('instrument reference', () => {
     }
   });
 
-  it('cites the instrumentation text for scopes and Campbell Ch19 for lasers', () => {
+  it('cites the instrumentation text for scopes, Campbell Ch19 for lasers and a Xi report for the robot', () => {
     for (const i of INSTRUMENTS) {
-      if (i.group === 'laser') {
+      if (i.group === 'robot') {
+        expect(['40547826', undefined]).toContain(i.citation.pmid);
+        expect(i.citation.year, i.id).toBeGreaterThanOrEqual(2024);
+      } else if (i.group === 'laser') {
         expect(i.citation.year, i.id).toBe(2025);
         expect(i.citation.journal, i.id).toContain('Campbell');
       } else {
