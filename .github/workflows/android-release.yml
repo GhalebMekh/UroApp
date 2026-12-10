@@ -1,0 +1,84 @@
+# Builds the signed Android App Bundle (.aab) for Google Play and attaches it to
+# the run: Actions -> "Android release bundle" -> Run workflow -> the run ->
+# Artifacts -> uroapp-release-aab. Upload that file in Play Console.
+#
+# Needs these repository secrets (Settings -> Secrets and variables -> Actions):
+#   ANDROID_KEYSTORE_BASE64    the upload keystore (.jks), base64-encoded
+#   ANDROID_KEYSTORE_PASSWORD  its store password
+#   ANDROID_KEY_ALIAS          the key alias inside it
+#   ANDROID_KEY_PASSWORD       the key password
+# Optional: VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY (sign-in and sync).
+# The version name is typed in when starting the run; the version code is the
+# run number, so every upload is higher than the last.
+name: Android release bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: Version shown in Play (e.g. 1.1)
+        required: true
+        default: '1.1'
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check the signing secrets are set
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for v in KS KSP KA KP; do [ -n "${!v}" ] || { echo "Missing signing secret ($v). See the comment at the top of this file."; exit 1; }; done
+
+      - name: Install, check and build web assets
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          VITE_PAYWALL= npx vitest run
+          npm run build
+          npx cap sync android
+
+      - name: Build signed bundle
+        working-directory: android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
+          ANDROID_VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          printf %s "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+          rm -f "$RUNNER_TEMP/upload.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uroapp-release-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+          retention-days: 30

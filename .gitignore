@@ -40,3 +40,10 @@ tools/screenshots/out/
 *.db
 *.sqlite
 *.sqlite3
+
+# Android signing keys never go in the repo
+*.jks
+*.keystore
+
+# Written by scripts/check-conferences.mjs
+conference-report.md
