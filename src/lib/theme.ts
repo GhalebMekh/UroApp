@@ -26,10 +26,10 @@ function paint() {
   const light = current === 'light' || (current === 'system' && !!media?.matches);
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#E8ECF2' : '#0C1220');
-  // Android status and gesture bar icons: dark on the light theme, white on dark
-  // (capacitor.config starts them white). iOS keeps its Info.plist style for now:
-  // UIViewControllerBasedStatusBarAppearance is off there, so this call would not apply.
-  if (Capacitor.getPlatform() === 'android') {
+  // Status and gesture bar icons: dark on the light theme, white on dark
+  // (capacitor.config and Info.plist start them white). iOS needs
+  // UIViewControllerBasedStatusBarAppearance = true for this to apply.
+  if (Capacitor.isNativePlatform()) {
     SystemBars.setStyle({ style: light ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => {});
   }
 }
