@@ -1,6 +1,6 @@
 /**
  * Plain-text ward updates for messaging the attending (owner, 2026-12-12):
- * latest note, last Foley and drain outputs and the latest labs, in
+ * latest note (no assessment), last Foley and drain outputs and the latest labs, in
  * WhatsApp formatting (*bold*). Built on the device; the user chooses where
  * the share sheet sends it.
  */
@@ -36,7 +36,13 @@ export const MESSAGE_LABS: { key: LabKey; label: string }[] = [
 const when = (iso: string) =>
   new Date(iso).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-function patientLines(p: MessagePatient, withAttending: boolean): string[] {
+/**
+ * One patient as blocks separated by a blank line (owner 2026-12-12: "very
+ * crowded, make a bit of space"): who and why, the subjective and objective
+ * paragraphs, outputs, labs, then the plan last. The assessment is left out
+ * and outputs sit above the plan, as the owner asked.
+ */
+function patientBlocks(p: MessagePatient, withAttending: boolean): string[] {
   const head = [
     `*${p.name.trim() || 'Unnamed'}*`,
     [p.age.trim() && `${p.age.trim()}y`, p.sex].filter(Boolean).join(' '),
@@ -44,14 +50,14 @@ function patientLines(p: MessagePatient, withAttending: boolean): string[] {
   ]
     .filter(Boolean)
     .join(' · ');
-  const out = [head];
-  if (p.reason.trim()) out.push(`Dx: ${p.reason.trim()}`);
-  if (withAttending && p.attending.trim()) out.push(`Attending: ${p.attending.trim()}`);
+  const who = [head];
+  if (p.reason.trim()) who.push(`Dx: ${p.reason.trim()}`);
+  if (withAttending && p.attending.trim()) who.push(`Attending: ${p.attending.trim()}`);
+  const blocks = [who.join('\n')];
 
-  // The newest note as plain paragraphs, without S/O/A/P labels or a heading
-  // (owner 2026-12-12: "No need to SOAP, just add the paragraphs").
   const note = p.notes[0]; // newest first
-  if (note) for (const v of [note.s, note.o, note.a, note.p]) if (v.trim()) out.push(v.trim());
+  if (note?.s.trim()) blocks.push(note.s.trim());
+  if (note?.o.trim()) blocks.push(note.o.trim());
 
   const outputs: string[] = [];
   const c = p.catheter;
@@ -69,21 +75,26 @@ function patientLines(p: MessagePatient, withAttending: boolean): string[] {
     const bits = describeDrainEntry(e);
     if (bits) outputs.push(`${drainName(d)}: ${bits} (${when(e.datetime)})`);
   }
-  if (outputs.length) out.push('_Outputs_', ...outputs);
+  if (outputs.length) blocks.push(['_Outputs_', ...outputs].join('\n'));
 
   const labs = MESSAGE_LABS.filter((l) => p.labs[l.key].trim()).map((l) => `${l.label} ${p.labs[l.key].trim()}`);
   if (p.labs.other.trim()) labs.push(p.labs.other.trim());
-  if (labs.length) out.push('_Labs_', labs.join(' · '));
-  return out;
+  if (labs.length) blocks.push(`_Labs_\n${labs.join(' · ')}`);
+
+  if (note?.p.trim()) blocks.push(`_Plan_\n${note.p.trim()}`);
+  return blocks;
 }
 
+/** Drawn between patients in a group update (owner 2026-12-12). */
+export const PATIENT_DIVIDER = '------------';
+
 export function patientMessage(p: MessagePatient): string {
-  return patientLines(p, true).join('\n');
+  return patientBlocks(p, true).join('\n\n');
 }
 
 /** Every patient of one attending (or the whole list) in one message. */
 export function groupMessage(title: string, patients: MessagePatient[], now = new Date()): string {
   const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const head = `*Ward update · ${title} · ${date}*\n${patients.length} patient${patients.length === 1 ? '' : 's'}`;
-  return [head, ...patients.map((p) => patientLines(p, false).join('\n'))].join('\n\n');
+  return `${head}\n\n${patients.map((p) => patientBlocks(p, false).join('\n\n')).join(`\n\n${PATIENT_DIVIDER}\n\n`)}`;
 }

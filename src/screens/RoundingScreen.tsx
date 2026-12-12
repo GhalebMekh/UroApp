@@ -4,6 +4,7 @@ import { PhotoStrip } from '@/components/PhotoStrip';
 import { SwipeRow } from '@/components/SwipeRow';
 import { ConditionPicker } from '@/components/ConditionPicker';
 import { splitConditions } from '@/data/conditions';
+import { CONSULTANTS_KEY, addConsultant, normalizeConsultants, removeConsultant } from '@/lib/consultants';
 import { deleteOwnerPhotos } from '@/lib/patientPhotos';
 import { cn } from '@/lib/cn';
 import { getJSON, setJSON } from '@/lib/storage';
@@ -252,6 +253,7 @@ export function RoundingScreen() {
   const [startInEdit, setStartInEdit] = useState(false);
   const [tab, setTab] = useState<'patients' | 'referrals'>('patients');
   const [referrals, setReferrals] = useState<Referral[]>([]);
+  const [consultants, setConsultants] = useState<string[]>([]);
 
   useEffect(() => {
     const load = () =>
@@ -261,6 +263,7 @@ export function RoundingScreen() {
       });
     void load();
     void getJSON<unknown>(REFERRALS_KEY, []).then((r) => setReferrals(normalizeReferrals(r)));
+    void getJSON<unknown>(CONSULTANTS_KEY, []).then((c) => setConsultants(normalizeConsultants(c)));
     // A reminder's Done / Snooze notification button edits the saved list.
     return onWardActionApplied(() => void load());
   }, []);
@@ -268,6 +271,10 @@ export function RoundingScreen() {
   function persist(next: Patient[]) {
     setPatients(next);
     void setJSON(STORAGE_KEY, next);
+  }
+  function persistConsultants(next: string[]) {
+    setConsultants(next);
+    void setJSON(CONSULTANTS_KEY, next);
   }
   function persistReferrals(next: Referral[]) {
     setReferrals(next);
@@ -343,7 +350,8 @@ export function RoundingScreen() {
           key={selected.id}
           initialView={startInEdit ? 'edit' : 'summary'}
           patient={selected}
-          attendings={knownAttendings(patients)}
+          consultants={consultants}
+          onConsultantsChange={persistConsultants}
           onBack={() => setSelectedId(null)}
           onChange={update}
           onDelete={() => confirmRemove(selected.id)}
@@ -404,10 +412,6 @@ function ReminderBadge({ reminders }: { reminders: Reminder[] }) {
 }
 
 /** Attendings already used on the list, A to Z, offered as suggestions. */
-function knownAttendings(patients: readonly Patient[]): string[] {
-  return [...new Set(patients.map((p) => p.attending.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-}
-
 /** Patients under each attending, A to Z, "No attending" last; beds in order within a group. */
 function groupByAttending(patients: readonly Patient[]): { attending: string; patients: Patient[] }[] {
   const groups = new Map<string, Patient[]>();
@@ -574,6 +578,128 @@ function Field({
         <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className={inputCls} />
       )}
     </label>
+  );
+}
+
+/**
+ * Attending chosen from the resident's own consultant list (owner 2026-12-12),
+ * not typed per patient: typed names drifted ("Dr.", "Dr.Ahmed") and split one
+ * consultant into several groups and WhatsApp updates.
+ */
+function AttendingPicker({
+  value,
+  onChange,
+  consultants,
+  onConsultantsChange,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  consultants: string[];
+  onConsultantsChange: (next: string[]) => void;
+}) {
+  const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState('');
+  const current = value.trim();
+  // A name saved before the list existed still shows, so it can be changed.
+  const names = current && !consultants.some((c) => c.toLowerCase() === current.toLowerCase()) ? [current, ...consultants] : consultants;
+
+  function save() {
+    const r = addConsultant(consultants, draft);
+    if (!r.name) return;
+    onConsultantsChange(r.list);
+    onChange(r.name.slice(0, ATTENDING_MAX));
+    setDraft('');
+    setAdding(false);
+  }
+
+  const chip = (on: boolean) =>
+    cn(
+      'min-h-[44px] rounded-[10px] border px-3 text-[13px] font-medium transition',
+      on ? 'border-violet bg-violet/[0.18] text-violet-soft' : 'border-line bg-steel text-muted hover:text-ink',
+    );
+
+  return (
+    <div>
+      <div className="mb-2 flex items-center justify-between">
+        <span className="text-[13px] font-medium text-muted">Attending</span>
+        {consultants.length > 0 && !adding && (
+          <button type="button" onClick={() => setEditing((e) => !e)} className="min-h-[44px] px-1 text-[13px] font-medium text-violet-soft">
+            {editing ? 'Done' : 'Edit list'}
+          </button>
+        )}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {!editing && (
+          <button type="button" aria-pressed={!current} onClick={() => onChange('')} className={chip(!current)}>
+            None
+          </button>
+        )}
+        {names.map((c) =>
+          editing ? (
+            consultants.includes(c) && (
+              <button
+                key={c}
+                type="button"
+                onClick={() => onConsultantsChange(removeConsultant(consultants, c))}
+                aria-label={`Remove ${c} from the list`}
+                className="min-h-[44px] rounded-[10px] border border-line bg-steel px-3 text-[13px] font-medium text-muted"
+              >
+                {c} <span aria-hidden="true">×</span>
+              </button>
+            )
+          ) : (
+            <button key={c} type="button" aria-pressed={c === current} onClick={() => onChange(c)} className={chip(c === current)}>
+              {c}
+            </button>
+          ),
+        )}
+        {!editing && !adding && (
+          <button
+            type="button"
+            onClick={() => setAdding(true)}
+            className="min-h-[44px] rounded-[10px] border border-dashed border-line px-3 text-[13px] font-medium text-violet-soft"
+          >
+            + Add consultant
+          </button>
+        )}
+      </div>
+      {editing && <p className="mt-2 text-[12px] text-muted-2">Removing a name from the list leaves patients already under it unchanged</p>}
+      {adding && (
+        <div className="mt-2 flex gap-2">
+          <input
+            autoFocus
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') save();
+            }}
+            placeholder="e.g. Dr Hassan"
+            autoComplete="off"
+            autoCorrect="off"
+            className={inputCls}
+          />
+          <button
+            type="button"
+            onClick={save}
+            disabled={!draft.trim()}
+            className="min-h-[44px] rounded-[10px] bg-violet-deep px-4 text-[14px] font-medium text-white disabled:opacity-50"
+          >
+            Add
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setAdding(false);
+              setDraft('');
+            }}
+            className="min-h-[44px] rounded-[10px] border border-line px-3 text-[14px] text-muted"
+          >
+            Cancel
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -1136,14 +1262,16 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function PatientDetail({
   initialView,
   patient,
-  attendings,
+  consultants,
+  onConsultantsChange,
   onBack,
   onChange,
   onDelete,
 }: {
   initialView: 'edit' | 'summary';
   patient: Patient;
-  attendings: string[];
+  consultants: string[];
+  onConsultantsChange: (next: string[]) => void;
   onBack: () => void;
   onChange: (patch: Partial<Patient>) => void;
   onDelete: () => void;
@@ -1253,22 +1381,12 @@ function PatientDetail({
               ))}
             </div>
           </label>
-          <label className="block">
-            <span className="mb-2 block text-[13px] font-medium text-muted">Attending</span>
-            <input
-              value={patient.attending}
-              onChange={(e) => onChange({ attending: e.target.value.slice(0, ATTENDING_MAX) })}
-              placeholder="e.g. Dr Hassan"
-              list="ward-attendings"
-              autoComplete="off"
-              className={inputCls}
-            />
-            <datalist id="ward-attendings">
-              {attendings.map((a) => (
-                <option key={a} value={a} />
-              ))}
-            </datalist>
-          </label>
+          <AttendingPicker
+            value={patient.attending}
+            onChange={(attending) => onChange({ attending })}
+            consultants={consultants}
+            onConsultantsChange={onConsultantsChange}
+          />
           <Field label="Admitted as case of" value={patient.reason} onChange={(v) => onChange({ reason: v })} textarea placeholder="e.g. obstructing L VUJ stone + fever" />
         </Section>
 

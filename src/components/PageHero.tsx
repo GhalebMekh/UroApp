@@ -51,7 +51,16 @@ export function HeroShell({
   }
 
   return (
-    <header
+    // The wrapper carries the pull-up under the top bar, so the colour block
+    // above it (for the iOS pull-down bounce) starts at the band's top edge.
+    <div className="relative -mt-[calc(4rem+env(safe-area-inset-top))]">
+      {/* Pulling the page down shows what sits above it: the band's own colour,
+          mirrored so it meets the band without a seam (owner 2026-12-12). */}
+      <span
+        aria-hidden="true"
+        className={cn('pointer-events-none absolute inset-x-0 bottom-full h-[100dvh] -scale-y-100 bleed-safe-x', TONE_BG[tone])}
+      />
+      <header
       onPointerDown={lean}
       onPointerMove={(e) => {
         // Follow a finger, or a mouse only while its button is held.
@@ -61,7 +70,7 @@ export function HeroShell({
       onPointerCancel={release}
       onPointerLeave={release}
       className={cn(
-        'relative -mt-[calc(4rem+env(safe-area-inset-top))] overflow-hidden pt-[calc(4rem+env(safe-area-inset-top))]',
+        'relative overflow-hidden pt-[calc(4rem+env(safe-area-inset-top))]',
         // Bleed the colour under side insets; the padding keeps the content clear of them.
         'bleed-safe-x',
         TONE_BG[tone],
@@ -80,7 +89,8 @@ export function HeroShell({
       <div className={cn('relative mx-auto max-w-wrap px-4 pt-4 sm:px-6 md:pt-6', className ?? 'pb-12 md:pb-14')}>
         {children}
       </div>
-    </header>
+      </header>
+    </div>
   );
 }
 

@@ -61,6 +61,10 @@
 
   html {
     scroll-behavior: smooth;
+    /* No double-tap zoom: a tap is a tap at once, never held back to see
+       whether a second one follows (owner 2026-12-12: "won't click until a
+       second press"). Pinch zoom is unaffected. */
+    touch-action: manipulation;
   }
 
   body {
@@ -74,6 +78,18 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Behind everything, fixed to the screen: the page colour, so pulling past
+     the bottom of a list shows the page, not the dark web view (owner
+     2026-12-12). The header paints its own colour above the top. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -50vh 0;
+    z-index: -1;
+    background-color: theme('colors.navy.DEFAULT');
+    pointer-events: none;
   }
 
   /* iOS zooms the page into any field under 16px when it is focused, and does

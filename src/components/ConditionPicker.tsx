@@ -29,7 +29,7 @@ export function ConditionPicker({
   }, [q]);
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-navy/70 backdrop-blur-sm sm:items-center" onClick={onClose}>
+    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/50 sm:items-center" onClick={onClose}>
       <div
         role="dialog"
         aria-label="Medical conditions"
@@ -55,7 +55,7 @@ export function ConditionPicker({
             className="min-h-[44px] w-full bg-transparent text-[14px] text-ink outline-none placeholder:text-muted-2"
           />
         </div>
-        <div className="overflow-y-auto overscroll-contain px-2 pb-[max(16px,env(safe-area-inset-bottom))]">
+        <div className="overflow-y-auto overscroll-contain px-2 [-webkit-overflow-scrolling:touch] pb-[max(16px,env(safe-area-inset-bottom))]">
           {groups.length === 0 && <p className="px-3 py-6 text-center text-[13px] text-muted-2">No matches</p>}
           {groups.map((g) => (
             <section key={g.title} className="mb-2">

@@ -37,11 +37,15 @@ function pt(over: Partial<MessagePatient> = {}): MessagePatient {
 }
 
 describe('patientMessage', () => {
-  it('has the latest note as paragraphs, last Foley and drain outputs, and labs', () => {
+  it('spaces the note, outputs and labs, with the plan last and no assessment', () => {
     const m = patientMessage(pt());
     expect(m).toContain('*A.M.* · 62y male · Bed W4-12');
     expect(m).toContain('Attending: Dr Hassan');
-    expect(m).toContain('Dx: L VUJ stone + fever\nAttending: Dr Hassan\nNo pain\nAfebrile\nImproving\nURS tomorrow\n_Outputs_');
+    // Spaced blocks; no assessment; outputs and labs above the plan.
+    expect(m).toContain('Dx: L VUJ stone + fever\nAttending: Dr Hassan\n\nNo pain\n\nAfebrile\n\n_Outputs_\nFoley:');
+    expect(m).not.toContain('Improving');
+    expect(m.indexOf('_Labs_')).toBeLessThan(m.indexOf('_Plan_\nURS tomorrow'));
+    expect(m.indexOf('_Outputs_')).toBeLessThan(m.indexOf('_Plan_'));
     expect(m).not.toMatch(/SOAP|^[SOAP]: /m);
     expect(m).not.toContain('OLD NOTE');
     expect(m).toContain('Foley: 450 mL, Clear');
@@ -51,7 +55,7 @@ describe('patientMessage', () => {
 
   it('leaves out empty sections', () => {
     const m = patientMessage(pt({ notes: [], drains: [], catheter: emptyCatheter(), labs: { ...labs, hb: '', cr: '', other: '' } }));
-    expect(m).not.toMatch(/SOAP|Outputs|Labs/);
+    expect(m).not.toMatch(/SOAP|Outputs|Labs|Plan/);
   });
 });
 
@@ -61,6 +65,7 @@ describe('groupMessage', () => {
     expect(m.startsWith('*Ward update · Dr Hassan · 12 Dec*\n2 patients')).toBe(true);
     expect(m).not.toContain('Attending:');
     expect(m).toContain('*B.K.*');
+    expect(m.split('\n\n------------\n\n')).toHaveLength(2);
   });
 });
 
