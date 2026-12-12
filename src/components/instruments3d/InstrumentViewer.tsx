@@ -110,6 +110,8 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
   select.current = onSelect;
   const labelsOn = useRef(showLabels);
   labelsOn.current = showLabels;
+  const selectedNow = useRef(selected);
+  selectedNow.current = selected;
   const labelEls = useRef<Record<string, HTMLButtonElement | null>>({});
   const lineEls = useRef<Record<string, SVGPolylineElement | null>>({});
   const [failed, setFailed] = useState(false);
@@ -245,12 +247,29 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
       }
     };
 
-    // A tap (not a drag) names the part under the finger.
+    // A tap (not a drag) names the part under the finger. Labels take no
+    // touches themselves (on a phone they cover much of the view, so a drag or
+    // a pinch finger landing on one never reached the model; owner 2026-12-12):
+    // a tap on a label is found here by its box instead.
     const ray = new Raycaster();
     const down = new Vector2();
     const onDown = (e: PointerEvent) => down.set(e.clientX, e.clientY);
+    const labelAt = (x: number, y: number): string | null => {
+      if (!labelsOn.current) return null;
+      for (const [id, b] of Object.entries(labelEls.current)) {
+        if (!b || b.style.visibility === 'hidden') continue;
+        const r = b.getBoundingClientRect();
+        if (x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 4 && y <= r.bottom + 4) return id;
+      }
+      return null;
+    };
     const onUp = (e: PointerEvent) => {
       if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+      const label = labelAt(e.clientX, e.clientY);
+      if (label) {
+        select.current(selectedNow.current === label ? null : label);
+        return;
+      }
       const r = canvas.getBoundingClientRect();
       ray.setFromCamera(new Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
       const hit = ray.intersectObjects(meshes, false)[0];
@@ -522,7 +541,7 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
               }}
               onClick={() => onSelect(selected === pt.id ? null : pt.id)}
               aria-pressed={selected === pt.id}
-              className={`absolute left-0 top-0 rounded-[8px] border px-2 py-1 text-[12px] leading-[1.25] transition-colors ${
+              className={`pointer-events-none absolute left-0 top-0 rounded-[8px] border px-2 py-1 text-[12px] leading-[1.25] transition-colors ${
                 selected === pt.id ? 'border-violet bg-violet-deep text-white' : 'border-line bg-navy/85 text-ink'
               }`}
             >

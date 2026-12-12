@@ -16,6 +16,7 @@ const KEY = 'uroapp.applock.v1';
 /** Storage keys of the data the lock protects; "Forgot PIN" erases these. */
 export const PRIVATE_DATA_KEYS = [
   'uroapp.rounding.v1',
+  'uroapp.referrals.v1',
   'uroapp.stents.v1',
   'uroapp.preop.v1',
   'uroapp.oplog.v1',

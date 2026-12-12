@@ -54,6 +54,9 @@
     --muted: 82 91 108;
     --muted-2: 104 113 131;
     --accent: var(--accent-deep);
+    /* violet-soft is mostly text (labels, links, selected chips): on white it
+       takes the darkest shade, not the pale one made for dark mode (owner, 2026-12-12). */
+    --accent-soft: var(--accent-press);
   }
 
   html {
@@ -209,4 +212,38 @@
     padding-left: max(1.5rem, env(safe-area-inset-left));
     padding-right: max(1.5rem, env(safe-area-inset-right));
   }
+}
+
+/* Screen entrances (owner, 2026-12-12: smoother moves between sections).
+   Opening a screen slides it in from the right, going back from the left, a
+   bottom tab fades up. Short and transform/opacity only so it stays on the GPU;
+   no fill-mode, so nothing keeps a transform afterwards (fixed sheets inside a
+   screen position against the viewport again once it ends). Switched off by
+   the reduced-motion rule above. */
+@keyframes page-in-forward {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+}
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+}
+@keyframes page-in-tab {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+.page-in-forward {
+  animation: page-in-forward 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page-in-back {
+  animation: page-in-back 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page-in-tab {
+  animation: page-in-tab 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -23,6 +23,10 @@ blueprint and the prioritized roadmap in `/docs/PRD_v2.md`.
 - Native code lives twice: `UroNativePlugin.swift` (iOS) and `UroNativePlugin.java` (Android).
   Android has no htmlToPdf; exports use `printHtml` (system print dialog → Save as PDF).
   Paywall is forced off on Android until Google Play billing exists (`featureTiers.ts`).
+- Personal records need a free account (owner 2026-12-12): wrap any new personal-record screen
+  in `AccountGate` (inside ProGate, around LockGate). Reference tools never get it (Apple 5.1.1(v)).
+- Screen entrances: `page-in-forward/back/tab` classes in index.css, picked in App.tsx `navigate`/
+  `goBack`; the edge swipe drags the page (`lib/useEdgeSwipeBack.ts`). Transform/opacity only.
 - Android Back (`lib/backButton.ts`, @capacitor/app): any new full-screen overlay, sheet or
   dialog must call `useBackHandler(close, open)` so Back closes it instead of leaving the screen.
 
@@ -109,6 +113,11 @@ blueprint and the prioritized roadmap in `/docs/PRD_v2.md`.
 - The Evidence AI must: cite every claim, state when evidence is conflicting or absent,
   and never give patient-specific directives — only evidence summaries for clinician judgment.
 - Store NO patient-identifiable data anywhere. Calculator inputs stay on-device.
+- Ward list cloud sync (owner 2026-12-11): opt-in only, end-to-end encrypted on the device
+  (`lib/syncCrypto.ts`, passphrase never stored or sent); the DB accepts only the ciphertext
+  envelope for `uroapp.rounding.v1` (migration 0002). MDT sheets, stents, pre-op and all
+  photos never sync. Never add a patient-data key to SYNCED without `encrypted: true`.
+  Referrals (`uroapp.referrals.v1`) sync the same way, under the same toggle and passphrase.
 - Show a medical disclaimer at first launch; keep a visible Restore Purchases action whenever
   anything can be bought (it ships with the paywall, `VITE_PAYWALL=on` + `VITE_REVENUECAT_IOS_KEY`
   — never as a dead button). The Plans screen must keep the 3.1.2 items: plan name, length,

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -13,7 +13,8 @@ vi.mock('./storage', () => ({
   removeItem: async (k: string) => void current.delete(k),
 }));
 
-const { SYNCED, forgetSync, syncAll } = await import('./sync');
+const { SYNCED, WARD_SYNC_KEY, disableWardSync, enableWardSync, forgetSync, isWardSyncOn, syncAll } = await import('./sync');
+const { WrongPassphraseError } = await import('./syncCrypto');
 
 /* ── fake Supabase `user_data` table (one user; RLS is the database's job) ─── */
 type Row = { key: string; value: unknown; version: number };
@@ -25,6 +26,12 @@ function fakeClient(): SupabaseClient {
       eq: (_c: string, key: string) => ({
         maybeSingle: async () => ({ data: table.get(key) ?? null, error: null }),
       }),
+    }),
+    delete: () => ({
+      eq: async (_c: string, key: string) => {
+        table.delete(key);
+        return { error: null };
+      },
     }),
     insert: async (row: Row) => {
       if (table.has(row.key)) return { error: { code: '23505', message: 'duplicate' } };
@@ -60,8 +67,9 @@ beforeEach(() => {
 });
 
 describe('what syncs', () => {
-  it('never includes the ward list or MDT sheets', () => {
-    expect(SYNCED.map((s) => s.key)).not.toContain('uroapp.rounding.v1');
+  it('never includes MDT sheets; the ward list only encrypted', () => {
+    expect(SYNCED.find((s) => s.key === 'uroapp.rounding.v1')?.encrypted).toBe(true);
+    expect(SYNCED.filter((s) => s.encrypted).map((s) => s.key)).toEqual(['uroapp.rounding.v1', 'uroapp.referrals.v1']);
     expect(SYNCED.map((s) => s.key)).not.toContain('uroapp.mdt.v1');
     // Stent register: device only (owner, 2026-11-06).
     expect(SYNCED.map((s) => s.key)).not.toContain('uroapp.stents.v1');
@@ -70,8 +78,11 @@ describe('what syncs', () => {
   });
 
   it('matches the keys the database allows, and nothing else', () => {
-    const sql = readFileSync('supabase/migrations/0001_profiles_and_sync.sql', 'utf8');
-    const constraint = /check \(key in \(([^)]*)\)\)/.exec(sql)?.[1] ?? '';
+    // The newest migration that sets the key list is the one in force.
+    const dir = 'supabase/migrations';
+    const sqls = readdirSync(dir).sort().map((f) => readFileSync(`${dir}/${f}`, 'utf8'));
+    const constraint =
+      sqls.map((sql) => /check \(key in \(([^)]*)\)\)/.exec(sql)?.[1]).filter(Boolean).pop() ?? '';
     const allowed = [...constraint.matchAll(/'(uroapp\.[a-z.]+\.v\d)'/g)].map((m) => m[1]);
     expect(new Set(allowed)).toEqual(new Set(SYNCED.map((s) => s.key)));
   });
@@ -146,4 +157,89 @@ describe('two devices', () => {
     const ids = (table.get(LOG)!.value as { id: string }[]).map((e) => e.id).sort();
     expect(ids).toEqual(['a', 'b', 'c']);
   });
+});
+
+const PASS = 'correct horse battery';
+const patient = (id: string, name: string) => ({ id, name, age: '60', notes: [] });
+
+describe('ward list (end-to-end encrypted)', () => {
+  it('stays on the device until turned on', async () => {
+    const client = fakeClient();
+    write(WARD_SYNC_KEY, [patient('p1', 'AB')]);
+    await syncAll(client);
+    expect(table.has(WARD_SYNC_KEY)).toBe(false);
+    expect(await isWardSyncOn()).toBe(false);
+  });
+
+  it('uploads only ciphertext, and the other device reads it with the passphrase', async () => {
+    const client = fakeClient();
+    write(WARD_SYNC_KEY, [patient('p1', 'AB')]);
+    await enableWardSync(client, PASS);
+    await syncAll(client);
+
+    const stored = JSON.stringify(table.get(WARD_SYNC_KEY)!.value);
+    expect(stored).not.toContain('AB');
+    expect(Object.keys(table.get(WARD_SYNC_KEY)!.value as object).sort()).toEqual(['alg', 'ct', 'iter', 'iv', 'salt']);
+
+    use('ipad');
+    write(WARD_SYNC_KEY, [patient('p2', 'CD')]);
+    await expect(enableWardSync(client, 'wrong passphrase')).rejects.toBeInstanceOf(WrongPassphraseError);
+    expect(await isWardSyncOn()).toBe(false);
+    await enableWardSync(client, PASS);
+    expect(await syncAll(client)).toBe(true);
+    expect(read(WARD_SYNC_KEY).map((p: { id: string }) => p.id).sort()).toEqual(['p1', 'p2']);
+
+    use('phone');
+    await syncAll(client);
+    expect(read(WARD_SYNC_KEY).map((p: { id: string }) => p.id).sort()).toEqual(['p1', 'p2']);
+  }, 30_000);
+
+  it('turning off deletes the cloud copy, keeps each device’s list, and the other device follows', async () => {
+    const client = fakeClient();
+    write(WARD_SYNC_KEY, [patient('p1', 'AB')]);
+    await enableWardSync(client, PASS);
+    await syncAll(client);
+    use('ipad');
+    await enableWardSync(client, PASS);
+    await syncAll(client);
+
+    await disableWardSync(client);
+    expect(table.has(WARD_SYNC_KEY)).toBe(false);
+    expect(read(WARD_SYNC_KEY)).toHaveLength(1);
+
+    use('phone');
+    await syncAll(client);
+    expect(table.has(WARD_SYNC_KEY)).toBe(false); // not re-uploaded
+    expect(await isWardSyncOn()).toBe(false);
+    expect(read(WARD_SYNC_KEY)).toHaveLength(1);
+  }, 30_000);
+
+  it('sign-out with removal never deletes a ward list that was not synced', async () => {
+    write(WARD_SYNC_KEY, [patient('p1', 'AB')]);
+    await forgetSync(true);
+    expect(read(WARD_SYNC_KEY)).toHaveLength(1);
+  });
+});
+
+describe('referrals sync with the ward list', () => {
+  const REF = 'uroapp.referrals.v1';
+  it('encrypts both, and turning off removes both from the cloud on every device', async () => {
+    const client = fakeClient();
+    write(WARD_SYNC_KEY, [patient('p1', 'AB')]);
+    write(REF, [{ id: 'r1', initials: 'XY', created: '2026-12-12T08:00:00.000Z' }]);
+    await enableWardSync(client, PASS);
+    await syncAll(client);
+    expect(JSON.stringify(table.get(REF)!.value)).not.toContain('XY');
+
+    use('ipad');
+    await enableWardSync(client, PASS);
+    await syncAll(client);
+    expect(read(REF)[0].initials).toBe('XY');
+    await disableWardSync(client);
+    expect(table.size).toBe(0);
+
+    use('phone');
+    await syncAll(client);
+    expect(table.size).toBe(0); // neither key re-uploaded
+  }, 30_000);
 });

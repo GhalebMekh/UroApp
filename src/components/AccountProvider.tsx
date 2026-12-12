@@ -4,7 +4,15 @@ import { AccountContext, type AccountState, type SyncState } from '@/lib/account
 import { EMPTY_PROFILE, profileFromRow, profileToRow, type Profile } from '@/lib/profile';
 import { onStorageChange } from '@/lib/storage';
 import { supabase } from '@/lib/supabase';
-import { SYNCED_KEYS, forgetSync, isApplyingSync, syncAll } from '@/lib/sync';
+import {
+  SYNCED_KEYS,
+  disableWardSync,
+  enableWardSync,
+  forgetSync,
+  isApplyingSync,
+  isWardSyncOn,
+  syncAll,
+} from '@/lib/sync';
 import { reloadToolPrefs } from '@/lib/toolPrefs';
 
 /** Wait after the last local edit before uploading, so a burst of edits is one sync. */
@@ -37,6 +45,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
   const [sync, setSync] = useState<SyncState>({ phase: 'idle', lastSyncedAt: null, error: null });
   const [dataVersion, setDataVersion] = useState(0);
+  const [wardSync, setWardSync] = useState(false);
 
   const inFlight = useRef(false);
   const again = useRef(false);
@@ -66,6 +75,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       setSync((s) => ({ ...s, phase: 'error', error: friendly(e) }));
     } finally {
       inFlight.current = false;
+      setWardSync(await isWardSyncOn()); // may have been turned off on another device
     }
   }, []);
 
@@ -164,10 +174,29 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         setProfile(profileFromRow(profileToRow(p)));
       },
       syncNow: runSync,
+      wardSync,
+      enableWardSync: async (passphrase) => {
+        try {
+          await enableWardSync(client(), passphrase);
+        } catch (e) {
+          throw new Error(friendly(e));
+        }
+        setWardSync(true);
+        await runSync();
+      },
+      disableWardSync: async () => {
+        try {
+          await disableWardSync(client());
+        } catch (e) {
+          throw new Error(friendly(e));
+        }
+        setWardSync(false);
+      },
       signOut: async (removeLocalData) => {
         // 'local' signs out this device only; the iPad stays signed in.
         await client().auth.signOut({ scope: 'local' });
         await forgetSync(removeLocalData);
+        setWardSync(false);
         setProfile(EMPTY_PROFILE);
         setSync({ phase: 'idle', lastSyncedAt: null, error: null });
         if (removeLocalData) {
@@ -180,11 +209,12 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         await run(() => client().rpc('delete_my_account'));
         await client().auth.signOut({ scope: 'local' }).catch(() => undefined);
         await forgetSync(false);
+        setWardSync(false);
         setProfile(EMPTY_PROFILE);
         setSync({ phase: 'idle', lastSyncedAt: null, error: null });
       },
     };
-  }, [status, session, profile, sync, dataVersion, userId, runSync]);
+  }, [status, session, profile, sync, dataVersion, userId, runSync, wardSync]);
 
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
 }

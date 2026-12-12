@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { isEmail, passwordProblem, useAccount } from '@/lib/accountContext';
 import { INSTITUTION_MAX, NAME_MAX, ROLES, ROLE_LABEL, type Profile } from '@/lib/profile';
+import { PASSPHRASE_MIN } from '@/lib/syncCrypto';
 
 const input =
   'min-h-[44px] w-full rounded-[12px] border border-line bg-navy px-4 py-3 text-[15px] text-ink placeholder-muted-2 focus:border-violet focus:outline-none';
@@ -47,7 +48,7 @@ function useAction() {
   return { busy, error, setError, act };
 }
 
-function SignedOut() {
+export function SignedOut() {
   const account = useAccount();
   const { busy, error, setError, act } = useAction();
   const [mode, setMode] = useState<Mode>('signin');
@@ -241,6 +242,109 @@ function ProfileForm() {
   );
 }
 
+/** Opt-in, end-to-end encrypted ward list sync (owner, 2026-12-11). */
+function WardSync() {
+  const account = useAccount();
+  const { busy, error, setError, act } = useAction();
+  const [mode, setMode] = useState<'idle' | 'setup' | 'off'>('idle');
+  const [pass, setPass] = useState('');
+  const [again, setAgain] = useState('');
+
+  const close = () => {
+    setMode('idle');
+    setPass('');
+    setAgain('');
+    setError(null);
+  };
+
+  async function turnOn(e: FormEvent) {
+    e.preventDefault();
+    if (pass.length < PASSPHRASE_MIN) return setError(`Use at least ${PASSPHRASE_MIN} characters.`);
+    if (pass !== again) return setError('The two passphrases don’t match.');
+    if (await act(() => account.enableWardSync(pass))) close();
+  }
+
+  return (
+    <div className="space-y-3 border-t border-line pt-4">
+      <h4 className="text-[13px] font-medium text-muted">Ward list sync</h4>
+      <p className="text-[12px] text-muted-2">Ward patients and referrals.</p>
+      {account.wardSync ? (
+        <p className="text-[13px] text-ink">
+          On. Encrypted on this device with your passphrase before upload, so the server can’t read it. Photos stay on
+          this device.
+        </p>
+      ) : (
+        <p className="text-[13px] text-ink">Off. Your ward list stays on this device.</p>
+      )}
+      {error && <Alert>{error}</Alert>}
+
+      {mode === 'idle' && (
+        <button
+          type="button"
+          onClick={() => setMode(account.wardSync ? 'off' : 'setup')}
+          className={`${secondary} w-full`}
+        >
+          {account.wardSync ? 'Turn off ward list sync' : 'Turn on ward list sync'}
+        </button>
+      )}
+
+      {mode === 'setup' && (
+        <form onSubmit={turnOn} className="space-y-3" noValidate>
+          <p className="text-[13px] text-muted">
+            Choose a passphrase and use the same one on each device. It never leaves your devices, so no one, including
+            us, can reset it. If you forget it, turn sync off and set a new one; each device keeps its own list.
+            Use initials only, never full names or file numbers, and check your hospital allows it.
+          </p>
+          <input
+            type="password"
+            value={pass}
+            onChange={(e) => setPass(e.target.value)}
+            autoComplete="new-password"
+            placeholder={`Passphrase (${PASSPHRASE_MIN}+ characters)`}
+            aria-label="Ward sync passphrase"
+            className={input}
+          />
+          <input
+            type="password"
+            value={again}
+            onChange={(e) => setAgain(e.target.value)}
+            autoComplete="new-password"
+            placeholder="Passphrase again"
+            aria-label="Ward sync passphrase again"
+            className={input}
+          />
+          <button type="submit" disabled={busy} className={primary}>
+            {busy ? 'Encrypting…' : 'Turn on'}
+          </button>
+          <button type="button" onClick={close} className={`${link} w-full`}>
+            Cancel
+          </button>
+        </form>
+      )}
+
+      {mode === 'off' && (
+        <div className="space-y-2">
+          <p className="text-[13px] text-muted">
+            This deletes the encrypted copy from your account and stops sync on all your devices. Each device keeps the
+            list it has now.
+          </p>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void act(() => account.disableWardSync()).then((ok) => ok && close())}
+            className={`${secondary} w-full`}
+          >
+            {busy ? 'Turning off…' : 'Turn off and delete cloud copy'}
+          </button>
+          <button type="button" onClick={close} className={`${link} w-full`}>
+            Cancel
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function SignedIn() {
   const account = useAccount();
   const { busy, error, act } = useAction();
@@ -276,6 +380,8 @@ function SignedIn() {
         </button>
       </div>
 
+      <WardSync />
+
       <div className="space-y-3 border-t border-line pt-4">
         {error && <Alert>{error}</Alert>}
         {confirm === 'none' && (
@@ -291,7 +397,8 @@ function SignedIn() {
         {confirm === 'signout' && (
           <div className="space-y-2">
             <p className="text-[13px] text-muted">
-              Keep your logbook, CME record, favourites and rehearsal progress on this device after signing out?
+              Keep your logbook, CME record, favourites, rehearsal progress{account.wardSync ? ' and ward list' : ''} on this
+              device after signing out?
               Remove them if this device will be used by someone else. Your backup stays in your account.
             </p>
             <button type="button" disabled={busy} onClick={() => void act(() => account.signOut(false))} className={`${secondary} w-full`}>
@@ -339,7 +446,8 @@ export function AccountSettings() {
       <h3 className="text-[15px] font-medium">Account</h3>
       <p className="mb-4 mt-1 text-[12px] text-muted-2">
         Optional. Backs up your logbook, CME record, favourites and rehearsal progress, and keeps them in step between your
-        iPhone and iPad. Your ward list and MDT sheets never leave this device.
+        iPhone and iPad. The ward list syncs only if you turn it on, end-to-end encrypted. MDT sheets never leave this
+        device.
       </p>
       {status === 'loading' && <p className="text-[13px] text-muted">Loading…</p>}
       {status === 'signedOut' && <SignedOut />}

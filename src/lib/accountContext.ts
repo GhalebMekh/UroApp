@@ -27,6 +27,12 @@ export interface AccountState {
   resetPassword: (email: string, code: string, newPassword: string) => Promise<void>;
   saveProfile: (p: Profile) => Promise<void>;
   syncNow: () => Promise<void>;
+  /** Encrypted ward list sync is on for this device. */
+  wardSync: boolean;
+  /** Throws WrongPassphraseError if another device set a different passphrase. */
+  enableWardSync: (passphrase: string) => Promise<void>;
+  /** Deletes the cloud copy; every device keeps its own list. */
+  disableWardSync: () => Promise<void>;
   signOut: (removeLocalData: boolean) => Promise<void>;
   deleteAccount: () => Promise<void>;
 }
@@ -49,6 +55,9 @@ export const AccountContext = createContext<AccountState>({
   resetPassword: off,
   saveProfile: off,
   syncNow: off,
+  wardSync: false,
+  enableWardSync: off,
+  disableWardSync: off,
   signOut: off,
   deleteAccount: off,
 });

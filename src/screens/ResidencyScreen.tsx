@@ -1,6 +1,7 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import type { OrTab, ResidencySection, ResidencyTarget } from '@/navigation';
 import { ProGate } from '@/components/ProGate';
+import { AccountGate } from '@/components/AccountGate';
 import { LockGate } from '@/components/LockGate';
 import { HeroTabs, PageHero, PageSheet, type HeroTone } from '@/components/PageHero';
 import { InpatientIcon, OnCallIcon, ScalpelIcon } from '@/components/icons';
@@ -19,7 +20,7 @@ const COPY: Record<'inpatient' | 'oncall' | OrTab, { eyebrow: string; title: str
     title: 'Ward round list',
     lede: (
       <>
-        A working list for your patients, stored only on this device.{' '}
+        A working list for your patients, kept on this device (synced encrypted only if you turn it on).{' '}
         <b className="font-medium text-white">
           De-identified: a first name or initials and a bed/ward, never a full name or MRN.
         </b>{' '}
@@ -116,31 +117,31 @@ export function ResidencyScreen({
       <PageSheet>
         {section === 'inpatient' && (
           <ProGate feature="inpatient">
-            <LockGate>
+            <AccountGate><LockGate>
               <RoundingScreen />
-            </LockGate>
+            </LockGate></AccountGate>
           </ProGate>
         )}
         {section === 'oncall' && <OnCallScreen initialId={initial?.emergency} />}
         {section === 'or' && orTab === 'logbook' && (
           <ProGate feature="logbook">
-            <LockGate>
+            <AccountGate><LockGate>
               <OperativeLogScreen />
-            </LockGate>
+            </LockGate></AccountGate>
           </ProGate>
         )}
         {section === 'or' && orTab === 'stents' && (
           <ProGate feature="stents">
-            <LockGate>
+            <AccountGate><LockGate>
               <StentsScreen />
-            </LockGate>
+            </LockGate></AccountGate>
           </ProGate>
         )}
         {section === 'or' && orTab === 'preop' && (
           <ProGate feature="preop">
-            <LockGate>
+            <AccountGate><LockGate>
               <PreopScreen />
-            </LockGate>
+            </LockGate></AccountGate>
           </ProGate>
         )}
         {section === 'or' && orTab === 'procedures' && <ProceduresScreen initialId={initial?.procedure} />}

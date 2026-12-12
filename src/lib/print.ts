@@ -199,3 +199,32 @@ export function saveDocument(
 ): boolean {
   return saveHtmlDocument(fileStem, buildDocument(title, bodyHtml, extraCss));
 }
+
+/**
+ * Share plain text (ward updates for WhatsApp etc.). Native: the OS share
+ * sheet. Web: the Web Share API where there is one, else the clipboard.
+ */
+export async function shareText(title: string, text: string): Promise<'shared' | 'copied' | 'failed'> {
+  try {
+    if (Capacitor.isNativePlatform()) {
+      const { Share } = await import('@capacitor/share');
+      await Share.share({ title, text, dialogTitle: 'Send update' });
+      return 'shared';
+    }
+    if (typeof navigator.share === 'function') {
+      await navigator.share({ title, text });
+      return 'shared';
+    }
+    await navigator.clipboard.writeText(text);
+    return 'copied';
+  } catch (e) {
+    // Closing the share sheet without choosing is not a failure.
+    if (e instanceof Error && /cancel|abort/i.test(`${e.name} ${e.message}`)) return 'shared';
+    try {
+      await navigator.clipboard.writeText(text);
+      return 'copied';
+    } catch {
+      return 'failed';
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { TopBar } from '@/components/TopBar';
 import { BottomNav } from '@/components/BottomNav';
 import { DisclaimerGate } from '@/components/DisclaimerGate';
@@ -8,6 +8,7 @@ import { ProGate } from '@/components/ProGate';
 import { AppLockProvider } from '@/components/AppLockProvider';
 import { AccountProvider } from '@/components/AccountProvider';
 import { SyncBoundary } from '@/components/SyncBoundary';
+import { AccountGate } from '@/components/AccountGate';
 import { LockGate } from '@/components/LockGate';
 import { PurchasesProvider } from '@/components/PurchasesProvider';
 import { NotificationsSync } from '@/components/NotificationsSync';
@@ -50,6 +51,9 @@ const ROOT_SCREENS = new Set<Screen>(NAV_ITEMS.map((i) => i.id));
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('home');
   const [history, setHistory] = useState<Screen[]>([]);
+  /** How the current screen was reached; picks its entrance (owner, 2026-12-12: smoother navigation). */
+  const [motion, setMotion] = useState<'forward' | 'back' | 'tab' | 'none'>('none');
+  const page = useRef<HTMLDivElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   /** The locked feature that opened the plans screen, if any. */
   const [plansFeature, setPlansFeature] = useState<GatedFeature | null>(null);
@@ -73,6 +77,7 @@ export default function App() {
   function navigate(screen: Screen) {
     if (screen === currentScreen) return;
     // A root tab starts a fresh stack; a secondary screen remembers where we came from.
+    setMotion(ROOT_SCREENS.has(screen) ? 'tab' : 'forward');
     setHistory(ROOT_SCREENS.has(screen) ? [] : [...history, currentScreen]);
     setCurrentScreen(screen);
     // Instant, never smooth (html has scroll-behavior: smooth): a tap during the
@@ -83,6 +88,7 @@ export default function App() {
 
   /** OR training: rehearsal and scenarios are one section; switching tabs swaps in place. */
   function switchTraining(screen: 'rehearsal' | 'scenarios') {
+    setMotion('tab');
     setCurrentScreen(screen);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -131,13 +137,14 @@ export default function App() {
 
   function goBack() {
     if (history.length === 0) return;
+    setMotion('back');
     setCurrentScreen(history[history.length - 1]!);
     setHistory(history.slice(0, -1));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   // Swipe in from the left edge to go back, as in native iOS apps.
-  useEdgeSwipeBack(goBack, history.length > 0 && !searchOpen);
+  useEdgeSwipeBack(goBack, history.length > 0 && !searchOpen, () => page.current);
 
   // Android Back: the previous screen, else from another tab to Home. On Home
   // nothing is registered, so Back sends the app to the background.
@@ -181,6 +188,7 @@ export default function App() {
             <AppStoreLockScreen {...lockCopy(currentScreen)} />
           ) : (
             <SyncBoundary>
+          <div ref={page} key={currentScreen} className={motion === 'none' ? undefined : `page-in-${motion}`}>
           {currentScreen === 'home' && (
             <HomeScreen
               onNavigate={navigate}
@@ -205,16 +213,16 @@ export default function App() {
           {currentScreen === 'instruments' && <InstrumentsScreen />}
           {currentScreen === 'mdt' && (
             <ProGate feature="mdt">
-              <LockGate>
+              <AccountGate><LockGate>
                 <MdtScreen onOpenCalculator={openCalculator} />
-              </LockGate>
+              </LockGate></AccountGate>
             </ProGate>
           )}
           {currentScreen === 'cme' && (
             <ProGate feature="cme">
-              <LockGate>
+              <AccountGate><LockGate>
                 <CmeScreen />
-              </LockGate>
+              </LockGate></AccountGate>
             </ProGate>
           )}
           {currentScreen === 'pediatrics' && <PediatricsScreen onOpen={openPediatricTool} />}
@@ -251,6 +259,7 @@ export default function App() {
           )}
           {currentScreen === 'plans' && <PlansScreen feature={plansFeature} onDone={goBack} />}
           {currentScreen === 'more' && <MoreScreen />}
+          </div>
             </SyncBoundary>
           )}
         </main>
