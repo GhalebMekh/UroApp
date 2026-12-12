@@ -52,7 +52,9 @@ export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('home');
   const [history, setHistory] = useState<Screen[]>([]);
   /** How the current screen was reached; picks its entrance (owner, 2026-12-12: smoother navigation). */
-  const [motion, setMotion] = useState<'forward' | 'back' | 'tab' | 'none'>('none');
+  // Tabs switch instantly, as in Apple's apps; only moving into and back out of
+  // a screen slides (owner 2026-12-12: the tab fade made the new page lag).
+  const [motion, setMotion] = useState<'forward' | 'back' | 'none'>('none');
   const page = useRef<HTMLDivElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   /** The locked feature that opened the plans screen, if any. */
@@ -77,7 +79,7 @@ export default function App() {
   function navigate(screen: Screen) {
     if (screen === currentScreen) return;
     // A root tab starts a fresh stack; a secondary screen remembers where we came from.
-    setMotion(ROOT_SCREENS.has(screen) ? 'tab' : 'forward');
+    setMotion(ROOT_SCREENS.has(screen) ? 'none' : 'forward');
     setHistory(ROOT_SCREENS.has(screen) ? [] : [...history, currentScreen]);
     setCurrentScreen(screen);
     // Instant, never smooth (html has scroll-behavior: smooth): a tap during the
@@ -88,7 +90,7 @@ export default function App() {
 
   /** OR training: rehearsal and scenarios are one section; switching tabs swaps in place. */
   function switchTraining(screen: 'rehearsal' | 'scenarios') {
-    setMotion('tab');
+    setMotion('none');
     setCurrentScreen(screen);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }

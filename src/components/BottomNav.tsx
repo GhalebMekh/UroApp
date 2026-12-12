@@ -137,12 +137,13 @@ export function BottomNav({ items, current, onNavigate }: BottomNavProps) {
         }}
         onTouchEnd={(e) => {
           window.clearTimeout(settle.current);
-          const index = moved.current ? (track(e)?.index ?? drag?.index) : undefined;
+          // Switch on lift, for a tap as well as a slide, rather than waiting for
+          // the click that follows (owner 2026-12-12: the page lagged the bubble).
+          const index = moved.current ? (track(e)?.index ?? drag?.index) : drag?.index;
           setDrag(null);
           const target = index === undefined ? undefined : items[index];
           if (target) {
-            // The finger moved: handle it here and skip the click that may follow.
-            e.preventDefault();
+            e.preventDefault(); // no second navigation from the click
             onNavigate(target.id);
           }
         }}
