@@ -161,6 +161,8 @@ describe('two devices', () => {
 
 const PASS = 'correct horse battery';
 const patient = (id: string, name: string) => ({ id, name, age: '60', notes: [] });
+// Markers with a full stop, which base64 never contains, so random ciphertext can't match them by chance.
+const MARK = 'A.B.';
 
 describe('ward list (end-to-end encrypted)', () => {
   it('stays on the device until turned on', async () => {
@@ -173,12 +175,12 @@ describe('ward list (end-to-end encrypted)', () => {
 
   it('uploads only ciphertext, and the other device reads it with the passphrase', async () => {
     const client = fakeClient();
-    write(WARD_SYNC_KEY, [patient('p1', 'AB')]);
+    write(WARD_SYNC_KEY, [patient('p1', MARK)]);
     await enableWardSync(client, PASS);
     await syncAll(client);
 
     const stored = JSON.stringify(table.get(WARD_SYNC_KEY)!.value);
-    expect(stored).not.toContain('AB');
+    expect(stored).not.toContain(MARK);
     expect(Object.keys(table.get(WARD_SYNC_KEY)!.value as object).sort()).toEqual(['alg', 'ct', 'iter', 'iv', 'salt']);
 
     use('ipad');
@@ -226,15 +228,15 @@ describe('referrals sync with the ward list', () => {
   it('encrypts both, and turning off removes both from the cloud on every device', async () => {
     const client = fakeClient();
     write(WARD_SYNC_KEY, [patient('p1', 'AB')]);
-    write(REF, [{ id: 'r1', initials: 'XY', created: '2026-12-12T08:00:00.000Z' }]);
+    write(REF, [{ id: 'r1', initials: 'X.Y.', created: '2026-12-12T08:00:00.000Z' }]);
     await enableWardSync(client, PASS);
     await syncAll(client);
-    expect(JSON.stringify(table.get(REF)!.value)).not.toContain('XY');
+    expect(JSON.stringify(table.get(REF)!.value)).not.toContain('X.Y.');
 
     use('ipad');
     await enableWardSync(client, PASS);
     await syncAll(client);
-    expect(read(REF)[0].initials).toBe('XY');
+    expect(read(REF)[0].initials).toBe('X.Y.');
     await disableWardSync(client);
     expect(table.size).toBe(0);
 
