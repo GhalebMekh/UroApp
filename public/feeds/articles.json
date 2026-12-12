@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-05T10:26:37.575Z",
-  "week": 49,
-  "topic": "Artificial intelligence applications in urology diagnostics",
+  "generatedAt": "2026-12-12T16:44:45.833Z",
+  "week": 50,
+  "topic": "Urologic cancer immunotherapy and clinical trials",
   "subspecialties": [
     "topic",
     "oncology",
@@ -11,124 +11,124 @@
   ],
   "articles": [
     {
-      "pmid": "42436788",
-      "title": "Artificial intelligence and predictive tools in non-muscle invasive bladder cancer: a narrative review of current insights and advances.",
-      "authors": "Gabriel PE, Ingles JC, Zhu A",
+      "pmid": "42997216",
+      "title": "Multidisciplinary management of metastatic renal cell carcinoma: a narrative review.",
+      "authors": "Fribourg-Liendo RA, Kothari A, Yip W",
       "journal": "Transl Androl Urol",
-      "pubDate": "2026-06-30",
+      "pubDate": "2026-10-30",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42436788/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42997216/",
       "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
-      "pmid": "42247882",
-      "title": "Artificial intelligence in prostate cancer imaging: A mini-review of current applications and future directions.",
-      "authors": "Ergül MA, Sabur V",
-      "journal": "Urol Oncol",
-      "pubDate": "2026-08-01",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42247882/",
-      "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
-    },
-    {
-      "pmid": "42117523",
-      "title": "Applications of Artificial Intelligence in Urodynamic Data Interpretation: A Narrative Review.",
-      "authors": "Pourghazi F, Chaudhary PK, Linder BJ",
-      "journal": "Neurourol Urodyn",
+      "pmid": "42954085",
+      "title": "A Trial-Level Benefit-Toxicity Mapping Framework for Adjuvant Therapy in Renal Cell Carcinoma: A Focused Review.",
+      "authors": "Shinohara M, Narita T, Hatakeyama S",
+      "journal": "Int J Urol",
       "pubDate": "2026-11-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42117523/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42954085/",
       "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
-      "pmid": "42055875",
-      "title": "AI-driven Predictive Models in Endourological Treatment of Urolithiasis: A Systematic Review of Nomogram Applications from EAU Endourology.",
-      "authors": "Peñaranda NR, Panthier F, Di Bari S",
-      "journal": "Eur Urol Focus",
-      "pubDate": "2026-06-01",
-      "abstract": "",
-      "studyType": "Systematic review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42055875/",
-      "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
-    },
-    {
-      "pmid": "41483979",
-      "title": "Artificial intelligence in diagnostic, prognostic, and predictive genomic biomarkers for prostate cancer: Ready for prime time?",
-      "authors": "Bazarkin A, Taratkin M, Vovdenko S",
-      "journal": "Urol Oncol",
-      "pubDate": "2026-03-01",
-      "abstract": "",
-      "studyType": "Systematic review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41483979/",
-      "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
-    },
-    {
-      "pmid": "41373109",
-      "title": "Modern integrative prostate cancer diagnostics.",
-      "authors": "Grobholz R, Burn F, Prause L",
-      "journal": "Curr Opin Urol",
-      "pubDate": "2026-03-01",
+      "pmid": "42934012",
+      "title": "Neoadjuvant Therapy in Patients with Upper Tract Urothelial Cancer: An Updated Systematic Review and Meta-analysis.",
+      "authors": "Di Bello F, Gallioli A, D'Andrea D",
+      "journal": "Eur Urol Oncol",
+      "pubDate": "2026-10-26",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41373109/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42934012/",
       "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
-      "pmid": "41165843",
-      "title": "Intraoperative use of artificial intelligence (AI) during endoscopic lithotripsy: a systematic review from EAU endourology.",
-      "authors": "Morozov A, Matkovskiy I, Somani B",
+      "pmid": "42557233",
+      "title": "Response evaluation of neoadjuvant therapy in MIBC: clinical trial-derived evidence to guide practice.",
+      "authors": "Contieri R, van Rhijn BWG, Cathomas R",
+      "journal": "BJU Int",
+      "pubDate": "2026-10-01",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42557233/",
+      "subspecialty": "topic",
+      "topic": "Urologic cancer immunotherapy and clinical trials"
+    },
+    {
+      "pmid": "42479060",
+      "title": "Modern management of locally advanced urothelial carcinoma of the upper urinary tract.",
+      "authors": "Ma Y, Postel M, Melzer MK",
       "journal": "World J Urol",
-      "pubDate": "2025-10-30",
+      "pubDate": "2026-07-21",
       "abstract": "",
-      "studyType": "Systematic review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41165843/",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42479060/",
       "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
-      "pmid": "41117525",
-      "title": "Demystifying machine learning in endourology - understanding models, applications, and clinical impact: a review from EAU endourology.",
-      "authors": "Ghnatios C, Attieh RM, Panthier F",
+      "pmid": "42247881",
+      "title": "Mixture cure model analysis of event-free survival in the NIAGARA Trial: Quantifying the cure fraction benefit of perioperative durvalumab in muscle-invasive bladder cancer.",
+      "authors": "Yajima S, Yoshida S, Chen W",
+      "journal": "Urol Oncol",
+      "pubDate": "2026-08-01",
+      "abstract": "",
+      "studyType": "Randomised controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42247881/",
+      "subspecialty": "topic",
+      "topic": "Urologic cancer immunotherapy and clinical trials"
+    },
+    {
+      "pmid": "42103576",
+      "title": "Urethral cancer management in contemporary practice: A review.",
+      "authors": "García-Perdomo HA, Dávila-Raigoza AM, Spiess PE",
+      "journal": "Urol Oncol",
+      "pubDate": "2026-11-01",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42103576/",
+      "subspecialty": "topic",
+      "topic": "Urologic cancer immunotherapy and clinical trials"
+    },
+    {
+      "pmid": "41934036",
+      "title": "KIM-1 in Advanced Papillary and Clear Cell Renal Cell Carcinoma.",
+      "authors": "Coca Membribes S, Xu W, Suárez C",
+      "journal": "Eur Urol",
+      "pubDate": "2026-08-01",
+      "abstract": "",
+      "studyType": "Randomised controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41934036/",
+      "subspecialty": "topic",
+      "topic": "Urologic cancer immunotherapy and clinical trials"
+    },
+    {
+      "pmid": "41861349",
+      "title": "The future of urothelial carcinoma: a 2024-2025 update of early-phase trials of novel therapeutic agents.",
+      "authors": "Lee YHA, Wong CM, Liu AQ",
       "journal": "Curr Opin Urol",
-      "pubDate": "2026-01-01",
+      "pubDate": "2026-05-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41117525/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41861349/",
       "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
-      "pmid": "40760335",
-      "title": "The state of the art in artificial intelligence and digital pathology in prostate cancer.",
-      "authors": "Ni HM, Kouzy R, Sabbagh A",
-      "journal": "Nat Rev Urol",
-      "pubDate": "2026-01-01",
+      "pmid": "41673778",
+      "title": "Cytoreductive nephrectomy in the era of immune-checkpoint inhibitors: back to the future?",
+      "authors": "Flammia RS, Campi R, Bologna E",
+      "journal": "BJU Int",
+      "pubDate": "2026-05-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40760335/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41673778/",
       "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
-    },
-    {
-      "pmid": "40753031",
-      "title": "Shaping the Future of Personalized Therapy in Bladder Cancer Using Artificial Intelligence.",
-      "authors": "Maggi M, Chierigo F, Fallara G",
-      "journal": "Eur Urol Focus",
-      "pubDate": "2026-01-01",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40753031/",
-      "subspecialty": "topic",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "43117505",
@@ -140,7 +140,7 @@
       "studyType": "Systematic review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43117505/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "43111606",
@@ -152,7 +152,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43111606/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "43081915",
@@ -164,7 +164,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43081915/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "43070495",
@@ -176,7 +176,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43070495/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "43012454",
@@ -188,7 +188,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43012454/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "43012447",
@@ -200,7 +200,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43012447/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42986462",
@@ -212,7 +212,7 @@
       "studyType": "Systematic review & meta-analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42986462/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42986335",
@@ -224,7 +224,7 @@
       "studyType": "Systematic review & meta-analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42986335/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42981863",
@@ -236,7 +236,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42981863/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42965614",
@@ -248,7 +248,19 @@
       "studyType": "Systematic review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42965614/",
       "subspecialty": "endourology",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
+    },
+    {
+      "pmid": "43151124",
+      "title": "Contemporary preoperative evaluation of urethral stricture disease: a clinical practice review.",
+      "authors": "Scherñuk J, Chierigo F, Lo Re M",
+      "journal": "Transl Androl Urol",
+      "pubDate": "2026-11-30",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151124/",
+      "subspecialty": "reconstructive",
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42964010",
@@ -260,7 +272,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42964010/",
       "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42821513",
@@ -272,7 +284,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42821513/",
       "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42729133",
@@ -284,7 +296,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42729133/",
       "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42709214",
@@ -296,7 +308,7 @@
       "studyType": "Randomised controlled trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42709214/",
       "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42619656",
@@ -308,7 +320,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42619656/",
       "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42584481",
@@ -320,7 +332,7 @@
       "studyType": "Systematic review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42584481/",
       "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42580003",
@@ -332,7 +344,7 @@
       "studyType": "Randomised controlled trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42580003/",
       "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42552506",
@@ -344,7 +356,7 @@
       "studyType": "Systematic review & meta-analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42552506/",
       "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     },
     {
       "pmid": "42480724",
@@ -356,19 +368,7 @@
       "studyType": "Systematic review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42480724/",
       "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
-    },
-    {
-      "pmid": "42477956",
-      "title": "Consensus-Based Development of a Surgical Checklist for Transurethral Resection of Bladder Tumor: An Initiative of the Japanese Society of Urologic Oncology.",
-      "authors": "Taoka R, Hayakawa N, Kimura T",
-      "journal": "Int J Urol",
-      "pubDate": "2026-07-01",
-      "abstract": "",
-      "studyType": "Guideline",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42477956/",
-      "subspecialty": "reconstructive",
-      "topic": "Artificial intelligence applications in urology diagnostics"
+      "topic": "Urologic cancer immunotherapy and clinical trials"
     }
   ]
 }
