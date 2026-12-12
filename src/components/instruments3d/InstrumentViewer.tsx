@@ -16,7 +16,7 @@ import {
   WebGLRenderer,
   type Object3D,
 } from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { TrackballControls } from 'three/examples/jsm/controls/TrackballControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MODELS, type ModelId } from './models';
 
@@ -196,14 +196,30 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
     }
 
     const camera = new PerspectiveCamera(32, 1, 0.1, 2000);
-    const controls = new OrbitControls(camera, canvas);
-    controls.enableDamping = true;
-    controls.enablePan = false;
-    controls.autoRotate = !still;
-    controls.autoRotateSpeed = 0.6;
+    // Trackball, not orbit (owner 2026-12-12): a drag turns the instrument any
+    // way with no stop at the poles. On a phone the instrument stands upright,
+    // so an orbit's sideways drag only spun it about its own long axis and an
+    // up-down drag stopped at 90 degrees; now an up-down drag tumbles it end
+    // over end as far as you like, as a sideways drag does on the iPad.
+    const controls = new TrackballControls(camera, canvas);
+    controls.noPan = true;
+    controls.rotateSpeed = 3;
+    controls.zoomSpeed = 1.2;
+    controls.dynamicDampingFactor = 0.15;
+    const spin = { on: !still };
     controls.addEventListener('start', () => {
-      controls.autoRotate = false;
+      spin.on = false;
     });
+    // Slow turntable until the first touch: turn the camera about its up axis.
+    const spinAxis = new Vector3();
+    const spinOffset = new Vector3();
+    function turntable() {
+      if (!spin.on) return;
+      spinAxis.copy(camera.up).normalize();
+      spinOffset.copy(camera.position).sub(controls.target).applyAxisAngle(spinAxis, 0.004);
+      camera.position.copy(controls.target).add(spinOffset);
+      camera.lookAt(controls.target);
+    }
 
     let framed = false;
     let homeDist = 1;
@@ -231,6 +247,7 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
         framed = true;
       }
       camera.updateProjectionMatrix();
+      controls.handleResize();
     }
     fit();
     const ro = new ResizeObserver(fit);
@@ -295,7 +312,7 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
         const target = worldAnchor(id, new Vector3());
         if (!target) return;
         goal = { target, dist: Math.min(homeDist, Math.max(controls.minDistance, a.radius * 4)) };
-        controls.autoRotate = false;
+        spin.on = false;
       } else {
         goal = { target: new Vector3(), dist: homeDist };
       }
@@ -463,6 +480,7 @@ function InstrumentViewer({ modelId, selected, onSelect, showLabels, apart }: Pr
     const tick = () => {
       slide();
       steer();
+      turntable();
       controls.update();
       renderer.render(scene, camera);
       if (labelsOn.current) layout();

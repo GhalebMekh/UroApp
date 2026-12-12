@@ -38,9 +38,14 @@ export function ConferencesScreen() {
   const today = useMemo(() => todayISO(), []);
   const all = useMemo(() => upcomingConferences(feed.conferences, today), [feed, today]);
   // Congresses and workshops/courses (owner 2026-12-10: "add workshops for urology").
-  const [show, setShow] = useState<'all' | 'congress' | 'workshop'>('all');
+  // Saudi and Arab meetings get their own tab (owner 2026-12-12: "National
+  // conferences and the Arabic one are also very important").
+  const [show, setShow] = useState<'all' | 'regional' | 'congress' | 'workshop'>('all');
   const upcoming = useMemo(
-    () => all.filter((c) => show === 'all' || (show === 'workshop') === isWorkshop(c)),
+    () =>
+      all.filter((c) =>
+        show === 'all' ? true : show === 'regional' ? Boolean(c.regional) : (show === 'workshop') === isWorkshop(c),
+      ),
     [all, show],
   );
   const count = (k: 'congress' | 'workshop') => all.filter((c) => (k === 'workshop') === isWorkshop(c)).length;
@@ -68,6 +73,7 @@ export function ConferencesScreen() {
           onChange={setShow}
           items={[
             { id: 'all', label: 'All', count: all.length },
+            { id: 'regional', label: 'Regional', count: all.filter((c) => c.regional).length },
             { id: 'congress', label: 'Congresses', count: count('congress') },
             { id: 'workshop', label: 'Workshops', count: count('workshop') },
           ]}
@@ -81,7 +87,11 @@ export function ConferencesScreen() {
 
         {upcoming.length === 0 && (
           <p className="rounded-[16px] border border-line bg-navy-2 p-5 text-[13px] text-muted">
-            {show === 'workshop' ? 'No upcoming workshops are listed yet.' : 'No upcoming congresses are listed yet.'} New dates are added once the organiser confirms them.
+            {show === 'workshop'
+              ? 'No upcoming workshops are listed yet.'
+              : show === 'regional'
+                ? 'No upcoming Saudi or Arab meetings are listed yet.'
+                : 'No upcoming congresses are listed yet.'} New dates are added once the organiser confirms them.
           </p>
         )}
 

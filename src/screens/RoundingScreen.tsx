@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { DateInput } from '@/components/DateInput';
 import { PhotoStrip } from '@/components/PhotoStrip';
 import { SwipeRow } from '@/components/SwipeRow';
+import { ConditionPicker } from '@/components/ConditionPicker';
+import { splitConditions } from '@/data/conditions';
 import { deleteOwnerPhotos } from '@/lib/patientPhotos';
 import { cn } from '@/lib/cn';
 import { getJSON, setJSON } from '@/lib/storage';
@@ -572,6 +574,35 @@ function Field({
         <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className={inputCls} />
       )}
     </label>
+  );
+}
+
+/** A history field with a "Choose from list" button for common conditions (owner 2026-12-12). */
+function ConditionsField({
+  label,
+  value,
+  onChange,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const count = splitConditions(value).length;
+  return (
+    <div>
+      <Field label={label} value={value} onChange={onChange} textarea placeholder={placeholder} />
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="mt-2 min-h-[44px] rounded-[10px] border border-line px-3 text-[13px] font-medium text-violet-soft transition hover:bg-steel"
+      >
+        Choose from list{count ? ` · ${count}` : ''}
+      </button>
+      {open && <ConditionPicker value={value} onChange={onChange} onClose={() => setOpen(false)} />}
+    </div>
   );
 }
 
@@ -1242,7 +1273,7 @@ function PatientDetail({
         </Section>
 
         <Section title="History">
-          <Field label="Past medical history" value={patient.pmh} onChange={(v) => onChange({ pmh: v })} textarea placeholder="e.g. DM, HTN" />
+          <ConditionsField label="Past medical history" value={patient.pmh} onChange={(v) => onChange({ pmh: v })} placeholder="e.g. DM, HTN" />
           <Field label="Past surgical history" value={patient.psh} onChange={(v) => onChange({ psh: v })} textarea placeholder="e.g. appendectomy" />
           <Field label="Current medications" value={patient.meds} onChange={(v) => onChange({ meds: v })} textarea placeholder="e.g. tamsulosin, metformin" />
         </Section>
@@ -1854,7 +1885,7 @@ function ReferralForm({
           placeholder="e.g. Internal Medicine"
         />
         <Field label="Reason for consultation" value={d.reason} onChange={(v) => set({ reason: v })} textarea placeholder="e.g. haematuria with clots" />
-        <Field label="Background" value={d.background} onChange={(v) => set({ background: v })} textarea placeholder="e.g. DM, on warfarin for AF" />
+        <ConditionsField label="Background" value={d.background} onChange={(v) => set({ background: v })} placeholder="e.g. DM, on warfarin for AF" />
         <Field label="Impression" value={d.impression} onChange={(v) => set({ impression: v })} textarea placeholder="Working impression" />
         <Field label="Urology plan" value={d.plan} onChange={(v) => set({ plan: v })} textarea placeholder="e.g. 3-way catheter, irrigation, CT urogram" />
         {idWarning && (

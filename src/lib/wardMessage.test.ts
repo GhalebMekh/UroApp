@@ -37,11 +37,12 @@ function pt(over: Partial<MessagePatient> = {}): MessagePatient {
 }
 
 describe('patientMessage', () => {
-  it('has the latest SOAP, last Foley and drain outputs, and labs', () => {
+  it('has the latest note as paragraphs, last Foley and drain outputs, and labs', () => {
     const m = patientMessage(pt());
     expect(m).toContain('*A.M.* · 62y male · Bed W4-12');
     expect(m).toContain('Attending: Dr Hassan');
-    expect(m).toContain('P: URS tomorrow');
+    expect(m).toContain('Dx: L VUJ stone + fever\nAttending: Dr Hassan\nNo pain\nAfebrile\nImproving\nURS tomorrow\n_Outputs_');
+    expect(m).not.toMatch(/SOAP|^[SOAP]: /m);
     expect(m).not.toContain('OLD NOTE');
     expect(m).toContain('Foley: 450 mL, Clear');
     expect(m).toContain('Pelvic drain, suction: 120 mL, Serous');

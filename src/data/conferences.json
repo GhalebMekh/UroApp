@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T12:00:00Z",
+  "updatedAt": "2026-12-12T12:00:00Z",
   "about": "Upcoming urology congresses. Every date, venue and URL is checked against the official congress or society site before it is added - never written from memory. Edit this file to update every installed app (see docs/CONFERENCES.md), and bump updatedAt when you do.",
   "conferences": [
     {
@@ -126,6 +126,19 @@
       "country": "USA",
       "url": "https://www.auanet.org/AUA2027/program/pre-meeting-programs",
       "notes": "Half-day hands-on training the day before the AUA Annual Meeting. Needs pre-registration and its own fee."
+    },
+    {
+      "id": "sua-2027",
+      "name": "SUA 2027",
+      "fullName": "38th Annual Conference of the Saudi Urological Association",
+      "organisation": "Saudi Urological Association (SUA)",
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-23",
+      "city": "Jeddah",
+      "country": "Saudi Arabia",
+      "url": "https://sua-events.com/",
+      "regional": true,
+      "notes": "The national urology congress, at the Hilton Jeddah. The Platinum ticket includes one workshop: endourology, voiding dysfunction or male infertility. Abstract deadline extended to 15 December 2026. One line on the congress site still mentions Al Khobar, so confirm the venue before booking."
     }
   ]
 }

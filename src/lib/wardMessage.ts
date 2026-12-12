@@ -1,6 +1,6 @@
 /**
  * Plain-text ward updates for messaging the attending (owner, 2026-12-12):
- * latest SOAP note, last Foley and drain outputs and the latest labs, in
+ * latest note, last Foley and drain outputs and the latest labs, in
  * WhatsApp formatting (*bold*). Built on the device; the user chooses where
  * the share sheet sends it.
  */
@@ -48,18 +48,10 @@ function patientLines(p: MessagePatient, withAttending: boolean): string[] {
   if (p.reason.trim()) out.push(`Dx: ${p.reason.trim()}`);
   if (withAttending && p.attending.trim()) out.push(`Attending: ${p.attending.trim()}`);
 
+  // The newest note as plain paragraphs, without S/O/A/P labels or a heading
+  // (owner 2026-12-12: "No need to SOAP, just add the paragraphs").
   const note = p.notes[0]; // newest first
-  if (note && [note.s, note.o, note.a, note.p].some((v) => v.trim())) {
-    out.push(`_SOAP ${when(note.date)}_`);
-    for (const [k, v] of [
-      ['S', note.s],
-      ['O', note.o],
-      ['A', note.a],
-      ['P', note.p],
-    ] as const) {
-      if (v.trim()) out.push(`${k}: ${v.trim()}`);
-    }
-  }
+  if (note) for (const v of [note.s, note.o, note.a, note.p]) if (v.trim()) out.push(v.trim());
 
   const outputs: string[] = [];
   const c = p.catheter;
