@@ -56,7 +56,7 @@ export function TopBar({
               <ChevronLeftIcon />
             </button>
           )}
-          <div className="flex items-center gap-2.5 text-[16px] font-medium">
+          <div className={cn('flex items-center gap-2.5 text-[16px] font-medium', clear && 'text-white')}>
             <BrandMark className="h-[28px] w-[28px] text-[16px]" />
             UroApp
           </div>

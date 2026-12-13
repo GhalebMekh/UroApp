@@ -19,6 +19,7 @@ const OPEN: ReadonlySet<Screen> = new Set<Screen>([
   'calculator',
   'guidelines',
   'more',
+  'about',
 ]);
 
 export function isLocked(screen: Screen): boolean {

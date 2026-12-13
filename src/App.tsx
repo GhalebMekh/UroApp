@@ -34,6 +34,7 @@ import { DrugsScreen } from '@/screens/DrugsScreen';
 import { ArticlesScreen } from '@/screens/ArticlesScreen';
 import { TrialsScreen } from '@/screens/TrialsScreen';
 import { MoreScreen } from '@/screens/MoreScreen';
+import { AboutScreen } from '@/screens/AboutScreen';
 import { PlansScreen } from '@/screens/PlansScreen';
 import { AppStoreLockScreen } from '@/screens/AppStoreLockScreen';
 import { isLocked, lockCopy, previewMode } from '@/lib/preview';
@@ -260,7 +261,8 @@ export default function App() {
             </ProGate>
           )}
           {currentScreen === 'plans' && <PlansScreen feature={plansFeature} onDone={goBack} />}
-          {currentScreen === 'more' && <MoreScreen />}
+          {currentScreen === 'more' && <MoreScreen onOpenAbout={() => navigate('about')} />}
+          {currentScreen === 'about' && <AboutScreen />}
           </div>
             </SyncBoundary>
           )}

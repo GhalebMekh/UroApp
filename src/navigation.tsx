@@ -29,6 +29,7 @@ export type Screen =
   | 'articles'
   | 'trials'
   | 'plans'
+  | 'about'
   | 'more';
 
 export type ResidencySection = 'inpatient' | 'oncall' | 'or';
@@ -80,4 +81,5 @@ export const NAV_PARENT: Partial<Record<Screen, Screen>> = {
   rehearsal: 'academic',
   scenarios: 'academic',
   plans: 'more',
+  about: 'more',
 };

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import type { Screen, ScreenLink } from '@/navigation';
 import { normalizeLayout, useHomeLayout, type HomeCard } from '@/lib/homeLayout';
+import { AboutCard } from '@/components/AboutCard';
 import { HomeHeader } from './HomeHeader';
 import { OnCallCard } from './OnCallCard';
 import { ToolsCard } from './ToolsCard';
@@ -75,6 +76,9 @@ export function Dashboard({
               >
                 Edit Home
               </button>
+            </div>
+            <div className="mt-4">
+              <AboutCard onOpen={() => onNavigate('about')} />
             </div>
           </>
         )}

@@ -9,6 +9,7 @@ import { SubscriptionSettings } from '@/components/SubscriptionSettings';
 import { previewMode } from '@/lib/preview';
 import { PAYWALL_ENABLED } from '@/lib/featureTiers';
 import { PageBody, PageHero } from '@/components/PageHero';
+import { AboutCard } from '@/components/AboutCard';
 
 /** e.g. "24 Oct 2026, 10:30" — readable without a timezone lookup. */
 const builtAt = new Date(__BUILD_TIME__).toLocaleString('en-GB', {
@@ -23,7 +24,7 @@ const TIERS: Tier[] = ['resident', 'pro', 'elite'];
 
 /** Settings / about — houses the medical disclaimer and Restore Purchases.
  *  (Workspaces now live under the Clinical and Academic hubs.) */
-export function MoreScreen() {
+export function MoreScreen({ onOpenAbout }: { onOpenAbout: () => void }) {
   const { tier, setTier } = useEntitlements();
 
   return (
@@ -59,6 +60,8 @@ export function MoreScreen() {
         <AppLockSettings />
 
         <NotificationSettings />
+
+        <AboutCard onOpen={onOpenAbout} />
 
         {/* Lets a shared or borrowed device be handed over locked. Hidden when
             no passcode is configured, where the button would do nothing. */}
