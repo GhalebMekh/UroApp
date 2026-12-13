@@ -3,7 +3,6 @@ import { CitationNote } from '@/components/CitationNote';
 import { cn } from '@/lib/cn';
 import { CubeIcon } from '@/components/icons';
 import { HeroChips, PageBody, PageHero } from '@/components/PageHero';
-import { ProGate } from '@/components/ProGate';
 import { useBackHandler } from '@/lib/backButton';
 import {
   INSTRUMENT_GROUPS,
@@ -118,7 +117,7 @@ function InstrumentDetails({ item }: { item: Instrument }) {
 }
 
 /**
- * Full-screen sheet: the instrument in 3D (Pro), its parts, then the same
+ * Full-screen sheet: the instrument in 3D, its parts, then the same
  * cited details as the card underneath. Only one sheet, so only one WebGL
  * context, is ever open.
  */
@@ -166,17 +165,15 @@ function ModelSheet({ item, onClose }: { item: Instrument; onClose: () => void }
             ))}
           </div>
         )}
-        <ProGate feature="models3d" inline>
-          <Suspense
-            fallback={
-              <div className="grid h-[min(56dvh,480px)] place-items-center rounded-[16px] border border-line bg-navy-2 text-[13px] text-muted-2">
-                Loading the model
-              </div>
-            }
-          >
-            <InstrumentModelPanel key={modelId} modelId={modelId} />
-          </Suspense>
-        </ProGate>
+        <Suspense
+          fallback={
+            <div className="grid h-[min(56dvh,480px)] place-items-center rounded-[16px] border border-line bg-navy-2 text-[13px] text-muted-2">
+              Loading the model
+            </div>
+          }
+        >
+          <InstrumentModelPanel key={modelId} modelId={modelId} />
+        </Suspense>
 
         <section className="mt-4 rounded-[16px] border border-line bg-navy-2 p-6">
           <InstrumentDetails item={item} />

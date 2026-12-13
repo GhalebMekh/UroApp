@@ -37,7 +37,7 @@ export interface Instrument {
   id: string;
   name: string;
   group: InstrumentGroup;
-  /** Its schematic 3D model (Pro), if it has one. */
+  /** Its schematic 3D model, if it has one. */
   model?: ModelId;
   /** Short name for `model` when the card has more than one (shown in a switcher). */
   modelLabel?: string;

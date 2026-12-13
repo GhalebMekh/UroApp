@@ -14,7 +14,6 @@ describe('tier map', () => {
       scenarios: 'pro',
       articles: 'pro',
       trials: 'pro',
-      models3d: 'pro',
       mdt: 'elite',
       cme: 'elite',
       audit: 'elite',
@@ -24,7 +23,7 @@ describe('tier map', () => {
   it('never gates a bedside or on-call tool', () => {
     // These must stay free: paywalling emergency and safety tools is not acceptable.
     const gated = Object.keys(FEATURE_TIER);
-    for (const free of ['calculators', 'oncall', 'imaging', 'guidelines', 'drugs', 'pediatrics', 'instruments']) {
+    for (const free of ['calculators', 'oncall', 'imaging', 'guidelines', 'drugs', 'pediatrics', 'instruments', 'models3d']) {
       expect(gated, free).not.toContain(free);
     }
   });

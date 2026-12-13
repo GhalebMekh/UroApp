@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { PageBody, PageHero } from '@/components/PageHero';
 
 const EMAIL = 'support.uroapp@gmail.com';
@@ -25,7 +25,35 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** More → About: who made UroApp and why. The wording is the owner's own (2026-12-13). */
+/** The address in full with a Copy button: "Email" does nothing on a phone with no mail app. */
+function EmailAddress() {
+  const [note, setNote] = useState('');
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setNote('Copied');
+    } catch {
+      setNote('Press and hold the address to copy it');
+    }
+  }
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-3">
+        <span className="min-w-0 select-text break-all text-ink">{EMAIL}</span>
+        <button
+          type="button"
+          onClick={() => void copy()}
+          className="-mr-2 min-h-[44px] shrink-0 px-2 text-[14px] font-medium text-violet"
+        >
+          Copy
+        </button>
+      </div>
+      <p role="status" className="text-[12px] text-muted-2">{note}</p>
+    </div>
+  );
+}
+
+/** Home and More → About: who made UroApp and why. The wording is the owner's own (2026-12-13). */
 export function AboutScreen() {
   return (
     <>
@@ -93,6 +121,7 @@ export function AboutScreen() {
         </Section>
 
         <Section title="Contact">
+          <EmailAddress />
           <div className="flex gap-2">
             <a href={`mailto:${EMAIL}`} className={linkButton}>
               Email

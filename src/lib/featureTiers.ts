@@ -3,7 +3,7 @@
  *
  * Owner's split (2026-10): everything a clinician needs at the bedside or on
  * call stays FREE (calculators, on-call, imaging, guidelines, drugs,
- * paediatrics, instruments). Pro = the resident's daily workflow plus
+ * paediatrics, instruments and, since 2026-12-13, their 3D models). Pro = the resident's daily workflow plus
  * continually updated content; Elite = consultant tools. Apple 3.1.2(a):
  * a subscription must "provide ongoing value", hence weekly reads in Pro.
  *
@@ -27,7 +27,6 @@ export type GatedFeature =
   | 'scenarios'
   | 'articles'
   | 'trials'
-  | 'models3d'
   | 'mdt'
   | 'cme'
   | 'audit';
@@ -43,7 +42,6 @@ export const FEATURE_TIER: Record<GatedFeature, Exclude<Tier, 'resident'>> = {
   scenarios: 'pro',
   articles: 'pro',
   trials: 'pro',
-  models3d: 'pro',
   mdt: 'elite',
   cme: 'elite',
   audit: 'elite',
@@ -60,7 +58,6 @@ export const FEATURE_LABEL: Record<GatedFeature, string> = {
   scenarios: 'Intra-op scenarios',
   articles: 'Weekly reads',
   trials: 'The landmark trials digest',
-  models3d: '3D instrument models',
   mdt: 'MDT case sheets',
   cme: 'The CME / CPD tracker',
   audit: 'Your surgical audit',

@@ -41,10 +41,9 @@ blueprint and the prioritized roadmap in `/docs/PRD_v2.md`.
 - `src/data/` — clinical datasets (modules, drugs, questions) bundled for offline use
 - `server/` — separate deploy: AI evidence proxy (key stays server-side)
 - Tiers: resident (free) / pro / elite — gated via RevenueCat entitlements, never local flags
-- 3D instrument models (owner 2026-12-08, Pro feature `models3d`): `components/instruments3d/`.
+- 3D instrument models (owner 2026-12-08; free for everyone since 2026-12-13): `components/instruments3d/`.
   Drawn in code with three.js (pinned 0.187.0), schematic and not to scale; part names and notes
-  only from the cited card in `data/instruments.ts`. The Instruments text stays free; only the
-  "View in 3D" sheet is gated. Keep every three.js import behind the lazy `InstrumentViewer`
+  only from the cited card in `data/instruments.ts`. Keep every three.js import behind the lazy `InstrumentViewer`
   default export, or three.js (~150 KB gzip) lands in the main bundle.
 
 ## Conventions
