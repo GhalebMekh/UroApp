@@ -32,6 +32,7 @@ import {
   type Referral,
 } from '@/lib/referrals';
 import { groupMessage, patientMessage } from '@/lib/wardMessage';
+import { loadSignature, sign } from '@/lib/wardSignature';
 import { todayISO } from '@/lib/date';
 import { requestPermission } from '@/lib/notifications';
 import {
@@ -430,7 +431,7 @@ function groupByAttending(patients: readonly Patient[]): { attending: string; pa
 function ShareButton({ label, title, text, className }: { label: string; title: string; text: () => string; className?: string }) {
   const [note, setNote] = useState<string | null>(null);
   async function go() {
-    const r = await shareText(title, text());
+    const r = await shareText(title, sign(text(), await loadSignature()));
     setNote(r === 'copied' ? 'Copied. Paste it into WhatsApp' : r === 'failed' ? 'Couldn’t share or copy' : null);
     if (r !== 'shared') window.setTimeout(() => setNote(null), 3000);
   }

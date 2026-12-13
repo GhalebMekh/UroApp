@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { emptyCatheter } from './catheter';
 import { drainName, normalizeDrains } from './drains';
 import { groupMessage, patientMessage, type MessagePatient } from './wardMessage';
+import { sign } from './wardSignature';
 
 const labs = { hb: '11.2', wbc: '', plt: '', cr: '98', egfr: '', na: '', k: '', crp: '', other: 'urine culture pending' };
 
@@ -66,6 +67,14 @@ describe('groupMessage', () => {
     expect(m).not.toContain('Attending:');
     expect(m).toContain('*B.K.*');
     expect(m.split('\n\n------------\n\n')).toHaveLength(2);
+  });
+});
+
+describe('signature', () => {
+  it('sits on its own line at the end, only when on', () => {
+    const m = patientMessage(pt());
+    expect(sign(m, true)).toBe(`${m}\n\n_Sent with UroApp_`);
+    expect(sign(m, false)).toBe(m);
   });
 });
 

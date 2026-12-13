@@ -10,6 +10,9 @@ import { previewMode } from '@/lib/preview';
 import { PAYWALL_ENABLED } from '@/lib/featureTiers';
 import { PageBody, PageHero } from '@/components/PageHero';
 import { AboutCard } from '@/components/AboutCard';
+import { WardMessageSettings } from '@/components/WardMessageSettings';
+import { ChevronRightIcon } from '@/components/icons';
+import { APP_STORE_REVIEW_URL, ratingSupported } from '@/lib/rating';
 
 /** e.g. "24 Oct 2026, 10:30" — readable without a timezone lookup. */
 const builtAt = new Date(__BUILD_TIME__).toLocaleString('en-GB', {
@@ -60,6 +63,23 @@ export function MoreScreen({ onOpenAbout }: { onOpenAbout: () => void }) {
         <AppLockSettings />
 
         <NotificationSettings />
+
+        <WardMessageSettings />
+
+        {ratingSupported() && (
+          <a
+            href={APP_STORE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-[44px] items-center gap-3 rounded-[16px] border border-line bg-navy-2 p-5 transition-colors hover:border-violet"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-medium">Rate UroApp</span>
+              <span className="block text-[13px] text-muted">Opens the App Store</span>
+            </span>
+            <ChevronRightIcon className="shrink-0 text-[16px] text-muted-2" />
+          </a>
+        )}
 
         <AboutCard onOpen={onOpenAbout} />
 

@@ -1,12 +1,14 @@
 import Capacitor
 import EventKit
 import EventKitUI
+import StoreKit
 import UIKit
 
 /// UroApp's own native bridge (JS: registerPlugin('UroNative'), src/lib/native.ts).
 ///  - htmlToPdf: renders an export's HTML to an A4 PDF in the temp folder.
 ///  - addEvents: one event opens the system "New Event" sheet, pre-filled; several
 ///    are saved straight to the default calendar after a write-only permission.
+///  - requestReview: asks iOS to show its own App Store rating prompt.
 @objc(UroNativePlugin)
 public class UroNativePlugin: CAPPlugin, CAPBridgedPlugin, EKEventEditViewDelegate {
     public let identifier = "UroNativePlugin"
@@ -14,10 +16,24 @@ public class UroNativePlugin: CAPPlugin, CAPBridgedPlugin, EKEventEditViewDelega
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "htmlToPdf", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "addEvents", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise),
     ]
 
     private let store = EKEventStore()
     private var editorCall: CAPPluginCall?
+
+    // MARK: Rating
+
+    /// iOS shows the prompt at most three times a year and never reports the result.
+    /// It never appears in TestFlight builds.
+    @objc func requestReview(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [weak self] in
+            if let scene = self?.bridge?.viewController?.view.window?.windowScene {
+                SKStoreReviewController.requestReview(in: scene)
+            }
+            call.resolve()
+        }
+    }
 
     // MARK: PDF
 

@@ -23,6 +23,8 @@ interface UroNativePlugin {
   printHtml(o: { html: string; jobName: string }): Promise<void>;
   /** One event: the system "New Event" sheet. Several: saved to the default calendar. */
   addEvents(o: { events: NativeEvent[] }): Promise<{ added: number }>;
+  /** iOS only. Asks iOS to show its rating prompt; iOS decides whether it appears. */
+  requestReview(): Promise<void>;
 }
 
 export const UroNative = registerPlugin<UroNativePlugin>('UroNative');

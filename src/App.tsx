@@ -38,6 +38,7 @@ import { AboutScreen } from '@/screens/AboutScreen';
 import { PlansScreen } from '@/screens/PlansScreen';
 import { AppStoreLockScreen } from '@/screens/AppStoreLockScreen';
 import { isLocked, lockCopy, previewMode } from '@/lib/preview';
+import { useRatingPrompt } from '@/lib/rating';
 import { useEdgeSwipeBack } from '@/lib/useEdgeSwipeBack';
 import { LAYER_SCREEN, useBackHandler } from '@/lib/backButton';
 
@@ -145,6 +146,8 @@ export default function App() {
     setHistory(history.slice(0, -1));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+
+  useRatingPrompt(currentScreen, searchOpen);
 
   // Swipe in from the left edge to go back, as in native iOS apps.
   useEdgeSwipeBack(goBack, history.length > 0 && !searchOpen, () => page.current);
