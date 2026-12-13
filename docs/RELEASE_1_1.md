@@ -5,8 +5,7 @@ Store Connect.
 
 ## Before submitting
 
-1. **Privacy page.** The live page is the 30 October version, which says the ward list is never uploaded.
-   1.1 can sync it (opt-in, encrypted). Publish `docs/legal/privacy.html` to gh-pages first.
+1. **Privacy page.** Done: the updated policy went live on 13 Dec 2026, and More links to it.
 2. **Review account.** Ward list, logbook and other records now need an account, so App Review needs a
    working demo email and password (App Review Information → Sign-in required). The owner creates it
    and types it in. Put no real cases in it.
@@ -105,75 +104,4 @@ Reference tools (calculators, guidelines, on-call, imaging, drugs, pediatrics, i
 New in 1.1: ward list sync is off by default. When the user turns it on, the list is encrypted on the device with a passphrase we never receive. Users are told not to enter patient identifiers.
 
 Subscriptions: locked features show "See plans". Restore Purchases is in More > Subscription.
-```
-
-## Arabic App Store page (new localisation: Arabic)
-
-The app's interface is in English, and the text says so. **The owner should read this as an Arabic-speaking
-urologist before it is used.**
-
-Name (30)
-
-```
-UroApp: دليل المسالك البولية
-```
-
-Subtitle (30)
-
-```
-حاسبات وإرشادات ومناوبات
-```
-
-Keywords (100)
-
-```
-مسالك,بولية,جراحة,طبيب,مقيم,بروستاتا,حصوات,كلى,مثانة,حاسبة,طبية,مناوبة,موافقة,إرشادات,urology
-```
-
-Promotional text (170)
-
-```
-أدوات المناظير والقساطر بنماذج ثلاثية الأبعاد مجانًا للجميع، مع قوائم ما قبل العملية وسجل الدعامات وتذكير بموعد إزالتها.
-```
-
-Description (4,000)
-
-```
-UroApp مرجع سريري وأداة تدريب لأطباء المسالك البولية والأطباء المقيمين. الدرجات والحدود والملخصات مرفقة بمصادرها مع رابط لكل مصدر، والمحتوى المرجعي يعمل دون إنترنت.
-
-واجهة التطبيق باللغة الإنجليزية، ونماذج الموافقة على العمليات بالعربية والإنجليزية.
-
-الحاسبات
-24 حاسبة ودرجة، منها أدوات PSA وUCSF-CAPRA وEORTC وIMDC وR.E.N.A.L. وIPSS ودرجات الحصوات وeGFR.
-
-الإرشادات
-ملخصات بصياغتنا لـ 27 حالة من إرشادات الجمعيتين الأمريكية (AUA) والأوروبية (EAU)، مع رابط للصفحة الرسمية لكل منها.
-
-المناوبة
-خطوات التعامل مع التواء الخصية، والقساح الإقفاري، وغرغرينا فورنييه، والكلية المسدودة الملتهبة، وإصابات الجهاز البولي التناسلي، وإصابة المثانة أو الحالب أثناء الجراحة.
-
-الأدوات الجراحية
-نماذج تخطيطية ثلاثية الأبعاد للمناظير والدعامات والقساطر، يمكنك تدويرها وتكبيرها والضغط على أجزائها لمعرفة أسمائها.
-
-العمليات
-22 عملية: التشريح والخطوات ومناطق الخطر وكيفية التصرف عند حدوث مضاعفة، والرعاية قبل العملية وبعدها.
-
-مسالك الأطفال
-13 أداة، منها تصنيف UTD ودرجات الارتجاع وألم الصفن الحاد والخصية المعلقة والسوائل وجرعات المضادات الحيوية.
-
-الموافقة على العمليات
-نماذج بالعربية والإنجليزية لـ 18 عملية، جاهزة للطباعة.
-
-سجلاتك
-قائمة المرضى في الجناح، والاستشارات، وسجل العمليات، وسجل الدعامات، وقوائم ما قبل العملية، وساعات التعليم الطبي المستمر. تحتاج هذه السجلات إلى حساب مجاني.
-
-الخصوصية
-لا تُدخل أسماء المرضى أو أرقام ملفاتهم أو أي بيانات تدل عليهم. مدخلات الحاسبات لا تغادر هاتفك. لا تُرفع قائمة الجناح إلا إذا فعّلت المزامنة بنفسك، وتُشفَّر على هاتفك قبل رفعها.
-
-الاشتراكات
-الحاسبات والإرشادات والمناوبة والأشعة والتداخلات الدوائية ومسالك الأطفال والأدوات الجراحية مجانية. يضيف UroApp Pro (شهري أو سنوي) متابعة المرضى المنومين وسجل العمليات وسجل الدعامات وقوائم ما قبل العملية ونماذج الموافقة وجداول المتابعة والتدريب على العمليات والقراءات الأسبوعية وملخصات الدراسات. ويضيف UroApp Elite (شهري أو سنوي) أوراق اجتماع الأورام ومتابعة ساعات التعليم الطبي المستمر ومراجعة نتائجك الجراحية. يُحصَّل المبلغ من حساب Apple عند تأكيد الشراء، ويتجدد الاشتراك تلقائيًا ما لم يُلغَ قبل 24 ساعة على الأقل من نهاية الفترة، ويمكن إدارته من إعدادات حسابك في App Store.
-شروط الاستخدام: https://ghalebmekh.github.io/UroApp/terms.html
-سياسة الخصوصية: https://ghalebmekh.github.io/UroApp/privacy.html
-
-التطبيق أداة مساندة للممارسين الصحيين، ولا يغني عن الحكم السريري أو البروتوكولات المحلية أو النص الكامل للإرشادات.
 ```

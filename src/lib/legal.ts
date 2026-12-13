@@ -9,5 +9,5 @@ export const APPLE_STANDARD_EULA_URL = 'https://www.apple.com/legal/internet-ser
 
 export const TERMS_URL = import.meta.env.VITE_TERMS_URL?.trim() || APPLE_STANDARD_EULA_URL;
 
-/** Null until the policy is published; a paywall build must set it (codemagic.yaml checks). */
-export const PRIVACY_URL = import.meta.env.VITE_PRIVACY_URL?.trim() || null;
+/** Our published policy (docs/legal/privacy.html on gh-pages), so no build can ship without the link. */
+export const PRIVACY_URL = import.meta.env.VITE_PRIVACY_URL?.trim() || 'https://ghalebmekh.github.io/UroApp/privacy.html';

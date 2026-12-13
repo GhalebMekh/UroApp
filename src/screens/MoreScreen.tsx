@@ -13,6 +13,7 @@ import { AboutCard } from '@/components/AboutCard';
 import { WardMessageSettings } from '@/components/WardMessageSettings';
 import { ChevronRightIcon } from '@/components/icons';
 import { APP_STORE_REVIEW_URL, ratingSupported } from '@/lib/rating';
+import { PRIVACY_URL, TERMS_URL } from '@/lib/legal';
 
 /** e.g. "24 Oct 2026, 10:30" — readable without a timezone lookup. */
 const builtAt = new Date(__BUILD_TIME__).toLocaleString('en-GB', {
@@ -82,6 +83,19 @@ export function MoreScreen({ onOpenAbout }: { onOpenAbout: () => void }) {
         )}
 
         <AboutCard onOpen={onOpenAbout} />
+
+        {/* Always reachable in the app, not only at first launch (guideline 5.1.1(i)). */}
+        <section aria-label="Legal" className="divide-y divide-line rounded-[16px] border border-line bg-navy-2 px-5">
+          {[
+            { label: 'Privacy Policy', url: PRIVACY_URL },
+            { label: 'Terms of Use', url: TERMS_URL },
+          ].map(({ label, url }) => (
+            <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] items-center gap-3 text-[15px] font-medium">
+              <span className="min-w-0 flex-1">{label}</span>
+              <ChevronRightIcon className="shrink-0 text-[16px] text-muted-2" />
+            </a>
+          ))}
+        </section>
 
         {/* Lets a shared or borrowed device be handed over locked. Hidden when
             no passcode is configured, where the button would do nothing. */}
