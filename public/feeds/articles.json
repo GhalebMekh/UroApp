@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T16:44:45.833Z",
-  "week": 50,
-  "topic": "Urologic cancer immunotherapy and clinical trials",
+  "generatedAt": "2026-12-19T07:38:37.819Z",
+  "week": 51,
+  "topic": "Advances in laser technology for urologic procedures",
   "subspecialties": [
     "topic",
     "oncology",
@@ -11,124 +11,148 @@
   ],
   "articles": [
     {
-      "pmid": "42997216",
-      "title": "Multidisciplinary management of metastatic renal cell carcinoma: a narrative review.",
-      "authors": "Fribourg-Liendo RA, Kothari A, Yip W",
-      "journal": "Transl Androl Urol",
-      "pubDate": "2026-10-30",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42997216/",
-      "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
-    },
-    {
-      "pmid": "42954085",
-      "title": "A Trial-Level Benefit-Toxicity Mapping Framework for Adjuvant Therapy in Renal Cell Carcinoma: A Focused Review.",
-      "authors": "Shinohara M, Narita T, Hatakeyama S",
-      "journal": "Int J Urol",
-      "pubDate": "2026-11-01",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42954085/",
-      "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
-    },
-    {
-      "pmid": "42934012",
-      "title": "Neoadjuvant Therapy in Patients with Upper Tract Urothelial Cancer: An Updated Systematic Review and Meta-analysis.",
-      "authors": "Di Bello F, Gallioli A, D'Andrea D",
-      "journal": "Eur Urol Oncol",
-      "pubDate": "2026-10-26",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42934012/",
-      "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
-    },
-    {
-      "pmid": "42557233",
-      "title": "Response evaluation of neoadjuvant therapy in MIBC: clinical trial-derived evidence to guide practice.",
-      "authors": "Contieri R, van Rhijn BWG, Cathomas R",
+      "pmid": "42637569",
+      "title": "The physiology of the upper urinary tract in endourological times - a narrative review.",
+      "authors": "Lykkegaard EG, Brandt ASP, Øbro LF",
       "journal": "BJU Int",
-      "pubDate": "2026-10-01",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42557233/",
-      "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
-    },
-    {
-      "pmid": "42479060",
-      "title": "Modern management of locally advanced urothelial carcinoma of the upper urinary tract.",
-      "authors": "Ma Y, Postel M, Melzer MK",
-      "journal": "World J Urol",
-      "pubDate": "2026-07-21",
-      "abstract": "",
-      "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42479060/",
-      "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
-    },
-    {
-      "pmid": "42247881",
-      "title": "Mixture cure model analysis of event-free survival in the NIAGARA Trial: Quantifying the cure fraction benefit of perioperative durvalumab in muscle-invasive bladder cancer.",
-      "authors": "Yajima S, Yoshida S, Chen W",
-      "journal": "Urol Oncol",
-      "pubDate": "2026-08-01",
-      "abstract": "",
-      "studyType": "Randomised controlled trial",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42247881/",
-      "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
-    },
-    {
-      "pmid": "42103576",
-      "title": "Urethral cancer management in contemporary practice: A review.",
-      "authors": "García-Perdomo HA, Dávila-Raigoza AM, Spiess PE",
-      "journal": "Urol Oncol",
       "pubDate": "2026-11-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42103576/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42637569/",
       "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
-      "pmid": "41934036",
-      "title": "KIM-1 in Advanced Papillary and Clear Cell Renal Cell Carcinoma.",
-      "authors": "Coca Membribes S, Xu W, Suárez C",
-      "journal": "Eur Urol",
-      "pubDate": "2026-08-01",
+      "pmid": "42583730",
+      "title": "Flexible Ureteroscopy Versus Minipercutaneous Nephrolithotomy for 2 to 4 cm Renal Stones: A Systematic Review and Meta-Analysis.",
+      "authors": "Saad MA, Nasr AM, Keshk TF",
+      "journal": "J Endourol",
+      "pubDate": "2026-11-01",
       "abstract": "",
-      "studyType": "Randomised controlled trial",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41934036/",
+      "studyType": "Systematic review & meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42583730/",
       "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
-      "pmid": "41861349",
-      "title": "The future of urothelial carcinoma: a 2024-2025 update of early-phase trials of novel therapeutic agents.",
-      "authors": "Lee YHA, Wong CM, Liu AQ",
+      "pmid": "42138616",
+      "title": "Paradigm shifts in fluid management using suction irrigation pressure autoregulating systems in modern flexible ureteroscopy with flexible and navigable suction access sheath: an evidence-based narrative from EAU Endourology.",
+      "authors": "Gauhar V, Somani B, Kwok JL",
+      "journal": "Curr Opin Urol",
+      "pubDate": "2026-09-01",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42138616/",
+      "subspecialty": "topic",
+      "topic": "Advances in laser technology for urologic procedures"
+    },
+    {
+      "pmid": "41914857",
+      "title": "Stone fragmentation in percutaneous surgery: is there a paradigm shift?",
+      "authors": "Schininà S, Barretta A, Schiavina R",
       "journal": "Curr Opin Urol",
       "pubDate": "2026-05-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41861349/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41914857/",
       "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
-      "pmid": "41673778",
-      "title": "Cytoreductive nephrectomy in the era of immune-checkpoint inhibitors: back to the future?",
-      "authors": "Flammia RS, Campi R, Bologna E",
-      "journal": "BJU Int",
+      "pmid": "41823375",
+      "title": "Advances in laser pulse modulations.",
+      "authors": "Robesti D, Perri D, Bozzini G",
+      "journal": "Curr Opin Urol",
       "pubDate": "2026-05-01",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41673778/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41823375/",
       "subspecialty": "topic",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
+    },
+    {
+      "pmid": "41698427",
+      "title": "From Lichtleiter to Laser: A 200-Year Odyssey of Transurethral Resection of Bladder Tumors.",
+      "authors": "Nathan KK, Duke Herrell S, Westerman MB",
+      "journal": "Urology",
+      "pubDate": "2026-06-01",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41698427/",
+      "subspecialty": "topic",
+      "topic": "Advances in laser technology for urologic procedures"
+    },
+    {
+      "pmid": "41162845",
+      "title": "All about pulsed thulium:YAG laser: a systematic review from YAU Endourology and EAU Endourology.",
+      "authors": "Robesti D, La Rezza S, Traxer O",
+      "journal": "Curr Opin Urol",
+      "pubDate": "2026-01-01",
+      "abstract": "",
+      "studyType": "Systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41162845/",
+      "subspecialty": "topic",
+      "topic": "Advances in laser technology for urologic procedures"
+    },
+    {
+      "pmid": "40435583",
+      "title": "The Evolution of Percutaneous Nephrolithotripsy - An Overview from European Association of Urology Endourology Section.",
+      "authors": "Talyshinskii A, Tzelves L, Juliebø-Jones P",
+      "journal": "J Endourol",
+      "pubDate": "2025-10-01",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40435583/",
+      "subspecialty": "topic",
+      "topic": "Advances in laser technology for urologic procedures"
+    },
+    {
+      "pmid": "40400265",
+      "title": "The role of suction devices in enhancing outcomes of retrograde intrarenal surgery: a narrative review by the YAU urolithiasis and section of EAU endourology.",
+      "authors": "Corrales M, Boeykens M, Del Rio AS",
+      "journal": "Curr Opin Urol",
+      "pubDate": "2026-01-01",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40400265/",
+      "subspecialty": "topic",
+      "topic": "Advances in laser technology for urologic procedures"
+    },
+    {
+      "pmid": "40316769",
+      "title": "Long-term results of retrograde endopyelotomy: a narrative review.",
+      "authors": "Kolvatzis M, Corrales M, Moretto S",
+      "journal": "World J Urol",
+      "pubDate": "2025-05-02",
+      "abstract": "",
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40316769/",
+      "subspecialty": "topic",
+      "topic": "Advances in laser technology for urologic procedures"
+    },
+    {
+      "pmid": "43199633",
+      "title": "A comparative study of flexible and navigable suction ureteral access sheath versus traditional ureteral access sheath in retrograde intrarenal surgery: a randomized controlled trial.",
+      "authors": "Ateya MA, Abdelaziz AY, Ammar YE",
+      "journal": "World J Urol",
+      "pubDate": "2026-12-16",
+      "abstract": "",
+      "studyType": "Randomised controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43199633/",
+      "subspecialty": "endourology",
+      "topic": "Advances in laser technology for urologic procedures"
+    },
+    {
+      "pmid": "43179334",
+      "title": "Endoscopic assessment of stone size during ureteroscopy: a systematic review of methods and accuracy.",
+      "authors": "Savvides E, Langas G, Sountoulides P",
+      "journal": "Urolithiasis",
+      "pubDate": "2026-12-12",
+      "abstract": "",
+      "studyType": "Systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43179334/",
+      "subspecialty": "endourology",
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "43117505",
@@ -140,7 +164,7 @@
       "studyType": "Systematic review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43117505/",
       "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "43111606",
@@ -152,7 +176,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43111606/",
       "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "43081915",
@@ -164,7 +188,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43081915/",
       "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "43070495",
@@ -176,7 +200,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43070495/",
       "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "43012454",
@@ -188,7 +212,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43012454/",
       "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "43012447",
@@ -200,7 +224,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43012447/",
       "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "42986462",
@@ -212,7 +236,7 @@
       "studyType": "Systematic review & meta-analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42986462/",
       "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "42986335",
@@ -224,31 +248,31 @@
       "studyType": "Systematic review & meta-analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42986335/",
       "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
-      "pmid": "42981863",
-      "title": "After the shockwave: Alpha-1 adrenergic blockers as adjunctive therapy for pediatric urinary stones-A systematic review and meta-analysis of randomized controlled trials.",
-      "authors": "Qasem SMS, Almomani MA, Kasem N",
-      "journal": "J Pediatr Urol",
-      "pubDate": "2026-10-23",
+      "pmid": "43207251",
+      "title": "Time-Stratified Outcomes of the Optilume Paclitaxel Drug-Coated Balloon for Male Urethral Stricture Disease: A Systematic Review and Meta-Analysis.",
+      "authors": "Zhang H, Jiang Y, Liu Y",
+      "journal": "J Endourol",
+      "pubDate": "2026-12-17",
       "abstract": "",
       "studyType": "Review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42981863/",
-      "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43207251/",
+      "subspecialty": "reconstructive",
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
-      "pmid": "42965614",
-      "title": "Laser to stone interaction: how do lasers break stones ? a systematic review.",
-      "authors": "Chicaud M, Scilipoti P, Kutchukian S",
-      "journal": "Urolithiasis",
-      "pubDate": "2026-10-31",
+      "pmid": "43193202",
+      "title": "Impact of age at surgery on complication rates following primary hypospadias repair: A systematic review and meta-analysis.",
+      "authors": "Fauzan R, Suprabawati TE, Wahyudi I",
+      "journal": "J Pediatr Urol",
+      "pubDate": "2026-07-15",
       "abstract": "",
-      "studyType": "Systematic review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42965614/",
-      "subspecialty": "endourology",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "studyType": "Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43193202/",
+      "subspecialty": "reconstructive",
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "43151124",
@@ -260,7 +284,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43151124/",
       "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "42964010",
@@ -272,7 +296,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42964010/",
       "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "42821513",
@@ -284,7 +308,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42821513/",
       "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "42729133",
@@ -296,7 +320,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42729133/",
       "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "42709214",
@@ -308,7 +332,7 @@
       "studyType": "Randomised controlled trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42709214/",
       "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "42619656",
@@ -320,7 +344,7 @@
       "studyType": "Review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42619656/",
       "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "42584481",
@@ -332,7 +356,7 @@
       "studyType": "Systematic review",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42584481/",
       "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     },
     {
       "pmid": "42580003",
@@ -344,31 +368,7 @@
       "studyType": "Randomised controlled trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42580003/",
       "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
-    },
-    {
-      "pmid": "42552506",
-      "title": "The UroLume endoprosthesis and UroLume cripple syndrome: a systematic review and meta-analysis of pathophysiology, complications, surgical management, psychological burden, and epidemiology of surviving patients worldwide.",
-      "authors": "Kapos IP",
-      "journal": "World J Urol",
-      "pubDate": "2026-08-04",
-      "abstract": "",
-      "studyType": "Systematic review & meta-analysis",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42552506/",
-      "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
-    },
-    {
-      "pmid": "42480724",
-      "title": "Preoperative Factors Associated With Surgical Complexity in Pelvic Fracture Urethral Injury: Systematic Review.",
-      "authors": "Yadav S, Khurana U, Yadav A",
-      "journal": "Urology",
-      "pubDate": "2026-09-01",
-      "abstract": "",
-      "studyType": "Systematic review",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42480724/",
-      "subspecialty": "reconstructive",
-      "topic": "Urologic cancer immunotherapy and clinical trials"
+      "topic": "Advances in laser technology for urologic procedures"
     }
   ]
 }
